@@ -11,7 +11,7 @@ Ce document centralise les améliorations à développer. Les priorités et les 
 - [x] Client Ollama local avec schémas JSON, retries bornés et diagnostics.
 - [x] Premier test réel de la chaîne VLM avec trois personnages : cinq appels réussis dès la première tentative, aucune troncature constatée, onze champs finaux et triggers correctement isolés.
 - [x] Réduction constatée de la contamination des tenues par les portraits dans les prompts.
-- [ ] Confirmer la fidélité au croquis par comparaison visuelle et valider le rendu graphique réel de cette version.
+- [x] Premier rendu graphique réel à trois personnages comparé au croquis : identités, tenues, composition et direction artistique globalement fidèles. Défauts résiduels des mains, occultations et textures de membres ; validation limitée à ce cas.
 - [ ] Vérifier les hits du cache d'identité sur une deuxième exécution et après modification de la scène.
 - [ ] Étendre la validation réelle aux configurations de zéro à six personnages, avec/sans croquis et références.
 
@@ -22,6 +22,8 @@ Ce document centralise les améliorations à développer. Les priorités et les 
 | Haute | Conservation stricte des caractéristiques canoniques | `staged.py`, profils, synthèse |
 | Haute | Filtrage des valeurs d'absence inutiles | `staged.py`, `prompts.py` |
 | Haute | Exploitation des rôles spatiaux régionaux | `staged.py`, construction régionale |
+| Haute | Distinction entre membres visibles, occultés et supposés | `RPG Sketch Analyzer`, synthèse |
+| Haute | Analyse des contacts et préservation des détails anatomiques visibles | `RPG Sketch Analyzer`, synthèse |
 | Moyenne | Validation des accessoires permanents | Analyse d'identité, synthèse |
 | Moyenne | Réduction des répétitions dans les prompts | Construction des prompts |
 | Moyenne | Cache persistant des identités | Analyse d'identité |
@@ -54,6 +56,16 @@ Critère : aucun champ d'absence isolé inutile dans les prompts, sans perte d'i
 
 Critère : comparer avec/sans rôles spatiaux à paramètres constants ; mesurer la fidélité des placements et les éventuels effets de duplication.
 
+### P1 — Visibilité, occultations et contacts anatomiques
+
+- [ ] Distinguer les éléments clairement visibles, partiellement occultés et indéterminables dans l'analyse du croquis.
+- [ ] Ne pas inventer la position d'un membre masqué ni transformer une hypothèse en instruction de pose.
+- [ ] Décrire les contacts visibles entre les mains : superposition, prise, séparation et appartenance à un personnage lorsque celle-ci est identifiable.
+- [ ] Préserver les détails anatomiques observables, notamment la position des articulations, les contours des membres et les textures naturelles, sans les confondre avec des vêtements.
+- [ ] Transmettre les informations fiables à la synthèse, signaler les ambiguïtés dans les diagnostics et préserver les surcharges manuelles.
+
+Critère : sur des croquis génériques aux silhouettes superposées, les descriptions ne contiennent pas de membres inventés ni de contacts contradictoires. Les tests de fidélité visuelle restent nécessaires ; la validation textuelle ne garantit pas une anatomie correcte au rendu.
+
 ### P2 — Accessoires et concision
 
 - [ ] Distinguer les accessoires d'identité explicitement établis des accessoires temporaires observés sur un portrait.
@@ -76,15 +88,19 @@ Critère : comparer avec/sans rôles spatiaux à paramètres constants ; mesurer
 
 ## Étape suivante — Fidélité graphique et anatomie
 
-À aborder après la validation du moteur graphique de référence.
+Le premier rendu graphique de référence a été obtenu ; les tests suivants doivent conserver une comparaison contrôlée.
 
-- [ ] Comparer les réglages de force et de fin d'application de Scribble à seed, prompts et résolution identiques.
-- [ ] Tester Lineart pour les contours et détails vestimentaires, OpenPose/DWPose pour les articulations, Depth pour la profondeur et les occultations.
-- [ ] Intégrer des préprocesseurs et cartes de contrôle inspectables ; vérifier leur compatibilité SDXL et leur fiabilité sur des croquis aux silhouettes superposées.
+- [x] Comparaison initiale de Scribble : force 0.80 / fin 0.65, force 0.80 / fin 0.85, puis force 1.00 / fin 0.85 (début 0.00). La dernière configuration est visuellement la plus fidèle sur le cas testé, sans supprimer les défauts anatomiques. Ne pas généraliser ces valeurs ni modifier les valeurs par défaut sans autres essais.
+- [ ] Tester une correction régionale négative ciblée des artefacts de texture de membre (test C), à partir de la dernière configuration, avec un seul changement à la fois. Résultat non encore disponible.
+- [ ] Tester en premier OpenPose/DWPose pour les articulations, puis Lineart pour les contours et détails vestimentaires, puis Depth pour la profondeur et les occultations.
+- [ ] Ajouter des aperçus des cartes ControlNet et vérifier visuellement la détection, les articulations, les contours et les occultations avant sampling.
+- [ ] Étudier un prétraitement facultatif des croquis : réduction des hachures et des traits parasites sans supprimer les contours, les détails utiles des mains et des vêtements. Comparer les cartes et les rendus avec/sans filtrage ; conserver l'image originale.
+- [ ] Vérifier la compatibilité SDXL des préprocesseurs et modèles, et la fiabilité des cartes sur des silhouettes superposées.
+- [ ] Vérifier la préservation du ratio d'aspect du croquis lors du redimensionnement vers le VLM et lors de l'adaptation à la résolution de génération ; éviter les déformations et contrôler l'alignement des masques. Distinguer le padding de l'analyse du redimensionnement ControlNet.
 - [ ] Garder chaque ControlNet facultatif et mesurer le coût VRAM, individuellement puis en combinaison, sur une configuration cible de 16 Go.
 - [ ] Améliorer les diagnostics de masques (aperçus, dimensions, couverture et chevauchements).
 - [ ] Évaluer les IP-Adapter régionaux pour la fidélité des identités, indépendamment des LoRA.
-- [ ] Évaluer les retouches locales : Face Detailer, Hand Detailer et inpainting régional.
+- [ ] Évaluer les retouches locales : Hand Detailer en priorité pour les mains, puis Face Detailer pour les expressions et visages, et inpainting régional. Vérifier que la retouche ne dégrade pas l'identité ni les contacts entre personnages.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 
 Ces pistes sont expérimentales. Les modules ControlNet supplémentaires sont préparés dans le workflow, mais leurs modèles, cartes et performances réelles restent à valider.
