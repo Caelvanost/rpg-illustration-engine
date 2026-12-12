@@ -1,0 +1,32 @@
+# Changelog
+
+## v0.4 beta
+- Analyse indépendante des portraits (cache RAM et profils manuels), du croquis (résolution distincte), puis synthèse texte.
+- Quatre champs de surcharge par personnage et diagnostics des étapes et prompts régionaux.
+- Client Ollama local avec schéma JSON, validation stricte, retries bornés, statistiques et budget de sortie configurable.
+- Rôles visuels pour réduire les identifiants internes dans les champs globaux.
+- Trois ControlNets supplémentaires facultatifs et désactivés par défaut.
+- Six anciens types de nœuds conservés ; 9 nouveaux types.
+- Workflow v2.3 dérivé du fichier v2.2 transmis ; 107 nœuds, 156 liens, 14 groupes. Save Image désactivé pour validation VLM.
+- 30 tests CPU réussis et contrôles structurels du graphe ; intégration réelle non testée.
+
+## v0.3 beta
+- Six champs facultatifs `character_name_a` ... `character_name_f` dans RPG Scene Inputs.
+- Mapping image/nom et métadonnées `scene.names`, anciens ports conservés.
+- Normalisation des diacritiques hors triggers, filtrage lexical des identifiants dans les phrases et tags, réinjection exacte des triggers, diagnostic des conflits.
+- Remplacement des identifiants globaux par des rôles de secours sans inventer de position ; signalement des corrections.
+- RPG Prompt Builder revérifie les données et le négatif global de base.
+- Workflow v2.2 issu du fichier utilisateur v2.1 : noms A-C préremplis, LoRA et chemins des masques conservés, System Prompt simplifié. Save Image reste désactivé.
+- 16 tests CPU, dont 5 nouveaux tests ; appels natifs simulés. Pas de test dans ComfyUI ni de rendu GPU.
+
+# Changelog
+
+## v0.2 beta
+
+- Scene Inputs : images facultatives, descriptions manuelles optionnelles, sortie `scene` ajoutée après les quatre sorties existantes.
+- Prompt Validator : JSON normalisé, triggers autonomes exacts, rapport de corrections.
+- Prompt Builder : agrégation des prompts et du négatif artistique, sans nœuds Join Strings supplémentaires.
+- Character Conditioning : LoRA facultatif, hooks natifs et encodage CLIP positif/négatif.
+- Regional Conditioning : sélection paresseuse des slots actifs, mode zéro et mode solo, combinaison masquée native.
+- ControlNet Switch : sélection paresseuse des paires avant le sampler.
+- 11 tests unitaires CPU (y compris les combinaisons d'activation). Tests d'intégration ComfyUI/GPU non réalisés.

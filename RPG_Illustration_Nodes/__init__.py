@@ -1,0 +1,24 @@
+"""Local ComfyUI helpers for RPG illustration workflows. Loopback-only Ollama client for staged analysis."""
+from .scene import RPGSceneInputs
+from .prompts import RPGPromptValidator, RPGPromptBuilder
+from .conditioning import RPGCharacterConditioning, RPGRegionalConditioning, RPGControlNetSwitch
+
+NODE_CLASS_MAPPINGS = {c.__name__: c for c in (RPGSceneInputs, RPGPromptValidator,
+    RPGPromptBuilder, RPGCharacterConditioning, RPGRegionalConditioning, RPGControlNetSwitch)}
+NODE_DISPLAY_NAME_MAPPINGS = dict(zip(NODE_CLASS_MAPPINGS, (
+    'RPG Scene Inputs', 'RPG Prompt Validator', 'RPG Prompt Builder',
+    'RPG Character Conditioning', 'RPG Regional Conditioning', 'RPG ControlNet Switch')))
+
+from .ollama_local import RPGOllamaSettings, RPGOllamaGenerate
+from .staged import (RPGSplitSceneInputs, RPGCharacterProfile, RPGIdentityAnalyzer,
+                     RPGSketchAnalyzer, RPGPromptSynthesis, RPGPromptBuilderV4)
+from .conditioning import RPGOptionalControlNet
+for _cls, _name in (
+    (RPGOllamaSettings, 'RPG Ollama Settings'), (RPGOllamaGenerate, 'RPG Ollama Generate'),
+    (RPGSplitSceneInputs, 'RPG Scene Inputs (Split)'), (RPGCharacterProfile, 'RPG Character Profile'),
+    (RPGIdentityAnalyzer, 'RPG Identity Analyzer'), (RPGSketchAnalyzer, 'RPG Sketch Analyzer'),
+    (RPGPromptSynthesis, 'RPG Prompt Synthesis'), (RPGPromptBuilderV4, 'RPG Prompt Builder (Regional Debug)'),
+    (RPGOptionalControlNet, 'RPG Optional ControlNet'),
+):
+    NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
+    NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name

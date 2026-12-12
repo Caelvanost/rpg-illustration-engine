@@ -1,0 +1,53 @@
+# RPG Illustration Nodes v0.4 beta
+
+Extension locale ComfyUI pour des illustrations fantasy/RPG. Workflow associé : `Workflows/RPG Illustration Engine.json`.
+
+## Installation
+
+1. Fermer ComfyUI et sauvegarder le dossier existant `RPG_Illustration_Nodes` hors de `custom_nodes`.
+2. Extraire le dossier `RPG_Illustration_Nodes` de cette archive dans `custom_nodes` (éviter les dossiers imbriqués du même nom).
+3. Démarrer Ollama avec le modèle local déjà installé, puis ComfyUI. Ouvrir le nouveau workflow JSON.
+4. Ne pas supprimer les anciennes versions du workflow. Les six types de nœuds historiques restent enregistrés pour leur compatibilité.
+
+Pas de paquet Python supplémentaire : Python standard, PyTorch et Pillow (déjà utilisés par ComfyUI). Le nouveau client utilise uniquement une URL HTTP loopback, sans proxy ni redirection. Il ne fait pas appel au plugin ComfyUI-Ollama. Il ne télécharge aucun modèle. Utiliser un modèle réellement installé localement ; le serveur Ollama lui-même reste responsable de son exécution.
+
+## Architecture v0.4
+
+- `RPG Scene Inputs (Split)` : six slots A–F, références optionnelles, portraits et croquis séparés ; `image_size` = taille des portraits (512), `sketch_image_size` = taille du croquis (1024), sans déformation (marges blanches). Le ControlNet conserve l'image originale.
+- `RPG Character Profile` (six exemplaires) : `automatic` = analyse du portrait avec des faits physiques facultatifs ; `manual` = texte d'identité directement repris, sans envoi du portrait ni appel Ollama d'identité. Saisir les faits et overrides en tags anglais. Les valeurs sont enregistrées dans le JSON du workflow ; ne mettre dans `identity` que les caractéristiques permanentes.
+- `RPG Identity Analyzer` : un appel indépendant par portrait actif, uniquement sur l'identité, sans narrative/croquis ; cache RAM borné à 64 analyses, clé calculée sur le PNG préparé, les faits, le modèle, les paramètres et le prompt. `cache_revision` change la clé (utile après modification des poids d'un modèle portant le même nom). Le cache ne survit pas à un redémarrage ; pour réutiliser une identité vérifiée entre sessions, recopier les tags dans un profil `manual` et sauvegarder le workflow.
+- `RPG Sketch Analyzer` : un appel uniquement sur le croquis, noms/slots et récit pour l'association ; champs séparés `role`, `clothing`, `accessories`, `pose`, `expression` par slot et informations globales. Pas de portrait en entrée de cet appel. Si le croquis est désactivé, aucun appel.
+- `RPG Prompt Synthesis` : un appel texte seul ; fusionne les observations et le récit. Produit un JSON intermédiaire détaillé et assemble déterministement les onze champs attendus par le validateur. Le texte de l'identité manuelle remplace celui de la synthèse. `clothing_override` et `accessories_override`, s'ils sont non vides, remplacent exactement les champs correspondants. `pose_override` et `expression_override` remplacent les détails régionaux et sont aussi communiqués au VLM pour la cohérence globale (celle-ci n'est pas garantie). Des rôles visuels sont fournis au validateur pour résoudre les noms/lettres connus, sans déduire une position de l'ordre A–F. En l'absence de rôle fiable, le validateur conserve un terme générique et signale les corrections.
+- `RPG Ollama Settings` : configuration partagée ; `num_predict` configurable au-delà de 2048 sans patch du plugin tiers, `num_ctx` 16384, `num_predict` 4096, seed VLM 42, température 0.1, top_p 0.9, deux nouvelles tentatives maximum (trois appels au total par étape en cas d'erreur), timeout 300 s par appel. `keep_alive=0`, `think=false`, pas de contexte de conversation réutilisé. Schéma JSON fourni dans `format`, validation stricte des clés et types, nouvelle tentative bornée en cas d'erreur ou de troncature. Pas de réparation silencieuse d'une réponse tronquée. Le rapport donne les tokens, `done_reason`, durée et tentatives ; une alerte de contexte est indicative, non une mesure exacte de VRAM.
+- `RPG Ollama Generate` : nœud autonome facultatif pour des expériences avec un schéma plat (clés séparées par virgules, valeurs string), non nécessaire au workflow ; les analyseurs emploient directement le même client Python.
+- `RPG Prompt Validator` : conserve les onze clés et l'isolation des triggers, résout autant que possible les références globales aux slots grâce aux rôles de la synthèse.
+- `RPG Prompt Builder (Regional Debug)` : conserve les sorties positives/négatives du builder historique, ajoute les détails régionaux de pose et d'expression et une sortie texte avec les positifs effectivement transmis aux nœuds LoRA et le négatif partagé. Les `additional_negative` de chaque nœud LoRA sont encore ajoutés séparément lors de l'encodage.
+- `RPG Optional ControlNet` : applique un modèle supplémentaire à la paire de conditionnements native. Trois exemplaires prêts pour Lineart, OpenPose/DWPose et Depth, tous désactivés et sans carte ni modèle pré-sélectionnés. Les activer seulement après connexion de la carte de contrôle appropriée et sélection du modèle SDXL compatible. Ce nœud ne fabrique pas lui-même les cartes ; utiliser les préprocesseurs déjà installés ou des cartes préparées. Toujours vérifier leurs aperçus et les proportions. Le Scribble existant reste indépendant.
+
+## Premier test
+
+Le workflow du dépôt est un modèle neutralisé, sans références privées. Renseigner les fichiers locaux (images, masques et modèles) et sélectionner les slots utiles. Pour un premier essai, un seul personnage actif en mode manuel permet de tester la synthèse texte. Les autres slots, le croquis et les ControlNets sont désactivés dans le modèle public. `Save Image` est en mode mute (2). Les nœuds Load Image peuvent devoir pointer vers un fichier valide même si leur branche est inactive, en raison de la validation de ComfyUI. Pour une scène à trois portraits actifs et un croquis, cinq appels hors retries sont attendus.
+
+Inspecter :
+- `Identity analysis — inspect physical traits` et `Identity report / cache` ; corriger les identités incertaines dans les profils.
+- `Sketch analysis — inspect clothes, poses, faces` et `Sketch report` ; vérifier que le croquis est interprété indépendamment des portraits.
+- `Synthesis details — identity vs attire` et `Synthesis report` ; vérifier les tenues, gestes et expressions par slot.
+- `Validated JSON`, `Validation report`, `Global positive`, `Final regional positive prompts + shared negative`.
+
+Après validation, réactiver Save Image (`Ctrl+M` sur le nœud) et garder les paramètres graphiques identiques pour comparer. Les trois nouveaux ControlNets doivent rester désactivés lors du premier test. Ensuite, tester un seul supplémentaire à la fois, avec carte et modèle compatibles. La mémoire nécessaire augmente selon le nombre de ControlNets et de LoRA actifs. Ne pas considérer les valeurs de strength proposées comme optimales sans essai.
+
+## Limites / état des tests
+
+30 tests unitaires CPU (16 anciens + 14 nouveaux) : combinaisons 0–6, sélection paresseuse simulée, tailles distinctes, cache, appels isolés, schémas/retries, overrides, validation et routage des ControlNets avec appels natifs simulés. Graphe vérifié structurellement : ports, types, liens, DAG. Pas d'exécution dans ComfyUI Desktop ni sur GPU/Ollama réel ; la compatibilité effective avec le serveur local et le rendu restent à valider.
+
+La séparation limite la fuite vestimentaire mais ne garantit ni la vérité des observations du VLM, ni la fidélité des LoRA, ni une anatomie parfaite. En mode automatic les faits restent une priorité d'instruction, pas une contrainte sémantique démontrable. Utiliser le mode manual pour une identité exacte. Les overrides locaux ne garantissent pas que le VLM adapte parfaitement les interactions globales. Le moteur graphique historique reste inchangé à l'exception de l'ajout optionnel des trois ControlNets. Le mode zéro personnage conserve le comportement historique du builder (paysage sans personnes). Aucun IP-Adapter, detailer ou upscale n'a été ajouté.
+
+Lancer les tests depuis le dossier parent de l'extension :
+
+```powershell
+python -m unittest discover -s RPG_Illustration_Nodes/tests -v
+```
+
+Documentation de la version précédente : `README_v0.3.md` (historique, non applicable aux nouveaux nœuds).
+
+Références techniques : https://docs.ollama.com/api/generate ; https://docs.ollama.com/capabilities/structured-outputs ; https://github.com/Comfy-Org/ComfyUI/blob/master/nodes.py .
