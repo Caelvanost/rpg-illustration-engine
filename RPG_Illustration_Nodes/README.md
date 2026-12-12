@@ -1,6 +1,18 @@
-# RPG Illustration Nodes v0.4 beta
+# RPG Illustration Nodes v0.5 beta
 
 Extension locale ComfyUI pour des illustrations fantasy/RPG. Workflow associé : `Workflows/RPG Illustration Engine.json`.
+
+## v0.5 bêta — fiabilité des prompts
+
+Dans `RPG Prompt Synthesis`, deux réglages facultatifs sont disponibles :
+- `identity_preservation` : `concise` conserve la synthèse historique ; `strict` reprend directement les faits permanents renseignés, avant normalisation et isolation des triggers. Sans faits, la synthèse reste utilisée. Le mode strict ne complète pas automatiquement un profil incomplet ; le mode manuel conserve son fonctionnement.
+- `include_spatial_roles` : ajoute aux prompts régionaux les rôles visuels validés lexicalement, sans déduire leur position de l'ordre des slots. Les rôles absents, invalides ou dupliqués sont signalés ou écartés.
+
+Le nouveau workflow v2.4 active `strict` et les rôles spatiaux. Les anciens workflows gardent les valeurs de compatibilité `concise` et `false` en l'absence des réglages. Sauvegarder les workflows personnalisés sous un nom distinct et régler ces deux champs sur le nœud existant après mise à jour ; les connexions et le moteur graphique ne changent pas.
+
+L'analyse du croquis ajoute `visibility_*`, `contacts_*` et `uncertainty_*` pour chaque slot actif. Les ambiguïtés sont rapportées dans les diagnostics ; la synthèse reçoit la consigne de ne pas transformer une hypothèse en détail de pose. Les onze clés finales restent inchangées. Ce guidage ne garantit pas la véracité des observations ni l'anatomie. Le validateur écarte les marqueurs d'absence isolés sans supprimer les descriptions utiles d'occlusion ni les triggers exacts. L'analyse d'identité écarte les accessoires supposés dans le champ `essential_accessories` ; les accessoires permanents doivent être renseignés dans les faits.
+
+Validation : 34 tests unitaires CPU réussis (dont 4 nouveaux), avec réponses VLM et opérations ComfyUI simulées. Les 107 nœuds, 156 liens et 14 groupes sont conservés ; liens vérifiés dans les deux sens et absence de cycle. La v0.4 a été testée en conditions réelles sur un cas à trois personnages ; la v0.5 reste à valider dans ComfyUI/Ollama et sur GPU. Aucun nouveau modèle ni dépendance. Cache disque, Multi-ControlNet avancé et detailers restent à développer.
 
 ## Installation
 
@@ -11,7 +23,7 @@ Extension locale ComfyUI pour des illustrations fantasy/RPG. Workflow associé :
 
 Pas de paquet Python supplémentaire : Python standard, PyTorch et Pillow (déjà utilisés par ComfyUI). Le nouveau client utilise uniquement une URL HTTP loopback, sans proxy ni redirection. Il ne fait pas appel au plugin ComfyUI-Ollama. Il ne télécharge aucun modèle. Utiliser un modèle réellement installé localement ; le serveur Ollama lui-même reste responsable de son exécution.
 
-## Architecture v0.4
+## Architecture de base (v0.4)
 
 - `RPG Scene Inputs (Split)` : six slots A–F, références optionnelles, portraits et croquis séparés ; `image_size` = taille des portraits (512), `sketch_image_size` = taille du croquis (1024), sans déformation (marges blanches). Le ControlNet conserve l'image originale.
 - `RPG Character Profile` (six exemplaires) : `automatic` = analyse du portrait avec des faits physiques facultatifs ; `manual` = texte d'identité directement repris, sans envoi du portrait ni appel Ollama d'identité. Saisir les faits et overrides en tags anglais. Les valeurs sont enregistrées dans le JSON du workflow ; ne mettre dans `identity` que les caractéristiques permanentes.
@@ -38,7 +50,7 @@ Après validation, réactiver Save Image (`Ctrl+M` sur le nœud) et garder les p
 
 ## Limites / état des tests
 
-30 tests unitaires CPU (16 anciens + 14 nouveaux) : combinaisons 0–6, sélection paresseuse simulée, tailles distinctes, cache, appels isolés, schémas/retries, overrides, validation et routage des ControlNets avec appels natifs simulés. Graphe vérifié structurellement : ports, types, liens, DAG. Pas d'exécution dans ComfyUI Desktop ni sur GPU/Ollama réel ; la compatibilité effective avec le serveur local et le rendu restent à valider.
+30 tests unitaires CPU (16 anciens + 14 nouveaux) : combinaisons 0–6, sélection paresseuse simulée, tailles distinctes, cache, appels isolés, schémas/retries, overrides, validation et routage des ControlNets avec appels natifs simulés. Graphe vérifié structurellement : ports, types, liens, DAG. Depuis cette validation initiale, la v0.4 a été exécutée sur ComfyUI/Ollama réel et sur GPU dans un cas à trois personnages. Les nouveaux changements v0.5 restent à valider en conditions réelles.
 
 La séparation limite la fuite vestimentaire mais ne garantit ni la vérité des observations du VLM, ni la fidélité des LoRA, ni une anatomie parfaite. En mode automatic les faits restent une priorité d'instruction, pas une contrainte sémantique démontrable. Utiliser le mode manual pour une identité exacte. Les overrides locaux ne garantissent pas que le VLM adapte parfaitement les interactions globales. Le moteur graphique historique reste inchangé à l'exception de l'ajout optionnel des trois ControlNets. Le mode zéro personnage conserve le comportement historique du builder (paysage sans personnes). Aucun IP-Adapter, detailer ou upscale n'a été ajouté.
 

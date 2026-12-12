@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5 beta
+- Conservation canonique facultative stricte, rapport de l'identité réellement sélectionnée et comparaison lexicale avec la synthèse.
+- Rôles spatiaux régionaux facultatifs ; valeurs de compatibilité pour les anciens workflows.
+- Filtrage des marqueurs d'absence isolés et des accessoires supposés dans le champ d'identité dédié.
+- Analyse des occultations, contacts et incertitudes du croquis ; diagnostics et consignes de synthèse.
+- Workflow v2.4 : deux réglages facultatifs activés, graphe et moteur graphique inchangés.
+- 34 tests CPU réussis ; validation structurelle du graphe ; intégration réelle v0.5 à vérifier.
+
 ## v0.4 beta
 - Analyse indépendante des portraits (cache RAM et profils manuels), du croquis (résolution distincte), puis synthèse texte.
 - Quatre champs de surcharge par personnage et diagnostics des étapes et prompts régionaux.

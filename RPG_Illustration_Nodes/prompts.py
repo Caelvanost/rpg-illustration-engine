@@ -7,11 +7,17 @@ from .scene import SLOTS
 CHAR_KEYS = tuple('character_' + s for s in SLOTS)
 GLOBAL_KEYS = ('interaction', 'environment', 'composition', 'style')
 KEYS = CHAR_KEYS + GLOBAL_KEYS + ('negative_style',)
+ABSENCE_TAGS = frozenset(('none', 'none visible', 'not visible', 'unknown', 'not specified', 'not applicable', 'n/a'))
 
 
 def normalized(text):
     return ''.join(c for c in unicodedata.normalize('NFKD', text.casefold())
                    if not unicodedata.combining(c)).strip()
+
+
+def is_absence(text):
+    """Only standalone absence markers; never remove meaningful occlusion clauses."""
+    return normalized(text).rstrip('.!?') in ABSENCE_TAGS
 
 
 def tags(text):
@@ -115,6 +121,9 @@ class IdentityRules:
             if owner:
                 if original not in own:
                     report.append(f'{field}: removed standalone identifier {original!r} ({owner})')
+                continue
+            if is_absence(tag):
+                report.append(f'{field}: removed standalone absence marker {original!r}')
                 continue
             matches = list(self.pattern.finditer(tag)) if self.pattern else []
             if matches:

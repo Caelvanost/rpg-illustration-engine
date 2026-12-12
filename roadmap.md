@@ -1,10 +1,10 @@
 # Roadmap — RPG Illustration Engine
 
-Dernière mise à jour : 12 décembre 2026.
+Dernière mise à jour : 13 décembre 2026.
 
 Ce document centralise les améliorations à développer. Les priorités et les versions cibles sont indicatives ; les cases ne sont cochées qu'après validation effective. Voir [AGENTS.md](AGENTS.md) pour les invariants techniques et les règles de contribution.
 
-## État actuel — Nodes v0.4 bêta / Engine v2.3 bêta
+## Baseline validée partiellement — Nodes v0.4 bêta / Engine v2.3 bêta
 
 - [x] Séparation des analyses de portraits, de croquis et de la synthèse textuelle.
 - [x] Profils permanents automatiques/manuels et surcharges de scène.
@@ -15,7 +15,16 @@ Ce document centralise les améliorations à développer. Les priorités et les 
 - [ ] Vérifier les hits du cache d'identité sur une deuxième exécution et après modification de la scène.
 - [ ] Étendre la validation réelle aux configurations de zéro à six personnages, avec/sans croquis et références.
 
-## v0.5 — Fiabilité des prompts et préservation de l'identité
+## v0.5 / Engine v2.4 — Fiabilité des prompts et préservation de l'identité
+
+Implémentation initiale livrée : mode strict facultatif, filtrage d'absence, rôles spatiaux facultatifs, champs de visibilité/contacts/incertitude, filtrage du champ d'accessoires d'identité, diagnostics. 34 tests CPU avec mocks réussis ; 107 nœuds et 156 liens conservés. Les critères visuels et la validation réelle de la v0.5 restent ouverts.
+
+- [x] Implémenter et tester sur CPU les deux nouveaux réglages de synthèse.
+- [x] Conserver les onze champs, les identifiants de nœuds et les connexions.
+- [ ] Valider les nouveaux réglages avec Ollama et ComfyUI réels, puis comparer le rendu.
+- [ ] Vérifier la pertinence des observations de visibilité, contacts et incertitude sur plusieurs croquis.
+- [ ] Confirmer que les rôles spatiaux n'introduisent pas de duplication ni de confusion.
+- [ ] Vérifier le comportement du cache après mise à jour ; cache persistant et optimisation du budget restent à développer.
 
 | Priorité | Sujet | Composants concernés |
 | --- | --- | --- |
@@ -86,12 +95,12 @@ Critère : sur des croquis génériques aux silhouettes superposées, les descri
 - [ ] Comparer des budgets de contexte et de sortie inférieurs aux valeurs actuelles (16384 / 4096) sans réintroduire de troncatures.
 - [ ] Préserver les schémas stricts, les retries bornés, la séparation des appels et la libération de VRAM avant le sampling.
 
-## Étape suivante — Fidélité graphique et anatomie
+## v0.6 / Engine v2.5 — Contrôle graphique et anatomie
 
 Le premier rendu graphique de référence a été obtenu ; les tests suivants doivent conserver une comparaison contrôlée.
 
 - [x] Comparaison initiale de Scribble : force 0.80 / fin 0.65, force 0.80 / fin 0.85, puis force 1.00 / fin 0.85 (début 0.00). La dernière configuration est visuellement la plus fidèle sur le cas testé, sans supprimer les défauts anatomiques. Ne pas généraliser ces valeurs ni modifier les valeurs par défaut sans autres essais.
-- [ ] Tester une correction régionale négative ciblée des artefacts de texture de membre (test C), à partir de la dernière configuration, avec un seul changement à la fois. Résultat non encore disponible.
+- [x] Test C : la correction négative régionale ciblée a supprimé l'artefact de texture observé ; déformations résiduelles des visages et incohérences des membres/mains. Référence finale de la v2.3 sur ce cas uniquement.
 - [ ] Tester en premier OpenPose/DWPose pour les articulations, puis Lineart pour les contours et détails vestimentaires, puis Depth pour la profondeur et les occultations.
 - [ ] Ajouter des aperçus des cartes ControlNet et vérifier visuellement la détection, les articulations, les contours et les occultations avant sampling.
 - [ ] Étudier un prétraitement facultatif des croquis : réduction des hachures et des traits parasites sans supprimer les contours, les détails utiles des mains et des vêtements. Comparer les cartes et les rendus avec/sans filtrage ; conserver l'image originale.
@@ -100,6 +109,8 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 - [ ] Garder chaque ControlNet facultatif et mesurer le coût VRAM, individuellement puis en combinaison, sur une configuration cible de 16 Go.
 - [ ] Améliorer les diagnostics de masques (aperçus, dimensions, couverture et chevauchements).
 - [ ] Évaluer les IP-Adapter régionaux pour la fidélité des identités, indépendamment des LoRA.
+## v0.7 / Engine v2.6 — Retouches locales
+
 - [ ] Évaluer les retouches locales : Hand Detailer en priorité pour les mains, puis Face Detailer pour les expressions et visages, et inpainting régional. Vérifier que la retouche ne dégrade pas l'identité ni les contacts entre personnages.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 

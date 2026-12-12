@@ -5,19 +5,20 @@ import hashlib
 import json
 import re
 from .scene import RPGSceneInputs, SLOTS
-from .prompts import KEYS, GLOBAL_KEYS, IdentityRules, RPGPromptBuilder, tags, unique, normalized, without_accents, parse_object
+from .prompts import KEYS, GLOBAL_KEYS, IdentityRules, RPGPromptBuilder, tags, unique, normalized, without_accents, parse_object, is_absence
 from .ollama_local import generate, image_bytes
 
 PROFILE_FIELDS = ('identity', 'clothing_override', 'accessories_override', 'pose_override', 'expression_override')
 IDENTITY_KEYS = ('age_species', 'face', 'hair', 'eyes', 'skin', 'build', 'marks', 'essential_accessories')
 SCENE_FIELDS = ('role', 'clothing', 'accessories', 'pose', 'expression')
-IDENTITY_SYSTEM = '''Analyze ONE character portrait for permanent visual identity only. Return concise English comma-separated tags in the required JSON fields. Explicit facts override visual guesses. Do not copy clothing, jewelry, weapons, temporary accessories, expression, pose, background or art style. Essential accessories only when explicitly stated as permanent. Unknown or occluded features must be empty; do not infer eye color from closed eyes or physique from a face crop. Do not include names or LoRA triggers. Hair includes color, cut and length. Keep each field under 15 words.'''
-SKETCH_SYSTEM = '''Analyze ONLY the supplied composition sketch for an ordinary fantasy illustration. You have no identity portraits. Match visible figures to active slots using explicit narrative placement, not alphabetical order. For each slot: role is a short unique visual/spatial designation using image-relative coordinates, clothing describes visible garment shape, sleeves, neckline, layers and fabric; accessories only visible items; pose includes head, arms, hands and contact; expression includes eye openness and gaze. Do not invent hidden limbs, clothing details, colors from monochrome art, or unseen equipment. Unknown fields are empty. Describe only observed evidence; narrative is for figure matching and context, not a reason to invent visible details. Global interaction, environment and composition describe actual visible relationships, objects and camera framing. No names or slot identifiers in the values of global fields. Use concise English tags (up to 25 words per field).'''
-SYNTHESIS_SYSTEM = '''You are a fantasy digital illustration prompt engineer for SDXL. You receive text only: narrative, art direction, permanent identity facts, sketch observations and optional manual overrides. Produce concise English visual tags. Keep identities separate. For current clothing and accessories: explicit narrative or manual override wins, then visible sketch shapes and coverage, then contextually appropriate clothing; never copy portrait garments. General narrative clothing labels do not override more specific compatible sketch details. Do not invent colors from a monochrome sketch. Use scene-specific pose and expression from sketch unless narrative explicitly changes them. Preserve positions using image-relative coordinates. Never use literary names, slot labels, LoRA loading syntax or triggers in values. Each role is a short unambiguous visual or spatial noun phrase, not a slot label. Keep global interaction and composition consistent with those roles; no invented extra figures unless requested. Environment only visible setting, scenery and objects. Style follows art direction (default polished semi-realistic fantasy digital RPG illustration, cinematic lighting); negative_style only unwanted rendering (default pencil sketch, paper texture, oil painting, watercolor). For zero active slots, focus on scenery/objects, unless people explicitly requested. Return every requested string field, empty where irrelevant. Keep slot fields under 25 words and global fields under 55 words. Do not repeat permanent physical traits in clothing/accessory fields.'''
+SKETCH_EVIDENCE_FIELDS = ('visibility', 'contacts', 'uncertainty')
+IDENTITY_SYSTEM = '''Analyze ONE character portrait for permanent visual identity only. Return concise English comma-separated tags in the required JSON fields. Explicit facts override visual guesses. Do not copy clothing, jewelry, weapons, temporary accessories, expression, pose, background or art style. Leave essential_accessories empty: explicitly supplied permanent accessories are already in facts. Do not describe accessories in face or other observed fields. Unknown or occluded features must be empty; do not infer eye color from closed eyes or physique from a face crop. Do not include names or LoRA triggers. Hair includes color, cut and length. Keep each field under 15 words.'''
+SKETCH_SYSTEM = '''Analyze ONLY the supplied composition sketch for an ordinary fantasy illustration. You have no identity portraits. Match visible figures to active slots using explicit narrative placement, not alphabetical order. For each slot: role is a short unique visual/spatial noun phrase using image-relative coordinates, without actions, clothing describes visible garment shape, sleeves, neckline, layers and fabric; accessories only visible items; pose describes visible head orientation, limbs and joints only; expression includes eye openness and gaze. visibility identifies visible or partly hidden body parts, contacts describes observable contact and ownership only when clear, and uncertainty lists ambiguous or indeterminable details for review, not generation. Distinguish overlapping hands from interlaced fingers. Do not assume a second arm mirrors a visible arm. Distinguish natural skin texture and shading from fabric; do not identify a garment from hatching alone. Do not invent hidden limbs, clothing details, colors from monochrome art, or unseen equipment. Unknown fields are empty. Describe only observed evidence; narrative is for figure matching and context, not a reason to invent visible details. Global interaction, environment and composition describe actual visible relationships, objects and camera framing. No names or slot identifiers in the values of global fields. Use concise English tags (up to 25 words per field).'''
+SYNTHESIS_SYSTEM = '''You are a fantasy digital illustration prompt engineer for SDXL. You receive text only: narrative, art direction, permanent identity facts, sketch observations and optional manual overrides. Produce concise English visual tags. Keep identities separate. For current clothing and accessories: explicit narrative or manual override wins, then visible sketch shapes and coverage, then contextually appropriate clothing; never copy portrait garments. General narrative clothing labels do not override more specific compatible sketch details. Do not invent colors from a monochrome sketch. Use scene-specific pose and expression from sketch unless narrative explicitly changes them. Treat visibility and contacts as evidence and uncertainty as a warning, never a positive generation instruction. Do not complete hidden limbs or ambiguous contacts, or invent limb ownership. Keep only supported pose details, including meaningful occlusion; explicit scene overrides remain authoritative. Do not promote portrait accessories into permanent identity; only explicit facts establish those. Preserve distinctive hair length, texture, volume, eye color, marks and physical traits. Preserve positions using image-relative coordinates. Never use literary names, slot labels, LoRA loading syntax or triggers in values. Each role is a short unambiguous visual or spatial noun phrase without action clauses, not a slot label. Keep global interaction and composition consistent with those roles; no invented extra figures unless requested. Environment only visible setting, scenery and objects. Style follows art direction (default polished semi-realistic fantasy digital RPG illustration, cinematic lighting); negative_style only unwanted rendering (default pencil sketch, paper texture, oil painting, watercolor). For zero active slots, focus on scenery/objects, unless people explicitly requested. Return every requested string field, empty where irrelevant. Keep slot fields under 25 words and global fields under 55 words. Do not repeat permanent physical traits in clothing/accessory fields.'''
 
 
 def compact(*texts):
-    return ', '.join(unique([t for text in texts for t in tags(text or '')]))
+    return ', '.join(unique([t for text in texts for t in tags(text or '') if not is_absence(t)]))
 
 
 def dump(obj):
@@ -149,6 +150,12 @@ class RPGIdentityAnalyzer:
             else:
                 result = dict(cached)
                 report.append(f'Identity {s.upper()}: cache hit; no Ollama call.')
+            # Facts already carry any explicitly permanent accessory. Never promote
+            # an accessory guessed by the portrait model through this field.
+            result = dict(result)
+            if result.get('essential_accessories') and not is_absence(result['essential_accessories']):
+                report.append(f'Identity {s.upper()}: ignored observed accessory; use explicit permanent facts.')
+            result['essential_accessories'] = ''
             identities[s] = {'facts': facts, 'observed': result, 'source': 'portrait'}
         return dump(identities), '\n'.join(report) or 'No active character identities.'
 
@@ -169,22 +176,29 @@ class RPGSketchAnalyzer:
         sketch = visual_inputs['sketch']
         if sketch is None:
             return '{}', 'Sketch analysis disabled; no Ollama call.'
-        keys = slot_keys(scene['active']) + ('interaction', 'environment', 'composition')
+        keys = slot_keys(scene['active']) + tuple(f'{f}_{s}' for s in scene['active'] for f in SKETCH_EVIDENCE_FIELDS) + ('interaction', 'environment', 'composition')
         prompt = dump({'active_slots': {s:scene['names'][s] for s in scene['active']}, 'narrative':scene['narrative']})
         result, report = generate(config, SKETCH_SYSTEM, prompt, keys, [image_bytes(sketch)], stage='Sketch')
-        return dump(result), report
+        warnings = [f'Sketch {s.upper()}: review uncertainty: {result[f"uncertainty_{s}"]}'
+                    for s in scene['active'] if result[f'uncertainty_{s}'].strip() and not is_absence(result[f'uncertainty_{s}'])]
+        return dump(result), '\n'.join([report, *warnings])
 
 
 class RPGPromptSynthesis:
     @classmethod
     def INPUT_TYPES(cls):
         return {'required': {'scene': ('RPG_SCENE',), 'identities_json': ('STRING', {'forceInput':True}),
-                             'sketch_json': ('STRING', {'forceInput':True}), 'config': ('RPG_OLLAMA_CONFIG',)}}
+                             'sketch_json': ('STRING', {'forceInput':True}), 'config': ('RPG_OLLAMA_CONFIG',)},
+                'optional': {'identity_preservation': (['concise', 'strict'], {'default': 'concise'}),
+                             'include_spatial_roles': ('BOOLEAN', {'default': False})}}
     RETURN_TYPES = ('STRING', 'RPG_SCENE', 'STRING', 'STRING')
     RETURN_NAMES = ('raw_json', 'resolved_scene', 'report', 'synthesis_details')
     FUNCTION = 'synthesize'
     CATEGORY = 'RPG Illustration/VLM'
-    def synthesize(self, scene, identities_json, sketch_json, config):
+    def synthesize(self, scene, identities_json, sketch_json, config,
+                   identity_preservation='concise', include_spatial_roles=False):
+        if identity_preservation not in ('concise', 'strict'):
+            raise ValueError('Unknown identity_preservation mode.')
         identities, sketch = parse_object(identities_json), parse_object(sketch_json)
         active = scene['active']
         if set(identities) != set(active):
@@ -193,25 +207,40 @@ class RPGPromptSynthesis:
         keys = tuple(f'identity_{s}' for s in active) + slot_keys(active) + GLOBAL_KEYS + ('negative_style',)
         prompt = dump({'active_slots': {s:scene['names'][s] for s in active}, 'identities': identities,
                        'sketch_observations': sketch, 'manual_profiles_and_overrides': scene['profiles'],
+                       'identity_preservation': identity_preservation,
                        'narrative':scene['narrative'], 'art_direction':scene['art_direction']})
         system = SYNTHESIS_SYSTEM + '\nidentity_* fields: permanent physical features only; authoritative facts override observed details. No clothing, pose, temporary accessories or style in identity_*.'
         result, report = generate(config, system, prompt, keys, stage='Synthesis')
         out = {k:'' for k in KEYS}
         out.update({k:result[k] for k in (*GLOBAL_KEYS, 'negative_style')})
-        resolved = {**scene, 'visual_roles':{}, 'regional_details':{}}
+        resolved = {**scene, 'visual_roles':{}, 'regional_details':{},
+                    'include_spatial_roles': include_spatial_roles}
         rules = IdentityRules(scene)
         notes = []
         for s in active:
             p = scene['profiles'][s]
             role = without_accents(result[f'role_{s}']).strip()
-            if (not role or re.search(r'\b(?:character|slot|person|figure)\s+[A-F]\b',role,re.I)
+            if (not role or is_absence(role) or re.search(r'\b(?:character|slot|person|figure)\s+[A-F]\b',role,re.I)
                     or (rules.pattern and rules.pattern.search(role))):
                 role = ''
                 notes.append(f'Character {s.upper()}: no reliable visual role; check global references.')
             resolved['visual_roles'][s] = role
-            identity = p['identity'] if p['mode'] == 'manual' else result[f'identity_{s}']
-            if not identity and p['identity']:
-                identity = p['identity']
+            facts = compact(p['identity'])
+            generated_identity = compact(result[f'identity_{s}'])
+            if p['mode'] == 'manual' or (identity_preservation == 'strict' and facts):
+                identity = facts
+                source = 'manual' if p['mode'] == 'manual' else 'strict canonical facts'
+            else:
+                identity = generated_identity or facts
+                source = 'synthesis' if generated_identity else 'canonical fallback'
+            notes.append(f'Character {s.upper()}: identity source = {source}. Effective identity: {identity}')
+            # This is a lexical comparison, not a semantic check of paraphrases.
+            missing = [t for t in tags(facts) if normalized(t).rstrip('.') not in normalized(generated_identity)]
+            if missing and p['mode'] != 'manual':
+                notes.append(f'Character {s.upper()}: canonical tags not found verbatim in synthesis: ' + ', '.join(missing))
+            uncertainty = sketch.get(f'uncertainty_{s}', '')
+            if uncertainty.strip() and not is_absence(uncertainty):
+                notes.append(f'Character {s.upper()}: sketch uncertainty (review only): {uncertainty}')
             clothing = p['clothing_override'] or result[f'clothing_{s}']
             accessories = p['accessories_override'] or result[f'accessories_{s}']
             out[f'character_{s}'] = compact(identity, clothing, accessories)
@@ -254,7 +283,10 @@ class RPGPromptBuilderV4(RPGPromptBuilder):
             if s not in scene['active']:
                 outputs.append(''); continue
             details = rules.clean_tags(scene.get('regional_details',{}).get(s,''),f'character_{s}',notes)
-            outputs.append(merge(tags(rules.field(data[f'character_{s}'], f'character_{s}', notes)) + details + tags(base[0])))
+            role = []
+            if scene.get('include_spatial_roles', False):
+                role = rules.clean_tags(scene.get('visual_roles', {}).get(s, ''), f'character_{s}', notes)
+            outputs.append(merge(tags(rules.field(data[f'character_{s}'], f'character_{s}', notes)) + role + details + tags(base[0])))
         report = '\n\n'.join(f'Character {s.upper()} positive:\n{outputs[i+2]}' for i,s in enumerate(SLOTS) if s in scene['active'])
         report += '\n\nShared negative (additional_negative is appended in each LoRA node):\n' + base[1]
         if notes:

@@ -1,6 +1,6 @@
 # RPG Illustration Engine
 
-Moteur local d’illustration fantasy pour ComfyUI, conçu pour des scènes de jeu de rôle de zéro à six personnages. Version initiale du dépôt : **workflow v2.3 bêta / custom nodes v0.4 bêta**.
+Moteur local d’illustration fantasy pour ComfyUI, conçu pour des scènes de jeu de rôle de zéro à six personnages. Version actuelle : **workflow v2.4 bêta / custom nodes v0.5 bêta**.
 
 ## Architecture
 
@@ -8,10 +8,22 @@ Portraits → analyse d’identité individuelle (cache RAM) ; croquis → analy
 
 Les portraits servent à l’identité, le croquis et les instructions de scène aux tenues et aux postures. Les identifiants LoRA exacts sont isolés dans leurs champs régionaux. Le moteur Ollama est local (HTTP loopback uniquement), avec schémas JSON, retries bornés et diagnostics. Aucun service cloud n’est requis.
 
+## v0.5 bêta — fiabilité des prompts
+
+Dans `RPG Prompt Synthesis`, deux réglages facultatifs sont disponibles :
+- `identity_preservation` : `concise` conserve la synthèse historique ; `strict` reprend directement les faits permanents renseignés, avant normalisation et isolation des triggers. Sans faits, la synthèse reste utilisée. Le mode strict ne complète pas automatiquement un profil incomplet ; le mode manuel conserve son fonctionnement.
+- `include_spatial_roles` : ajoute aux prompts régionaux les rôles visuels validés lexicalement, sans déduire leur position de l'ordre des slots. Les rôles absents, invalides ou dupliqués sont signalés ou écartés.
+
+Le nouveau workflow v2.4 active `strict` et les rôles spatiaux. Les anciens workflows gardent les valeurs de compatibilité `concise` et `false` en l'absence des réglages. Sauvegarder les workflows personnalisés sous un nom distinct et régler ces deux champs sur le nœud existant après mise à jour ; les connexions et le moteur graphique ne changent pas.
+
+L'analyse du croquis ajoute `visibility_*`, `contacts_*` et `uncertainty_*` pour chaque slot actif. Les ambiguïtés sont rapportées dans les diagnostics ; la synthèse reçoit la consigne de ne pas transformer une hypothèse en détail de pose. Les onze clés finales restent inchangées. Ce guidage ne garantit pas la véracité des observations ni l'anatomie. Le validateur écarte les marqueurs d'absence isolés sans supprimer les descriptions utiles d'occlusion ni les triggers exacts. L'analyse d'identité écarte les accessoires supposés dans le champ `essential_accessories` ; les accessoires permanents doivent être renseignés dans les faits.
+
+Validation : 34 tests unitaires CPU réussis (dont 4 nouveaux), avec réponses VLM et opérations ComfyUI simulées. Les 107 nœuds, 156 liens et 14 groupes sont conservés ; liens vérifiés dans les deux sens et absence de cycle. La v0.4 a été testée en conditions réelles sur un cas à trois personnages ; la v0.5 reste à valider dans ComfyUI/Ollama et sur GPU. Aucun nouveau modèle ni dépendance. Cache disque, Multi-ControlNet avancé et detailers restent à développer.
+
 ## Organisation
 
 - `RPG_Illustration_Nodes/` : extension Python, documentation, changelog et tests.
-- `Workflows/RPG Illustration Engine.json` : workflow ComfyUI v2.3, modèle neutralisé.
+- `Workflows/RPG Illustration Engine.json` : workflow ComfyUI v2.4, modèle neutralisé.
 - `AGENTS.md` : contexte technique et règles de contribution pour les agents IA.
 
 ## Installation
@@ -32,4 +44,4 @@ Depuis la racine, avec Python/PyTorch/Pillow disponibles :
 python -m unittest discover -s RPG_Illustration_Nodes/tests -v
 ```
 
-Les 30 tests unitaires CPU couvrent notamment les combinaisons de slots, les schémas JSON, le cache et le routage simulé. Le workflow est une bêta : exécution réelle de v0.4 dans ComfyUI/Ollama, rendu GPU et consommation mémoire à valider. Les LoRA peuvent conserver des biais vestimentaires ; le guidage spatial ne garantit pas l’anatomie. IP-Adapter, detailers et upscale restent des pistes futures. Le dépôt ne contient pas les ressources privées ni les poids de modèles.
+Les 34 tests unitaires CPU couvrent notamment les combinaisons de slots, les schémas JSON, le cache et le routage simulé. Le workflow est une bêta : v0.4 testée sur un cas réel à trois personnages ; v0.5 et consommation mémoire à valider en conditions réelles. Les LoRA peuvent conserver des biais vestimentaires ; le guidage spatial ne garantit pas l’anatomie. IP-Adapter, detailers et upscale restent des pistes futures. Le dépôt ne contient pas les ressources privées ni les poids de modèles.
