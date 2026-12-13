@@ -131,3 +131,8 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 
 - FD4 completed : A/B/C sampled dans cet ordre, seeds 123456789/790/791, pixels 28 804/36 688/35 977, durées 6,111/6,142/5,920 s (somme 18,173 s). Feather 16, denoise .15, steps 16, CFG 5, target_size 512, padding .35, guards 5/10, filtre ON. Validation fonctionnelle sur un cas, pas de mesure VRAM ni preuve d'étanchéité exacte.
 - Retour explicite utilisateur : corrections insuffisamment fortes. Ne pas considérer .15 comme réglage qualitatif validé. Proposition pour la prochaine campagne FD5 déjà prévue : utiliser un denoise .45 sur une illustration de portraits générique, autres paramètres constants, pour évaluer un réglage plus marqué tout en mesurant la VRAM. Pas de nouvelle campagne ajoutée ni de modification des défauts. La fidélité des identités et des détails reste à vérifier ; avertissements ratio persistants.
+
+### 2026-12-14 — Passage multipersonnage à denoise 0.45
+
+- Rapport completed, A/B/C sampled, mêmes crops, seeds et compteurs que FD4, durées 6,656/6,108/5,744 s (total 18,508 s contre 18,173 s à .15). Feather 16, steps 16, CFG 5, target_size 512, padding .35, guards 5/10, filtre ON. Corrections faciales plus visibles sur aperçu, lissage résiduel ; gain qualitatif non confirmé par utilisateur. Aucun échec rapporté.
+- FD5 partiel : aucune mesure VRAM fournie, ne pas valider le benchmark sur les seules durées. Prochaine action : relever la mémoire GPU dédiée pendant une exécution de la configuration retenue sur une illustration générique, puis FD6 déjà prévu. Aucun test hors programme ni changement de code ou défaut.
