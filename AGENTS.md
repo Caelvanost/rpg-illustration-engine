@@ -136,3 +136,8 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 
 - Rapport completed, A/B/C sampled, mêmes crops, seeds et compteurs que FD4, durées 6,656/6,108/5,744 s (total 18,508 s contre 18,173 s à .15). Feather 16, steps 16, CFG 5, target_size 512, padding .35, guards 5/10, filtre ON. Corrections faciales plus visibles sur aperçu, lissage résiduel ; gain qualitatif non confirmé par utilisateur. Aucun échec rapporté.
 - FD5 partiel : aucune mesure VRAM fournie, ne pas valider le benchmark sur les seules durées. Prochaine action : relever la mémoire GPU dédiée pendant une exécution de la configuration retenue sur une illustration générique, puis FD6 déjà prévu. Aucun test hors programme ni changement de code ou défaut.
+
+### 2026-12-14 — FD5, première capture VRAM non concluante
+
+- CSV NVIDIA : RTX 4070 Ti SUPER, 77 échantillons sur 15,620 s, VRAM totale 16 376 MiB, initiale 6 409, finale 6 435, min/max 6 407/6 473, moyenne 6 448,25 MiB, marge au pic 9 903 MiB ; charge GPU moyenne 11,21 %, max 30 %, température max 46,28 °C. Mesures globales GPU, non spécifiques au Detailer.
+- Capture trop courte pour couvrir les 18,508 s de retouches du passage précédent, charge faible ; cache ou fenêtre hors sampling possibles, non démontrés. Rapport de cette exécution non fourni. FD5 reste partiel ; ne pas valider le pic VRAM en charge. Reprendre uniquement FD5 avec journal démarré avant le lancement et arrêté après fin effective ; modifier le detail_seed (par exemple +1) si nécessaire pour invalider le cache du Detailer sans modifier la base, et joindre le rapport correspondant. Aucun nouveau test hors programme ni changement de code.
