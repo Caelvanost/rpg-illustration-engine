@@ -64,3 +64,9 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 - FM4-B réexécuté à 22:45 : feather=8, autres paramètres inchangés (edge_guard=5, neighbor_guard=10, min_coverage=.25, filtre ON, detailer OFF). Les compteurs A/B/C restent 28 804/36 688/35 977, couvertures 72,67/73,65/88,88 %, composantes 1/1/2, suppressions 0/0/418. Boîtes et attributions identiques dans les rapports ; aucune retouche.
 - Aperçu : bords adoucis par rapport à FM4-A, fragment isolé absent, aucun débordement nouveau apparent. Confirmation de la référence FM5-B sur ce cas ; les résultats amont peuvent être en cache, pas de preuve de reproductibilité à froid ni de mesure des tenseurs alpha. Avertissements de ratio persistants.
 - Prochain test FM4-C : feather=16 uniquement, puis FM4-D à 32 si disponible.
+
+### 2026-12-13 — FM4-C (feather 16 px)
+
+- Essai exécuté : feather=16, edge_guard=5, neighbor_guard=10, min_coverage=.25, filter_components=True, detailer OFF. Compteurs identiques à FM4-A/B : A/B/C 28 804/36 688/35 977 pixels, couvertures 72,67/73,65/88,88 %, composantes 1/1/2, suppressions 0/0/418 ; total 101 469. Attributions YuNet inchangées.
+- Aperçu : transition plus progressive qu'à 8 px, régions principales conservées visuellement, fragment isolé absent, aucun nouveau débordement apparent. Aucune retouche. FM4-C conforme sur ce cas ; efficacité graphique après sampling et alpha brut non vérifiés, avertissements ratio persistants.
+- Prochaine action FM4-D : feather=32 si autorisé par le widget, autres paramètres fixes. Puis bilan comparatif et suite CPU complète avant sampling. Ne pas modifier les valeurs par défaut sur ces seuls aperçus.
