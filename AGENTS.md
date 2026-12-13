@@ -58,3 +58,9 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 - Compteurs identiques pour les deux essais : A 28 804 pixels / 72,67 %, B 36 688 / 73,65 %, C 35 977 / 88,88 % ; composantes détectées 1/1/2, pixels supprimés 0/0/418. Total 101 469. Attributions et boîtes YuNet inchangées dans les rapports.
 - Aperçu feather=0 : frontières nettes, contrairement à feather=8 ; fragment isolé toujours absent, aucun nouveau débordement apparent. Aucune retouche exécutée. FM4-A/B conformes sur ce cas ; alpha brut non mesuré, avertissements ratio A–C persistants. Ne pas assimiler l'aperçu à une preuve d'étanchéité pixel par pixel.
 - Prochaine action : FM4-C, feather=16 uniquement, puis FM4-D feather=32 ; garder les autres paramètres et l'image fixes. Ensuite bilan FM4 et suite CPU complète avant sampling.
+
+### 2026-12-13 — FM4-B (confirmation à 8 px)
+
+- FM4-B réexécuté à 22:45 : feather=8, autres paramètres inchangés (edge_guard=5, neighbor_guard=10, min_coverage=.25, filtre ON, detailer OFF). Les compteurs A/B/C restent 28 804/36 688/35 977, couvertures 72,67/73,65/88,88 %, composantes 1/1/2, suppressions 0/0/418. Boîtes et attributions identiques dans les rapports ; aucune retouche.
+- Aperçu : bords adoucis par rapport à FM4-A, fragment isolé absent, aucun débordement nouveau apparent. Confirmation de la référence FM5-B sur ce cas ; les résultats amont peuvent être en cache, pas de preuve de reproductibilité à froid ni de mesure des tenseurs alpha. Avertissements de ratio persistants.
+- Prochain test FM4-C : feather=16 uniquement, puis FM4-D à 32 si disponible.
