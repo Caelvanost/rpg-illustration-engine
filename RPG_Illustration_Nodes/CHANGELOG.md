@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7 alpha 1 — correctif du sélecteur de modèle
+- `model_name` devient un COMBO natif listant les fichiers ONNX locaux du dossier face_detection, avec option `(None)` et message explicite si aucun modèle sélectionné à l'activation.
+- Workflow public et migration mis à jour ; tests ciblés ajoutés, non exécutés. Aucun changement de détection ni de rendu.
+
 ## v0.7 alpha 1 — détection de visages régionale
 - Nouveau nœud CPU opt-in YuNet, association spatiale aux masques, aperçu annoté et rapport JSON ; aucune retouche.
 - Branche d'aperçu indépendante, migration personnelle non destructive, aperçu et rapport mutés par défaut.

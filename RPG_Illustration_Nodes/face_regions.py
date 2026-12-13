@@ -5,6 +5,23 @@ from pathlib import Path
 from .scene import SLOTS
 
 DEFAULT_MODEL = 'face_detection_yunet_2023mar.onnx'
+NO_MODEL = '(None)'
+
+
+def face_model_directory():
+    from folder_paths import models_dir
+    return (Path(models_dir) / 'face_detection').resolve()
+
+
+def face_model_choices():
+    """List local ONNX files in the same directory used by the detector."""
+    directory = face_model_directory()
+    if not directory.is_dir():
+        return [NO_MODEL]
+    names = sorted((p.name for p in directory.iterdir()
+                    if p.is_file() and p.suffix.lower() == '.onnx'
+                    and p.resolve().parent == directory), key=lambda n: (n.casefold(), n))
+    return [NO_MODEL, *names]
 
 
 def align_mask(mask, height, width):
@@ -60,14 +77,15 @@ def associate(boxes, masks, active, minimum=.50, margin=.15):
 
 
 def detect_boxes(image, model_name, confidence, max_side):
-    import cv2
-    from folder_paths import models_dir
+    if model_name == NO_MODEL:
+        raise ValueError('RPG Face Detector: select a local YuNet ONNX model from models/face_detection.')
     if Path(model_name).name != model_name or '/' in model_name or chr(92) in model_name or not model_name.lower().endswith('.onnx'):
         raise ValueError('Select a local ONNX filename, not a path or URL.')
-    directory = (Path(models_dir) / 'face_detection').resolve()
+    directory = face_model_directory()
     model = (directory / model_name).resolve()
     if model.parent != directory or not model.is_file():
         raise FileNotFoundError(f'Put {model_name} in ComfyUI models/face_detection. No automatic download.')
+    import cv2
     if not hasattr(cv2, 'FaceDetectorYN'):
         raise RuntimeError('OpenCV FaceDetectorYN is unavailable; use a compatible OpenCV build.')
     h, w = image.shape[1:3]
@@ -113,9 +131,10 @@ def draw_preview(image, regions):
 class RPGRegionalFaceDetector:
     @classmethod
     def INPUT_TYPES(cls):
+        choices = face_model_choices()
         return {'required': {
             'enabled': ('BOOLEAN', {'default': False}),
-            'model_name': ('STRING', {'default': DEFAULT_MODEL}),
+            'model_name': (choices, {'default': DEFAULT_MODEL if DEFAULT_MODEL in choices else NO_MODEL}),
             'confidence': ('FLOAT', {'default': .65, 'min': .05, 'max': .99, 'step': .05}),
             'min_overlap': ('FLOAT', {'default': .50, 'min': .05, 'max': 1., 'step': .05}),
             'min_margin': ('FLOAT', {'default': .15, 'min': 0., 'max': 1., 'step': .05}),

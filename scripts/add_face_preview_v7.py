@@ -49,10 +49,10 @@ def migrate(source):
         if q['link'] is not None or p['type']!=q['type']:raise ValueError('Invalid new connection.')
         p['links']=(p.get('links') or [])+[next_link];q['link']=next_link
         links[next_link]=[next_link,a['id'],si,b['id'],ti,p['type']];next_link+=1
-    widgets=[('enabled','BOOLEAN'),('model_name','STRING'),('confidence','FLOAT'),('min_overlap','FLOAT'),
+    widgets=[('enabled','BOOLEAN'),('model_name','COMBO'),('confidence','FLOAT'),('min_overlap','FLOAT'),
              ('min_margin','FLOAT'),('max_side','INT'),('solo_use_mask','BOOLEAN')]
     slots='abcdef'
-    values=[False,'face_detection_yunet_2023mar.onnx',.65,.5,.15,1024,False]
+    values=[False,'(None)',.65,.5,.15,1024,False]
     detector=add('RPGRegionalFaceDetector','Regional Face Detector — preview only',[x+40,y+80],[400,500],
         [port(n,t,widget=True) for n,t in widgets]+[port('image','IMAGE',optional=True),port('scene','RPG_SCENE',optional=True)]
         +[port('mask_'+s,'MASK',optional=True) for s in slots],

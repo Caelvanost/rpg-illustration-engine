@@ -1,8 +1,10 @@
 """CPU spatial matching and lazy execution tests (detector mocked)."""
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import torch
-from RPG_Illustration_Nodes.face_regions import RPGRegionalFaceDetector, associate, align_mask
+from RPG_Illustration_Nodes.face_regions import RPGRegionalFaceDetector, associate, align_mask, face_model_choices, detect_boxes, DEFAULT_MODEL, NO_MODEL
 
 class FaceRegionsTests(unittest.TestCase):
     def setUp(self):
@@ -49,3 +51,23 @@ class FaceRegionsTests(unittest.TestCase):
         self.assertEqual(data['missing_slots'],[])
         self.assertTrue(torch.equal(image,torch.zeros_like(image)))
         self.assertEqual(preview.shape,image.shape)
+
+    def test_model_dropdown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / 'face_detection'
+            with patch('RPG_Illustration_Nodes.face_regions.face_model_directory', return_value=directory):
+                self.assertEqual(face_model_choices(), [NO_MODEL])
+                self.assertEqual(RPGRegionalFaceDetector.INPUT_TYPES()['required']['model_name'][1]['default'], NO_MODEL)
+                directory.mkdir()
+                (directory / DEFAULT_MODEL).touch()
+                (directory / 'other.ONNX').touch()
+                (directory / 'notes.txt').touch()
+                (directory / 'directory.onnx').mkdir()
+                (directory / 'directory.onnx' / 'nested.onnx').touch()
+                choices, options = RPGRegionalFaceDetector.INPUT_TYPES()['required']['model_name']
+                self.assertEqual(choices, [NO_MODEL, DEFAULT_MODEL, 'other.ONNX'])
+                self.assertEqual(options['default'], DEFAULT_MODEL)
+
+    def test_no_model_selection(self):
+        with self.assertRaisesRegex(ValueError, 'select a local YuNet'):
+            detect_boxes(None, NO_MODEL, .65, 1024)
