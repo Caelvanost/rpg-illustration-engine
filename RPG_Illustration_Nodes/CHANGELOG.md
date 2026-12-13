@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6 beta
+- Préprocesseurs automatiques/manuels optionnels ; OpenPose régional expérimental par masques A–F, fusion screen.
+- Presets Multi-ControlNet avec valeurs effectives et mode Custom rétrocompatible.
+- Workflow v2.5 : 114 nœuds, 181 liens, 15 groupes ; aperçu par carte, tous désactivés/mutés par défaut.
+- Export des réglages graphiques soumis dans le Markdown ; console pour les applications ControlNet réussies.
+- Tests CPU ajoutés, non exécutés dans cette session ; vérification structurelle du graphe (liens et DAG). Validation réelle v2.5 à faire.
+
 ## v0.5.1 beta
 - Nœud RPG Debug Markdown : export local facultatif des neuf diagnostics, UTF-8, fichiers uniques, aucune requête supplémentaire.
 - Workflow v2.4.1 : 108 nœuds, 165 liens, 14 groupes ; export désactivé par défaut, paramètres existants inchangés.

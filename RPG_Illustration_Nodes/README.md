@@ -1,6 +1,29 @@
-# RPG Illustration Nodes v0.5.1 beta
+# RPG Illustration Nodes v0.6 beta
 
 Extension locale ComfyUI pour des illustrations fantasy/RPG. Workflow associé : `Workflows/RPG Illustration Engine.json`.
+
+## v0.6 bêta / Engine v2.5 — Contrôle graphique modulaire
+
+Le workflow canonique contient quatre étages ControlNet chaînés, quatre nœuds `RPG Control Map` et un `RPG ControlNet Preset`. Les LoRA régionaux, le VLM et les onze champs restent inchangés. Tous les contrôles sont désactivés dans le modèle public, preset Custom ; choisir les modèles locaux avant activation. Les cartes partent du croquis original, indépendamment de l'analyse VLM. Le mode **manual** accepte une carte déjà préparée sans inversion ; connecter `manual_map`. Les aperçus natifs sont mutés par défaut pour ne pas déclencher des préprocesseurs inutiles ; réactiver individuellement un Preview Image pour examiner une carte avec Save Image muté, puis le remuter si souhaité. Les sorties de carte ne sont pas nécessaires quand l'étage est désactivé.
+
+| Preset | Scribble | Lineart | Depth |
+|---|---|---|---|
+| Custom | Réglages des nœuds | Réglages des nœuds | Réglages des nœuds |
+| Scribble Only | 1.0 / fin .85 | OFF | OFF |
+| Depth Only | OFF | OFF | 1.0 / fin 1.0 |
+| Scribble + Lineart | 1.0 / fin .85 | .30 / fin .85 | OFF |
+| Depth + Lineart | OFF | .30 / fin .85 | 1.0 / fin 1.0 |
+| Disabled | OFF | OFF | OFF |
+
+Début 0 pour les presets ; OpenPose OFF sauf réglage Custom. Les presets remplacent activation/force/fenêtre uniquement ; ils ne changent pas les widgets, le modèle, le mode ou la carte. Custom retrouve les valeurs individuelles (le booléen Scribble historique reste connecté). Utiliser Xinsir SDXL Scribble/OpenPose/Depth et MistoLine Rank 256 avec les cartes correspondantes, sous réserve de compatibilité de la version installée. Les modèles ne sont pas fournis. Automatique : Scribble = inversion native du croquis ; Lineart = Realistic, Coarse, Anime ou AnyLine ; Depth = Depth Anything V2 relatif (Base par défaut, Large disponible) ; OpenPose = DWPose global. Les préprocesseurs non Scribble nécessitent `comfyui_controlnet_aux`, résolu uniquement à l'exécution ; le plugin peut télécharger ses propres poids au premier usage. Sans ce plugin, modes manuel et Scribble restent utilisables. Installer et vérifier les dépendances avant activation.
+
+OpenPose régional expérimental : sélectionner `mode=regional` sur la carte OpenPose, connecter la scène et les masques A–F ; seules les silhouettes actives sont traitées, à leur position originale sur fond blanc. Vérifier les masques alignés (même ratio), puis les cartes. Fusion screen des images sur fond noir, comme le prototype R3 ; pas de fusion des keypoints, recadrage, édition ou filtrage de confiance dans cette livraison. Réglages R1 : YOLO-NAS M, 384 ONNX, 1024, corps/mains/visage, adaptation Xinsir activée. La détection ne reconstitue pas les membres occultés.
+
+Le Markdown opt-in ajoute une section **Graphics configuration (submitted)** : paramètres du graphe API soumis, noms des modèles, sampler/seed, dimensions, LoRA et négatifs supplémentaires, contrôles et sources de cartes, valeurs effectives calculables des presets. Les liens non résolus sont indiqués comme références. Ce n'est pas une trace d'exécution GPU : les nœuds peuvent être en cache, non exécutés ou contournés ; les applications natives réussies sont annoncées dans la console. L'export n'impose pas de génération et ne contient pas d'images ni de poids. Le rapport est local et peut contenir des chemins, noms de ressources ou prompts privés : ne pas le versionner.
+
+Tests manuels sur un seul croquis générique à trois personnages / seed fixe : Scribble conserve la composition ; DWPose régional améliore la détection mais OpenPose n'a pas montré de gain anatomique clair ; Scribble + Lineart et Depth + Lineart sont deux références provisoires, Depth seul a également conservé la composition après correction d'un essai où Scribble était resté activé. Les cartes Base/Large étaient proches. Les mains partiellement masquées ne sont pas en soi des défauts à corriger. Aucune généralisation à d'autres scènes. Les nouveaux nœuds et le graphe v2.5 restent à tester dans ComfyUI réel ; tests CPU ajoutés mais non exécutés dans cette session. Pas de nouveau téléchargement automatique par RPG Nodes lui-même.
+
+Pour un workflow personnel v2.4.1, sauvegarder une copie et utiliser le script `scripts/migrate_controlnet_v6.py` (voir son aide et limites) ou importer le modèle public et reporter les réglages privés. Ne jamais écraser le workflow personnel.
 
 ## v0.5 bêta — fiabilité des prompts
 

@@ -26,3 +26,8 @@ for _cls, _name in (
 from .debug_export import RPGDebugMarkdown
 NODE_CLASS_MAPPINGS['RPGDebugMarkdown'] = RPGDebugMarkdown
 NODE_DISPLAY_NAME_MAPPINGS['RPGDebugMarkdown'] = 'RPG Debug Markdown'
+
+from .control_maps import RPGControlPreset, RPGControlMap
+for _cls, _name in ((RPGControlPreset, 'RPG ControlNet Preset'), (RPGControlMap, 'RPG Control Map')):
+    NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
+    NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name

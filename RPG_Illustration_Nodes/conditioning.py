@@ -1,5 +1,6 @@
 """Compose native ComfyUI hook conditionings without evaluating disabled branches."""
 from .scene import SLOTS
+from .control_maps import effective_config
 
 NONE = '(None)'
 
@@ -115,17 +116,19 @@ class RPGOptionalControlNet:
             'strength': ('FLOAT', {'default': .5, 'min': 0., 'max': 2., 'step': .05}),
             'start_percent': ('FLOAT', {'default': 0., 'min': 0., 'max': 1., 'step': .01}),
             'end_percent': ('FLOAT', {'default': .65, 'min': 0., 'max': 1., 'step': .01}),
-        }, 'optional': {'image': ('IMAGE', {'lazy': True}), 'vae': ('VAE', {'lazy': True})}}
+        }, 'optional': {'image': ('IMAGE', {'lazy': True}), 'vae': ('VAE', {'lazy': True}), 'preset': ('RPG_CONTROL_CONFIG',)}}
     RETURN_TYPES = ('CONDITIONING','CONDITIONING')
     RETURN_NAMES = ('positive','negative')
     FUNCTION = 'apply'
     CATEGORY = 'RPG Illustration/ControlNet'
     DESCRIPTION = 'Disabled: passes conditioning through, no model load. Enabled: connect a matching prepared control map and select its SDXL model.'
-    def check_lazy_status(self, enabled, strength, **kw):
+    def check_lazy_status(self, enabled, strength, start_percent=0., end_percent=.65, preset=None, **kw):
+        enabled, strength, _, _ = effective_config(enabled, strength, start_percent, end_percent, preset)
         if not enabled or strength == 0:
             return []
         return [k for k in ('image','vae') if k in kw and kw[k] is None]
-    def apply(self, positive, negative, enabled, control_net_name, strength, start_percent, end_percent, image=None, vae=None):
+    def apply(self, positive, negative, enabled, control_net_name, strength, start_percent, end_percent, image=None, vae=None, preset=None):
+        enabled, strength, start_percent, end_percent = effective_config(enabled, strength, start_percent, end_percent, preset)
         if not enabled or strength == 0:
             return positive, negative
         if control_net_name == NONE or image is None:
@@ -134,5 +137,7 @@ class RPGOptionalControlNet:
             raise ValueError('ControlNet start_percent must be smaller than end_percent.')
         from nodes import ControlNetLoader, ControlNetApplyAdvanced
         model, = ControlNetLoader().load_controlnet(control_net_name)
-        return ControlNetApplyAdvanced().apply_controlnet(positive=positive, negative=negative, control_net=model,
+        result = ControlNetApplyAdvanced().apply_controlnet(positive=positive, negative=negative, control_net=model,
                    image=image, strength=strength, start_percent=start_percent, end_percent=end_percent, vae=vae)
+        print(f'[RPG ControlNet] applied {control_net_name}: strength={strength}, start={start_percent}, end={end_percent}, map={tuple(image.shape)}')
+        return result

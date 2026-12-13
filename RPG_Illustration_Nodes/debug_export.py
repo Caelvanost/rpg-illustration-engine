@@ -2,6 +2,8 @@
 from datetime import datetime
 from pathlib import Path
 import os
+import json
+from .graphics_debug import snapshot_graph
 import re
 import tempfile
 from uuid import uuid4
@@ -41,14 +43,14 @@ class RPGDebugMarkdown:
     def INPUT_TYPES(cls):
         return {'required': {'enable_debug': ('BOOLEAN', {'default': False})},
                 'optional': {key: ('STRING', {'forceInput': True, 'lazy': True})
-                             for key, _, _ in SECTIONS}}
+                             for key, _, _ in SECTIONS}, 'hidden': {'prompt': 'PROMPT'}}
 
     RETURN_TYPES = ('STRING',)
     RETURN_NAMES = ('report_path',)
     FUNCTION = 'save'
     CATEGORY = 'RPG Illustration/Debug'
     OUTPUT_NODE = True
-    DESCRIPTION = 'When enabled, save the nine existing text diagnostics in a new local Markdown report. No additional VLM calls.'
+    DESCRIPTION = 'When enabled, save existing text diagnostics and submitted graphical settings in a new local Markdown report. No additional VLM or GPU calls.'
 
     @classmethod
     def IS_CHANGED(cls, enable_debug, **fields):
@@ -57,11 +59,15 @@ class RPGDebugMarkdown:
     def check_lazy_status(self, enable_debug, **fields):
         return [key for key, _, _ in SECTIONS if key in fields and fields[key] is None] if enable_debug else []
 
-    def save(self, enable_debug, **fields):
+    def save(self, enable_debug, prompt=None, **fields):
         if not enable_debug:
             return ('',)
         created = datetime.now().astimezone()
         report = render_report(fields, created)
+        if prompt is not None:
+            value = json.dumps(snapshot_graph(prompt), ensure_ascii=False, indent=2)
+            fence = '`' * max(3, 1 + max((len(m.group()) for m in re.finditer(r'`+', value)), default=0))
+            report += '## Graphics configuration (submitted)\n\n' + fence + 'json\n' + value + '\n' + fence + '\n'
         import folder_paths
         root = Path(folder_paths.get_output_directory()).resolve()
         directory = root / 'RPG_Debug'

@@ -21,7 +21,7 @@ Implémentation initiale livrée : mode strict facultatif, filtrage d'absence, r
 
 - [x] Implémenter et tester sur CPU les deux nouveaux réglages de synthèse.
 - [x] Conserver les onze champs, les identifiants de nœuds et les connexions.
-- [ ] Valider les nouveaux réglages avec Ollama et ComfyUI réels, puis comparer le rendu.
+- [x] Valider les nouveaux réglages avec Ollama et ComfyUI réels sur un cas à trois personnages, puis comparer le rendu.
 - [ ] Vérifier la pertinence des observations de visibilité, contacts et incertitude sur plusieurs croquis.
 - [ ] Confirmer que les rôles spatiaux n'introduisent pas de duplication ni de confusion.
 - [ ] Vérifier le comportement du cache après mise à jour ; cache persistant et optimisation du budget restent à développer.
@@ -99,7 +99,7 @@ Critère : sur des croquis génériques aux silhouettes superposées, les descri
 
 - [x] Premier test réel v0.5 à trois personnages : mode strict, rôles spatiaux et filtrage d'absence constatés dans les sorties ; rendu généré. Des approximations de pose et de visibilité persistent.
 - [x] Ajouter un interrupteur d'export Markdown local des neuf diagnostics ; six tests CPU réussis et migration non destructive vérifiée.
-- [ ] Valider l'export réel dans ComfyUI (activé, désactivé et exécutions répétées).
+- [x] Export Markdown activé et répété en conditions réelles ; désactivation réelle à confirmer.
 - [ ] Confirmer les observations d'occultation sur plusieurs croquis ; ne pas assimiler le test réel à une validation anatomique générale.
 
 ## v0.6 / Engine v2.5 — Contrôle graphique et anatomie
@@ -108,20 +108,34 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 
 - [x] Comparaison initiale de Scribble : force 0.80 / fin 0.65, force 0.80 / fin 0.85, puis force 1.00 / fin 0.85 (début 0.00). La dernière configuration est visuellement la plus fidèle sur le cas testé, sans supprimer les défauts anatomiques. Ne pas généraliser ces valeurs ni modifier les valeurs par défaut sans autres essais.
 - [x] Test C : la correction négative régionale ciblée a supprimé l'artefact de texture observé ; déformations résiduelles des visages et incohérences des membres/mains. Référence finale de la v2.3 sur ce cas uniquement.
-- [ ] Tester en premier OpenPose/DWPose pour les articulations, puis Lineart pour les contours et détails vestimentaires, puis Depth pour la profondeur et les occultations.
+- [x] Essais manuels DWPose global/régional, Lineart Realistic/Coarse/Anime/AnyLine et Depth Anything V2 Base/Large sur un cas à trois personnages. DWPose régional améliore la carte, sans gain anatomique démontré au sampling ; M5 (Scribble 1 / Lineart .3) et DPT5 (Depth 1 / Lineart .3) références provisoires ; Depth seul efficace sur le test corrigé. Comparaison visuelle, réglages graphiques non exportés dans les anciens rapports.
+- [x] Implémenter les quatre cartes automatiques/manuelles, OpenPose régional A–F par isolation et fusion screen, presets et aperçu facultatif (v0.6 bêta).
+- [x] Implémenter snapshot graphique soumis dans le Markdown ; les paramètres effectivement exécutés et durées GPU restent à instrumenter.
+- [ ] Exécuter les tests CPU v0.6 et valider le workflow réel, les presets, les modes manuels et le coût mémoire.
+- [ ] Recadrage régional, fusion POSE_KEYPOINT, filtrage par confiance et détecteur par personnage : expérimentations futures, non livrées.
+- [ ] Ajouter le mode visual_strict et une validation des contradictions anatomiques ; ne pas inventer les membres masqués.
 - [ ] Ajouter des aperçus des cartes ControlNet et vérifier visuellement la détection, les articulations, les contours et les occultations avant sampling.
 - [ ] Étudier un prétraitement facultatif des croquis : réduction des hachures et des traits parasites sans supprimer les contours, les détails utiles des mains et des vêtements. Comparer les cartes et les rendus avec/sans filtrage ; conserver l'image originale.
 - [ ] Vérifier la compatibilité SDXL des préprocesseurs et modèles, et la fiabilité des cartes sur des silhouettes superposées.
 - [ ] Vérifier la préservation du ratio d'aspect du croquis lors du redimensionnement vers le VLM et lors de l'adaptation à la résolution de génération ; éviter les déformations et contrôler l'alignement des masques. Distinguer le padding de l'analyse du redimensionnement ControlNet.
 - [ ] Garder chaque ControlNet facultatif et mesurer le coût VRAM, individuellement puis en combinaison, sur une configuration cible de 16 Go.
 - [ ] Améliorer les diagnostics de masques (aperçus, dimensions, couverture et chevauchements).
-- [ ] Évaluer les IP-Adapter régionaux pour la fidélité des identités, indépendamment des LoRA.
 ## v0.7 / Engine v2.6 — Retouches locales
 
 - [ ] Évaluer les retouches locales : Hand Detailer en priorité pour les mains, puis Face Detailer pour les expressions et visages, et inpainting régional. Vérifier que la retouche ne dégrade pas l'identité ni les contacts entre personnages.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 
-Ces pistes sont expérimentales. Les modules ControlNet supplémentaires sont préparés dans le workflow, mais leurs modèles, cartes et performances réelles restent à valider.
+## v0.8 / Engine v2.7 — IP-Adapter régional
+
+- [ ] Évaluer IP-Adapter régional avec LoRA et masques, sur des illustrations génériques.
+
+## v0.9 / Engine v2.8 — Ergonomie et performances
+
+- [ ] Optimiser VRAM, cache, migration et interface ; mesurer au lieu de supposer.
+
+## v1.0 / Engine v3.0 — Stabilisation
+
+- [ ] Validation réelle 0–6, documentation et régressions avant version stable.
 
 ## Critères transversaux de validation
 
