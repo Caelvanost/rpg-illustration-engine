@@ -131,6 +131,12 @@ def migrate(source, template):
         pv=clone(preview,[right+900,top+i*550])
         nodes[pv]['title']='Preview '+kind+' (unmute to inspect)'
         connect((m,'control_map'),pv,'images')
+    # Keep private nodes and groups intact; add a separate visible module.
+    groups=graph.setdefault('groups',[])
+    groups.append({'id':max([0,*[g.get('id',0) for g in groups]])+1,
+                   'title':'Control maps v2.5 — presets and previews',
+                   'bounding':[right-50,top-80,1320,2290],
+                   'color':'#6b527d','flags':{}})
     graph['nodes']=list(nodes.values())
     graph['links']=list(links.values())
     graph['last_node_id'],graph['last_link_id']=next_node,next_link
@@ -142,6 +148,15 @@ def migrate(source, template):
         if lid not in (out.get('links') or []) or inp['link']!=lid or out['type']!=typ or inp['type']!=typ:
             raise ValueError(f'Invalid link {lid}.')
         degree[b]+=1; adj[a].append(b)
+    for nid,n in nodes.items():
+        for i,p in enumerate(n.get('inputs',[])):
+            lid=p.get('link')
+            if lid is not None and (lid not in links or links[lid][3:5]!=[nid,i]):
+                raise ValueError(f'Dangling input link on {nid}.{p["name"]}.')
+        for i,p in enumerate(n.get('outputs',[])):
+            for lid in p.get('links') or []:
+                if lid not in links or links[lid][1:3]!=[nid,i]:
+                    raise ValueError(f'Dangling output link on {nid}.{p["name"]}.')
     queue=[nid for nid,d in degree.items() if not d]
     order=0
     while queue:
