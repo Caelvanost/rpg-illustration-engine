@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6 beta — workflow cleanup
+- Regroupe preset, étages/toggles intégrés, cartes et aperçus. Nettoyage non destructif des copies personnelles migrées ; conservation des sources de cartes encore connectées.
+- Aucun changement des nœuds Python de rendu. Vérification du graphe public ; script et import à tester.
+
 ## v0.6 beta
 - Préprocesseurs automatiques/manuels optionnels ; OpenPose régional expérimental par masques A–F, fusion screen.
 - Presets Multi-ControlNet avec valeurs effectives et mode Custom rétrocompatible.

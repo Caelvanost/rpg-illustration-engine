@@ -18,6 +18,7 @@ Le système cible une installation Windows/ComfyUI Desktop avec GPU NVIDIA de 16
 - `graphics_debug.py` : snapshot filtré du graphe API soumis, pas une preuve d'exécution.
 - `debug_export.py` : sortie Markdown locale facultative (neuf diagnostics et configuration graphique soumise), entrées paresseuses, export désactivé par défaut ; ne jamais publier les rapports privés.
 - `scripts/add_debug_export.py` : migration non destructive des workflows UI personnels.
+- `scripts/cleanup_controlnet_v6.py` : nettoyage et regroupement des workflows v2.5 migrés ; supprimer uniquement les anciens nœuds sans consommateur, conserver les sources manuelles et les réglages locaux.
 - `tests/` : tests unitaires CPU avec réponses Ollama et opérations ComfyUI simulées. `CHANGELOG.md` et `README.md` documentent les versions.
 
 ## Invariants techniques

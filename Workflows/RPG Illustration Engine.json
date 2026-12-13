@@ -1,6 +1,6 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 1,
+  "revision": 2,
   "last_node_id": 182,
   "last_link_id": 202,
   "nodes": [
@@ -1632,71 +1632,6 @@
       }
     },
     {
-      "id": 101,
-      "type": "Primitive boolean [Crystools]",
-      "pos": [
-        -1780,
-        2660
-      ],
-      "size": [
-        270,
-        58
-      ],
-      "flags": {},
-      "order": 24,
-      "mode": 0,
-      "properties": {
-        "Node name for S&R": "Primitive boolean [Crystools]",
-        "ue_properties": {
-          "version": "8.0.2",
-          "widget_ue_connectable": {},
-          "input_ue_unconnectable": {},
-          "title_regex": null,
-          "input_regex": null,
-          "group_regex": null,
-          "title_regex_invert": false,
-          "input_regex_invert": false,
-          "group_regex_invert": false,
-          "apply_to_unrepeated": 0,
-          "send_to_any": 0,
-          "string_to_combo": 0,
-          "repeated_type_rule": 0,
-          "group_restricted": 0,
-          "color_restricted": 0
-        }
-      },
-      "inputs": [
-        {
-          "dir": 3,
-          "localized_name": "boolean",
-          "name": "boolean",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "boolean"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "dir": 4,
-          "localized_name": "boolean",
-          "name": "boolean",
-          "type": "BOOLEAN",
-          "links": [
-            179
-          ]
-        }
-      ],
-      "title": "Enable Scribble (Custom preset)",
-      "widgets_values": [
-        false
-      ],
-      "widgets_values_named": {
-        "boolean": false
-      }
-    },
-    {
       "id": 90,
       "type": "RPGSplitSceneInputs",
       "pos": [
@@ -1708,7 +1643,7 @@
         1050
       ],
       "flags": {},
-      "order": 50,
+      "order": 49,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGSplitSceneInputs",
@@ -2161,7 +2096,7 @@
         220
       ],
       "flags": {},
-      "order": 54,
+      "order": 53,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2217,7 +2152,7 @@
         430
       ],
       "flags": {},
-      "order": 55,
+      "order": 54,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2273,7 +2208,7 @@
         370
       ],
       "flags": {},
-      "order": 67,
+      "order": 66,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2329,7 +2264,7 @@
         100
       ],
       "flags": {},
-      "order": 68,
+      "order": 67,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGPromptValidator",
@@ -2402,7 +2337,7 @@
         360
       ],
       "flags": {},
-      "order": 69,
+      "order": 68,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2458,7 +2393,7 @@
         300
       ],
       "flags": {},
-      "order": 70,
+      "order": 69,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2514,7 +2449,7 @@
         112
       ],
       "flags": {},
-      "order": 71,
+      "order": 70,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -2591,7 +2526,7 @@
         180
       ],
       "flags": {},
-      "order": 83,
+      "order": 82,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2647,7 +2582,7 @@
         112
       ],
       "flags": {},
-      "order": 72,
+      "order": 71,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -2724,7 +2659,7 @@
         180
       ],
       "flags": {},
-      "order": 84,
+      "order": 83,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2780,7 +2715,7 @@
         112
       ],
       "flags": {},
-      "order": 73,
+      "order": 72,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -2857,7 +2792,7 @@
         180
       ],
       "flags": {},
-      "order": 85,
+      "order": 84,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -2913,7 +2848,7 @@
         112
       ],
       "flags": {},
-      "order": 74,
+      "order": 73,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -2990,7 +2925,7 @@
         180
       ],
       "flags": {},
-      "order": 86,
+      "order": 85,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3046,7 +2981,7 @@
         112
       ],
       "flags": {},
-      "order": 75,
+      "order": 74,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3123,7 +3058,7 @@
         180
       ],
       "flags": {},
-      "order": 87,
+      "order": 86,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3179,7 +3114,7 @@
         112
       ],
       "flags": {},
-      "order": 76,
+      "order": 75,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3256,7 +3191,7 @@
         180
       ],
       "flags": {},
-      "order": 88,
+      "order": 87,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3312,7 +3247,7 @@
         112
       ],
       "flags": {},
-      "order": 77,
+      "order": 76,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3389,7 +3324,7 @@
         180
       ],
       "flags": {},
-      "order": 89,
+      "order": 88,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3445,7 +3380,7 @@
         112
       ],
       "flags": {},
-      "order": 78,
+      "order": 77,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3522,7 +3457,7 @@
         180
       ],
       "flags": {},
-      "order": 90,
+      "order": 89,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3578,7 +3513,7 @@
         112
       ],
       "flags": {},
-      "order": 79,
+      "order": 78,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3655,7 +3590,7 @@
         180
       ],
       "flags": {},
-      "order": 91,
+      "order": 90,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3711,7 +3646,7 @@
         112
       ],
       "flags": {},
-      "order": 80,
+      "order": 79,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3788,7 +3723,7 @@
         180
       ],
       "flags": {},
-      "order": 92,
+      "order": 91,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3844,7 +3779,7 @@
         112
       ],
       "flags": {},
-      "order": 81,
+      "order": 80,
       "mode": 0,
       "properties": {
         "Node name for S&R": "JsonExtractString",
@@ -3921,7 +3856,7 @@
         180
       ],
       "flags": {},
-      "order": 93,
+      "order": 92,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -3977,7 +3912,7 @@
         360
       ],
       "flags": {},
-      "order": 82,
+      "order": 81,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGPromptBuilderV4",
@@ -4127,7 +4062,7 @@
         300
       ],
       "flags": {},
-      "order": 94,
+      "order": 93,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -4183,7 +4118,7 @@
         300
       ],
       "flags": {},
-      "order": 95,
+      "order": 94,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss",
@@ -4239,7 +4174,7 @@
         98
       ],
       "flags": {},
-      "order": 25,
+      "order": 24,
       "mode": 0,
       "properties": {
         "Node name for S&R": "CheckpointLoaderSimple",
@@ -4332,7 +4267,7 @@
         200
       ],
       "flags": {},
-      "order": 96,
+      "order": 95,
       "mode": 0,
       "properties": {
         "Node name for S&R": "CLIPTextEncode",
@@ -4404,7 +4339,7 @@
         200
       ],
       "flags": {},
-      "order": 97,
+      "order": 96,
       "mode": 0,
       "properties": {
         "Node name for S&R": "CLIPTextEncode",
@@ -4476,7 +4411,7 @@
         650
       ],
       "flags": {},
-      "order": 106,
+      "order": 105,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGRegionalConditioning",
@@ -4717,7 +4652,7 @@
         310
       ],
       "flags": {},
-      "order": 98,
+      "order": 97,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterConditioning",
@@ -4841,7 +4776,7 @@
         300
       ],
       "flags": {},
-      "order": 26,
+      "order": 25,
       "mode": 0,
       "properties": {
         "Node name for S&R": "LoadImage",
@@ -4916,7 +4851,7 @@
         310
       ],
       "flags": {},
-      "order": 99,
+      "order": 98,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterConditioning",
@@ -5040,7 +4975,7 @@
         300
       ],
       "flags": {},
-      "order": 27,
+      "order": 26,
       "mode": 0,
       "properties": {
         "Node name for S&R": "LoadImage",
@@ -5115,7 +5050,7 @@
         310
       ],
       "flags": {},
-      "order": 100,
+      "order": 99,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterConditioning",
@@ -5239,7 +5174,7 @@
         300
       ],
       "flags": {},
-      "order": 28,
+      "order": 27,
       "mode": 0,
       "properties": {
         "Node name for S&R": "LoadImage",
@@ -5314,7 +5249,7 @@
         310
       ],
       "flags": {},
-      "order": 101,
+      "order": 100,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterConditioning",
@@ -5438,7 +5373,7 @@
         300
       ],
       "flags": {},
-      "order": 29,
+      "order": 28,
       "mode": 0,
       "properties": {
         "Node name for S&R": "LoadImage",
@@ -5513,7 +5448,7 @@
         310
       ],
       "flags": {},
-      "order": 102,
+      "order": 101,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterConditioning",
@@ -5637,7 +5572,7 @@
         300
       ],
       "flags": {},
-      "order": 30,
+      "order": 29,
       "mode": 0,
       "properties": {
         "Node name for S&R": "LoadImage",
@@ -5712,7 +5647,7 @@
         310
       ],
       "flags": {},
-      "order": 103,
+      "order": 102,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterConditioning",
@@ -5836,7 +5771,7 @@
         300
       ],
       "flags": {},
-      "order": 31,
+      "order": 30,
       "mode": 0,
       "properties": {
         "Node name for S&R": "LoadImage",
@@ -5904,14 +5839,14 @@
       "type": "RPGOptionalControlNet",
       "pos": [
         4770,
-        100
+        320
       ],
       "size": [
         365,
         260
       ],
       "flags": {},
-      "order": 107,
+      "order": 106,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -5934,7 +5869,7 @@
         {
           "name": "enabled",
           "type": "BOOLEAN",
-          "link": 179,
+          "link": null,
           "localized_name": "enabled",
           "dir": 3,
           "widget": {
@@ -6054,7 +5989,7 @@
         106
       ],
       "flags": {},
-      "order": 32,
+      "order": 31,
       "mode": 0,
       "properties": {
         "Node name for S&R": "EmptyLatentImage",
@@ -6142,7 +6077,7 @@
         262
       ],
       "flags": {},
-      "order": 111,
+      "order": 110,
       "mode": 0,
       "properties": {
         "Node name for S&R": "KSampler",
@@ -6296,7 +6231,7 @@
         46
       ],
       "flags": {},
-      "order": 112,
+      "order": 111,
       "mode": 0,
       "properties": {
         "Node name for S&R": "VAEDecode",
@@ -6358,7 +6293,7 @@
         397.4260268249505
       ],
       "flags": {},
-      "order": 113,
+      "order": 112,
       "mode": 2,
       "properties": {
         "Node name for S&R": "SaveImage",
@@ -6428,7 +6363,7 @@
         88
       ],
       "flags": {},
-      "order": 33,
+      "order": 32,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Primitive string multiline [Crystools]",
@@ -6493,7 +6428,7 @@
         88
       ],
       "flags": {},
-      "order": 34,
+      "order": 33,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Primitive string multiline [Crystools]",
@@ -6558,7 +6493,7 @@
         88
       ],
       "flags": {},
-      "order": 35,
+      "order": 34,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Primitive string multiline [Crystools]",
@@ -6623,7 +6558,7 @@
         88
       ],
       "flags": {},
-      "order": 36,
+      "order": 35,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Primitive string multiline [Crystools]",
@@ -6688,7 +6623,7 @@
         88
       ],
       "flags": {},
-      "order": 37,
+      "order": 36,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Primitive string multiline [Crystools]",
@@ -6753,7 +6688,7 @@
         88
       ],
       "flags": {},
-      "order": 38,
+      "order": 37,
       "mode": 0,
       "properties": {
         "Node name for S&R": "Primitive string multiline [Crystools]",
@@ -6819,7 +6754,7 @@
         380
       ],
       "flags": {},
-      "order": 39,
+      "order": 38,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterProfile"
@@ -6927,7 +6862,7 @@
         380
       ],
       "flags": {},
-      "order": 40,
+      "order": 39,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterProfile"
@@ -7035,7 +6970,7 @@
         380
       ],
       "flags": {},
-      "order": 41,
+      "order": 40,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterProfile"
@@ -7143,7 +7078,7 @@
         380
       ],
       "flags": {},
-      "order": 42,
+      "order": 41,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterProfile"
@@ -7251,7 +7186,7 @@
         380
       ],
       "flags": {},
-      "order": 43,
+      "order": 42,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterProfile"
@@ -7359,7 +7294,7 @@
         380
       ],
       "flags": {},
-      "order": 44,
+      "order": 43,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGCharacterProfile"
@@ -7467,7 +7402,7 @@
         345
       ],
       "flags": {},
-      "order": 45,
+      "order": 44,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOllamaSettings"
@@ -7613,7 +7548,7 @@
         160
       ],
       "flags": {},
-      "order": 56,
+      "order": 55,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGIdentityAnalyzer"
@@ -7706,7 +7641,7 @@
         115
       ],
       "flags": {},
-      "order": 57,
+      "order": 56,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGSketchAnalyzer"
@@ -7771,7 +7706,7 @@
         220
       ],
       "flags": {},
-      "order": 61,
+      "order": 60,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGPromptSynthesis"
@@ -7892,7 +7827,7 @@
         460
       ],
       "flags": {},
-      "order": 59,
+      "order": 58,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -7930,7 +7865,7 @@
         240
       ],
       "flags": {},
-      "order": 60,
+      "order": 59,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -7968,7 +7903,7 @@
         480
       ],
       "flags": {},
-      "order": 62,
+      "order": 61,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -8006,7 +7941,7 @@
         220
       ],
       "flags": {},
-      "order": 63,
+      "order": 62,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -8044,7 +7979,7 @@
         490
       ],
       "flags": {},
-      "order": 65,
+      "order": 64,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -8082,7 +8017,7 @@
         250
       ],
       "flags": {},
-      "order": 66,
+      "order": 65,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -8120,7 +8055,7 @@
         650
       ],
       "flags": {},
-      "order": 104,
+      "order": 103,
       "mode": 0,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -8151,14 +8086,14 @@
       "title": "Optional ControlNet — Lineart",
       "pos": [
         4770,
-        400
+        890
       ],
       "size": [
         365,
         260
       ],
       "flags": {},
-      "order": 108,
+      "order": 107,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -8294,14 +8229,14 @@
       "title": "Optional ControlNet — OpenPose / DWPose",
       "pos": [
         4770,
-        700
+        1460
       ],
       "size": [
         365,
         260
       ],
       "flags": {},
-      "order": 109,
+      "order": 108,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -8437,14 +8372,14 @@
       "title": "Optional ControlNet — Depth",
       "pos": [
         4770,
-        1000
+        2030
       ],
       "size": [
         365,
         260
       ],
       "flags": {},
-      "order": 110,
+      "order": 109,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -8587,7 +8522,7 @@
         320
       ],
       "flags": {},
-      "order": 105,
+      "order": 104,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGDebugMarkdown"
@@ -8697,7 +8632,7 @@
       "type": "RPGControlPreset",
       "title": "Multi-ControlNet — preset (Custom = individual settings)",
       "pos": [
-        3900,
+        4770,
         100
       ],
       "size": [
@@ -8705,7 +8640,7 @@
         150
       ],
       "flags": {},
-      "order": 46,
+      "order": 45,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGControlPreset"
@@ -8772,15 +8707,15 @@
       "type": "RPGControlMap",
       "title": "Prepare scribble — automatic / manual",
       "pos": [
-        5350,
-        100
+        5190,
+        320
       ],
       "size": [
         390,
         485
       ],
       "flags": {},
-      "order": 47,
+      "order": 46,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGControlMap"
@@ -9013,15 +8948,15 @@
       "type": "PreviewImage",
       "title": "Preview scribble (unmute to inspect separately)",
       "pos": [
-        5790,
-        100
+        5640,
+        320
       ],
       "size": [
         320,
         350
       ],
       "flags": {},
-      "order": 51,
+      "order": 50,
       "mode": 2,
       "properties": {
         "Node name for S&R": "PreviewImage"
@@ -9044,15 +8979,15 @@
       "type": "RPGControlMap",
       "title": "Prepare lineart — automatic / manual",
       "pos": [
-        5350,
-        640
+        5190,
+        890
       ],
       "size": [
         390,
         485
       ],
       "flags": {},
-      "order": 48,
+      "order": 47,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGControlMap"
@@ -9285,15 +9220,15 @@
       "type": "PreviewImage",
       "title": "Preview lineart (unmute to inspect separately)",
       "pos": [
-        5790,
-        640
+        5640,
+        890
       ],
       "size": [
         320,
         350
       ],
       "flags": {},
-      "order": 52,
+      "order": 51,
       "mode": 2,
       "properties": {
         "Node name for S&R": "PreviewImage"
@@ -9316,15 +9251,15 @@
       "type": "RPGControlMap",
       "title": "Prepare openpose — automatic / manual / regional",
       "pos": [
-        5350,
-        1180
+        5190,
+        1460
       ],
       "size": [
         390,
         485
       ],
       "flags": {},
-      "order": 58,
+      "order": 57,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGControlMap"
@@ -9557,15 +9492,15 @@
       "type": "PreviewImage",
       "title": "Preview openpose (unmute to inspect separately)",
       "pos": [
-        5790,
-        1180
+        5640,
+        1460
       ],
       "size": [
         320,
         350
       ],
       "flags": {},
-      "order": 64,
+      "order": 63,
       "mode": 2,
       "properties": {
         "Node name for S&R": "PreviewImage"
@@ -9588,15 +9523,15 @@
       "type": "RPGControlMap",
       "title": "Prepare depth — automatic / manual",
       "pos": [
-        5350,
-        1720
+        5190,
+        2030
       ],
       "size": [
         390,
         485
       ],
       "flags": {},
-      "order": 49,
+      "order": 48,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGControlMap"
@@ -9829,15 +9764,15 @@
       "type": "PreviewImage",
       "title": "Preview depth (unmute to inspect separately)",
       "pos": [
-        5790,
-        1720
+        5640,
+        2030
       ],
       "size": [
         320,
         350
       ],
       "flags": {},
-      "order": 53,
+      "order": 52,
       "mode": 2,
       "properties": {
         "Node name for S&R": "PreviewImage"
@@ -11114,14 +11049,6 @@
       "VAE"
     ],
     [
-      179,
-      101,
-      0,
-      146,
-      2,
-      "BOOLEAN"
-    ],
-    [
       180,
       174,
       0,
@@ -11453,36 +11380,12 @@
     },
     {
       "id": 12,
-      "title": "12  ControlNet preset",
-      "bounding": [
-        3810,
-        20,
-        500,
-        270
-      ],
-      "color": "#6b527d",
-      "flags": {}
-    },
-    {
-      "id": 14,
-      "title": "14  Optional ControlNet chain",
+      "title": "12  Multi-ControlNet — preset, toggles, maps & previews",
       "bounding": [
         4720,
         20,
-        470,
-        1280
-      ],
-      "color": "#6b527d",
-      "flags": {}
-    },
-    {
-      "id": 15,
-      "title": "15  Control maps — original sketch, optional previews",
-      "bounding": [
-        5300,
-        20,
-        860,
-        2200
+        1300,
+        2570
       ],
       "color": "#6b527d",
       "flags": {}

@@ -176,6 +176,8 @@ def main():
     target=args.workflow.with_name(args.workflow.stem+' - v2.5.json')
     try:
         graph=migrate(json.loads(args.workflow.read_text(encoding='utf-8-sig')),json.loads(template.read_text(encoding='utf-8')))
+        from cleanup_controlnet_v6 import cleanup
+        graph, _ = cleanup(graph)
         with target.open('x',encoding='utf-8',newline='\n') as f:
             json.dump(graph,f,ensure_ascii=False,indent=2); f.write('\n')
     except (OSError,ValueError,KeyError,TypeError,StopIteration) as exc:
