@@ -70,3 +70,9 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 - Essai exécuté : feather=16, edge_guard=5, neighbor_guard=10, min_coverage=.25, filter_components=True, detailer OFF. Compteurs identiques à FM4-A/B : A/B/C 28 804/36 688/35 977 pixels, couvertures 72,67/73,65/88,88 %, composantes 1/1/2, suppressions 0/0/418 ; total 101 469. Attributions YuNet inchangées.
 - Aperçu : transition plus progressive qu'à 8 px, régions principales conservées visuellement, fragment isolé absent, aucun nouveau débordement apparent. Aucune retouche. FM4-C conforme sur ce cas ; efficacité graphique après sampling et alpha brut non vérifiés, avertissements ratio persistants.
 - Prochaine action FM4-D : feather=32 si autorisé par le widget, autres paramètres fixes. Puis bilan comparatif et suite CPU complète avant sampling. Ne pas modifier les valeurs par défaut sur ces seuls aperçus.
+
+### 2026-12-13 — FM4-D et bilan FM4
+
+- FM4-D exécuté : feather=32, edge_guard=5, neighbor_guard=10, min_coverage=.25, filtre ON, detailer OFF. Compteurs identiques aux essais 0/8/16 : A/B/C 28 804/36 688/35 977 pixels, couverture 72,67/73,65/88,88 %, composantes 1/1/2, suppressions 0/0/418, total 101 469. Aucun sampling de retouche rapporté.
+- Aperçu : atténuation des bordures plus marquée à 32, fragment isolé toujours absent, aucun nouveau débordement apparent. FM4-A à D terminés et conformes sur ce cas seulement. Les compteurs ne mesurent pas la distribution alpha ; les avertissements ratio persistent. Pas de preuve de qualité des raccords après sampling.
+- Proposition : conserver 8 comme référence historique et 16 comme candidat comparatif, 32 comme borne expérimentale ; aucun changement des défauts. Prochaine action : exécuter la suite CPU complète depuis la racine (python -m unittest discover -s RPG_Illustration_Nodes/tests -v), vérifier les résultats avant toute retouche GPU. Les autres compositions et les tests d'étanchéité restent ouverts.
