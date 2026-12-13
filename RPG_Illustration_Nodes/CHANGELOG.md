@@ -1,15 +1,22 @@
 # Changelog
 
+## v0.6 beta — clôture fonctionnelle v2.5 (2026-12-13)
+- Campagne V1–V6 terminée : Lineart manuel, Custom/Disabled, Debug OFF, Lazy Execution sur Scribble Only et mesure GPU à froid ; nettoyage personnel vérifié.
+- Presets Scribble + Lineart et Depth + Lineart reproduits visuellement ; cartes DWPose globales et régionales produites. Aucun gain anatomique général revendiqué.
+- Référence mémoire sur un seul cas à trois personnages : 14 979 / 16 376 Mio, 188,38 s au total à froid, aucun OOM constaté. Logs non exhaustifs et échantillonnage GPU global à ~1 Hz.
+- Suite CPU complète et validation élargie encore ouvertes. Prochaine priorité : retouches locales régionales séquentielles v0.7 / v2.6 ; Pose Refinement différé.
+- Documentation uniquement, aucun changement des algorithmes ni du workflow, version bêta conservée.
+
 ## v0.6 beta — workflow cleanup
 - Regroupe preset, étages/toggles intégrés, cartes et aperçus. Nettoyage non destructif des copies personnelles migrées ; conservation des sources de cartes encore connectées.
-- Aucun changement des nœuds Python de rendu. Vérification du graphe public ; script et import à tester.
+- Aucun changement des nœuds Python de rendu. Vérification du graphe public ; nettoyage personnel vérifié en conditions réelles, tests automatisés à exécuter.
 
 ## v0.6 beta
 - Préprocesseurs automatiques/manuels optionnels ; OpenPose régional expérimental par masques A–F, fusion screen.
 - Presets Multi-ControlNet avec valeurs effectives et mode Custom rétrocompatible.
 - Workflow v2.5 : 114 nœuds, 181 liens, 15 groupes ; aperçu par carte, tous désactivés/mutés par défaut.
 - Export des réglages graphiques soumis dans le Markdown ; console pour les applications ControlNet réussies.
-- Tests CPU ajoutés, non exécutés dans cette session ; vérification structurelle du graphe (liens et DAG). Validation réelle v2.5 à faire.
+- Tests CPU ajoutés, non exécutés dans cette session ; vérification structurelle du graphe (liens et DAG). Validation réelle initialement à faire, campagne fonctionnelle depuis clôturée ci-dessus.
 
 ## v0.5.1 beta
 - Nœud RPG Debug Markdown : export local facultatif des neuf diagnostics, UTF-8, fichiers uniques, aucune requête supplémentaire.

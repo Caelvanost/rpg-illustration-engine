@@ -99,7 +99,7 @@ Critère : sur des croquis génériques aux silhouettes superposées, les descri
 
 - [x] Premier test réel v0.5 à trois personnages : mode strict, rôles spatiaux et filtrage d'absence constatés dans les sorties ; rendu généré. Des approximations de pose et de visibilité persistent.
 - [x] Ajouter un interrupteur d'export Markdown local des neuf diagnostics ; six tests CPU réussis et migration non destructive vérifiée.
-- [x] Export Markdown activé et répété en conditions réelles ; désactivation réelle à confirmer.
+- [x] Export Markdown activé et répété en conditions réelles ; désactivation confirmée lors du test V4 (aucun fichier produit, rendu préservé).
 - [ ] Confirmer les observations d'occultation sur plusieurs croquis ; ne pas assimiler le test réel à une validation anatomique générale.
 
 ## v0.6 / Engine v2.5 — Contrôle graphique et anatomie
@@ -112,7 +112,14 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 - [x] Implémenter les quatre cartes automatiques/manuelles, OpenPose régional A–F par isolation et fusion screen, presets et aperçu facultatif (v0.6 bêta).
 - [x] Implémenter snapshot graphique soumis dans le Markdown ; les paramètres effectivement exécutés et durées GPU restent à instrumenter.
 - [x] Validation réelle partielle de v0.6 : import/migration et conservation des réglages personnels, reproduction visuelle des références M5 et DPT5 par les presets automatiques, export des réglages soumis, cartes DWPose globales et régionales produites.
-- [ ] Exécuter les tests CPU v0.6 ; valider les modes manuels, Custom/Disabled, les branches paresseuses et le coût mémoire. Les rapports soumis ne prouvent pas à eux seuls l'exécution GPU.
+- [x] V1 : carte Lineart manuelle validée sur une génération ; reproduction visuelle de la référence M5.
+- [x] V2 / V2 bis : preset Custom et réglages individuels validés, reproduction visuelle de V1 après correction de la force Scribble à 1.00.
+- [x] V3 : preset Disabled prioritaire sur les toggles individuels ; contrôle spatial absent comme attendu, sans garantir le nombre de personnages.
+- [x] V4 : désactivation du Debug confirmée, sans régression visuelle.
+- [x] Nettoyage du workflow personnel vérifié dans le rapport : ancien Apply/Loader supprimés, sources manuelles encore utiles conservées.
+- [x] V5 / V6 : Scribble Only validé en session chaude puis froide ; seule l'application de Scribble est enregistrée, aucun calcul Lineart, Depth ou DWPose observé pendant la génération. Les logs ne constituent pas une trace exhaustive de tous les nœuds.
+- [x] V6 : mémoire GPU mesurée sur la configuration cible de 16 Go (voir bilan ci-dessous).
+- [ ] Exécuter la suite complète des tests CPU v0.6, y compris les migrations et le nettoyage ; validation fonctionnelle réelle distincte des tests automatisés.
 - [ ] Recadrage régional, détecteur par personnage et fusion structurée POSE_KEYPOINT : pistes expérimentales non livrées, regroupées avec RPG Pose Refinement ci-dessous.
 - [ ] Ajouter le mode visual_strict et une validation des contradictions anatomiques ; ne pas inventer les membres masqués.
 - [x] Ajouter les aperçus des cartes ControlNet ; détection globale et régionale DWPose vérifiée visuellement sur un cas à trois personnages.
@@ -120,17 +127,35 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 - [ ] Étudier un prétraitement facultatif des croquis : réduction des hachures et des traits parasites sans supprimer les contours, les détails utiles des mains et des vêtements. Comparer les cartes et les rendus avec/sans filtrage ; conserver l'image originale.
 - [ ] Vérifier la compatibilité SDXL des préprocesseurs et modèles, et la fiabilité des cartes sur des silhouettes superposées.
 - [ ] Vérifier la préservation du ratio d'aspect du croquis lors du redimensionnement vers le VLM et lors de l'adaptation à la résolution de génération ; éviter les déformations et contrôler l'alignement des masques. Distinguer le padding de l'analyse du redimensionnement ControlNet.
-- [ ] Garder chaque ControlNet facultatif et mesurer le coût VRAM, individuellement puis en combinaison, sur une configuration cible de 16 Go.
+- [x] Mesurer la VRAM en Scribble Only (3 slots actifs, 960 × 1056, 30 étapes, GPU 16 Go).
+- [ ] Étendre les mesures aux autres ControlNet individuels et combinés, aux configurations 0–6 et aux différentes résolutions.
 - [ ] Améliorer les diagnostics de masques (aperçus, dimensions, couverture et chevauchements).
+### Bilan de clôture fonctionnelle — 13 décembre 2026
+
+Campagne V1–V6 terminée sur un cas à trois personnages. La v2.5 / v0.6 reste une bêta : tests CPU complets et couverture des autres scènes/configurations ouverts. Les références M5 et DPT5 sont des références visuelles, pas des garanties générales de qualité.
+
+| Mesure Scribble Only | Valeur |
+| --- | ---: |
+| Durée session chaude (V5) | 120,58 s |
+| Durée session froide (V6) | 188,38 s |
+| Sampling V6 | ~99 s / 30 étapes |
+| Mémoire GPU totale | 16 376 Mio |
+| Pic observé V6 | 14 979 Mio (91,5 %) |
+| Marge minimale observée | 1 397 Mio |
+| Température maximale | 69,41 °C |
+
+Mesure globale GPU par nvidia-smi, 649 échantillons espacés d'environ une seconde, incluant le système et les autres processus ; un pic entre deux mesures peut ne pas être capturé. DynamicVRAM actif, aucune erreur mémoire pendant cette génération. Le journal de session froide confirme l'application de Scribble à 1.00, début 0.00, fin 0.85 ; les autres applications ne sont pas enregistrées. Aucun journal, CSV brut, image ou profil privé n'est publié. La marge mémoire observée ne garantit pas la possibilité d'ajouter des modèles simultanément.
+
 ## v0.7 / Engine v2.6 — Retouches locales
 
-Priorité immédiate après les vérifications restantes de v0.6 : Face Detailer régional, puis Hand Detailer et inpainting facultatifs. Les essais précédents montrent que des occultations intentionnelles peuvent être confondues avec des défauts ; une retouche automatique systématique n'est pas souhaitable.
+Prochaine étape de développement après clôture fonctionnelle v0.6 : Face Detailer régional, puis Hand Detailer et inpainting facultatifs. Exécuter les tests CPU en attente avant de modifier le moteur de rendu. Privilégier des retouches séquentielles, facultatives et désactivées par défaut, avec conservation de l'image de base, plutôt que des traitements simultanés compte tenu du budget VRAM. Les essais précédents montrent que des occultations intentionnelles peuvent être confondues avec des défauts ; une retouche automatique systématique n'est pas souhaitable.
 
 - [ ] Tester d'abord la détection des visages sur une illustration générique multi-personnages, avec aperçu des régions détectées et association aux masques A–F.
 - [ ] Tester le Face Detailer avec conditionnement propre à chaque personnage (identité, expression, LoRA et masque), retouche localisée et intensité configurable ; comparer avec/sans retouche sur une même image de départ.
 - [ ] Conserver le rendu global, les accessoires distinctifs, les expressions demandées et les pixels hors région de retouche ; prévoir désactivation et correction manuelle des régions ambiguës.
 - [ ] Évaluer Hand Detailer et inpainting séparément, uniquement pour les défauts visibles confirmés ; ne pas révéler les doigts ou membres intentionnellement occultés.
 - [ ] Exporter les paramètres de retouche et les régions sélectionnées dans les diagnostics locaux ; distinguer la configuration soumise de l'exécution réelle.
+- [ ] Mesurer le pic de VRAM et la durée de chaque retouche séquentielle, vérifier le déchargement/réemploi des modèles et l'absence de calcul quand le module est désactivé ; ne pas supposer que la marge observée en v2.5 suffit.
 - [ ] Prévoir des tests CPU et une validation réelle sur plusieurs scènes génériques avant livraison.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 
