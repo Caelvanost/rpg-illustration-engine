@@ -74,3 +74,31 @@ class ControlMapsTests(unittest.TestCase):
         report = snapshot_graph(prompt)
         self.assertEqual(report['nodes'][1]['effective_submitted']['strength'],1.)
         self.assertNotIn('secret',str(report))
+
+    def test_native_call_with_preset(self):
+        class Loader:
+            def load_controlnet(self, name):
+                return (name,)
+        class Apply:
+            def apply_controlnet(self, **kw):
+                self_check.assertEqual(kw['strength'], .3)
+                self_check.assertEqual(kw['end_percent'], .85)
+                return ('p2', 'n2')
+        self_check = self
+        module = types.SimpleNamespace(ControlNetLoader=Loader, ControlNetApplyAdvanced=Apply)
+        with patch.dict(sys.modules, {'nodes': module}):
+            n = RPGOptionalControlNet()
+            config = preset_config('Depth + Lineart', 'lineart')
+            self.assertEqual(n.check_lazy_status(False, .0, preset=config, image=None), ['image'])
+            self.assertEqual(n.apply('p','n',False,'model',.0,0,.65,image='map',preset=config), ('p2','n2'))
+
+    def test_map_dispatch(self):
+        n = RPGControlMap()
+        x = torch.zeros(1,8,8,3)
+        for method, name in [('realistic','LineArtPreprocessor'), ('coarse','LineArtPreprocessor'),
+                             ('anime','AnimeLineArtPreprocessor'), ('anyline','AnyLineArtPreprocessor_aux')]:
+            with patch('RPG_Illustration_Nodes.control_maps._aux', return_value=x) as call:
+                n.prepare(**self.options(kind='lineart', mode='automatic', lineart_method=method), sketch=x)
+                self.assertEqual(call.call_args.args[0],name)
+                if method in ('realistic','coarse'):
+                    self.assertEqual(call.call_args.kwargs['coarse'], 'enable' if method=='coarse' else 'disable')

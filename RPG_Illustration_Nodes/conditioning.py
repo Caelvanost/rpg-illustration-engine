@@ -139,5 +139,5 @@ class RPGOptionalControlNet:
         model, = ControlNetLoader().load_controlnet(control_net_name)
         result = ControlNetApplyAdvanced().apply_controlnet(positive=positive, negative=negative, control_net=model,
                    image=image, strength=strength, start_percent=start_percent, end_percent=end_percent, vae=vae)
-        print(f'[RPG ControlNet] applied {control_net_name}: strength={strength}, start={start_percent}, end={end_percent}, map={tuple(image.shape)}')
+        print(f'[RPG ControlNet] applied {control_net_name}: strength={strength}, start={start_percent}, end={end_percent}, map={tuple(getattr(image, 'shape', ())) }')
         return result

@@ -76,6 +76,10 @@ def migrate(source, template):
     for field, expected_source in [('controlled_positive',(40,'positive')),('controlled_negative',(40,'negative'))]:
         if incoming(146,field)!=expected_source: raise ValueError('Customized Scribble branch; migrate manually.')
     if incoming(40,'control_net')!=(42,'CONTROL_NET'): raise ValueError('Customized Scribble model source.')
+    if any(nodes[nid].get('mode',0)!=0 for nid in (40,42,146)):
+        raise ValueError('Muted or bypassed native Scribble path; migrate manually.')
+    if incoming(40,'positive')!=incoming(146,'base_positive') or incoming(40,'negative')!=incoming(146,'base_negative'):
+        raise ValueError('Customized native Scribble conditioning; migrate manually.')
     old_scribble_map=incoming(40,'image')
     if old_scribble_map is None: raise ValueError('Scribble map missing.')
     old_scribble_enabled=incoming(146,'enabled')
@@ -106,6 +110,8 @@ def migrate(source, template):
     for i,(kind,stage) in enumerate(zip(('scribble','lineart','openpose','depth'),(146,170,171,172))):
         existing=old_scribble_map if i==0 else incoming(stage,'image')
         disconnect(stage,'image')
+        if ip(stage,'preset') is not None and ip(stage,'preset').get('link') is not None:
+            raise ValueError('Already connected preset; migrate manually.')
         if ip(stage,'preset') is None:
             nodes[stage]['inputs'].append(copy.deepcopy(next(p for p in tpl[stage]['inputs'] if p['name']=='preset')))
             ip(stage,'preset')['link']=None
