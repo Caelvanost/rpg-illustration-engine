@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7 alpha 2 — retouches faciales expérimentales
+- F1–F8 fonctionnellement vérifiés sur un cas, alignement des masques approximatif ; max_side proposé à 2048.
+- Construction/aperçu des masques protégés, approbations par slot, retouche séquentielle native et sortie indépendante, tous facultatifs.
+- Empreintes locales de cohérence image/masques, diagnostics Markdown opt-in, migration non destructive.
+- Tests CPU ajoutés non exécutés ; graphe vérifié structurellement. Vérifier overlays avant retouche, sampler GPU et VRAM non validés.
+
 ## v0.7 alpha 1 — correctif du sélecteur de modèle
 - `model_name` devient un COMBO natif listant les fichiers ONNX locaux du dossier face_detection, avec option `(None)` et message explicite si aucun modèle sélectionné à l'activation.
 - Workflow public et migration mis à jour ; tests ciblés ajoutés, non exécutés. Aucun changement de détection ni de rendu.

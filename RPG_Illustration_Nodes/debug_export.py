@@ -21,8 +21,14 @@ SECTIONS = (
     ('regional_prompts', 'Final Regional Positive Prompts', 'text'),
 )
 
+DETAIL_SECTIONS = (
+    ('face_report', 'Face Detection Report', 'json'),
+    ('face_mask_report', 'Face Mask Report', 'json'),
+    ('face_detail_report', 'Face Detailer Report', 'json'),
+)
 
-def render_report(fields, created):
+
+def render_report(fields, created, include_detailers=False):
     missing = [key for key, _, _ in SECTIONS if not isinstance(fields.get(key), str)]
     if missing:
         raise ValueError('RPG Debug Markdown: connect all diagnostic inputs: ' + ', '.join(missing))
@@ -30,7 +36,9 @@ def render_report(fields, created):
              f'Generated: {created.isoformat(timespec="seconds")}', '',
              'Text diagnostics only. Reports can include cached upstream results.',
              'No image, workflow, or model weights are embedded.', '']
-    for key, title, language in SECTIONS:
+    for key, title, language in SECTIONS + (DETAIL_SECTIONS if include_detailers else ()):
+        if key not in fields or not isinstance(fields[key], str):
+            continue
         value = fields[key]
         # Preserve multiline content and literal fences from upstream text.
         fence = '`' * max(3, 1 + max((len(m.group()) for m in re.finditer(r'`+', value)), default=0))
@@ -41,29 +49,30 @@ def render_report(fields, created):
 class RPGDebugMarkdown:
     @classmethod
     def INPUT_TYPES(cls):
-        return {'required': {'enable_debug': ('BOOLEAN', {'default': False})},
+        return {'required': {'enable_debug': ('BOOLEAN', {'default': False}), 'include_detailers': ('BOOLEAN', {'default': False})},
                 'optional': {key: ('STRING', {'forceInput': True, 'lazy': True})
-                             for key, _, _ in SECTIONS}, 'hidden': {'prompt': 'PROMPT'}}
+                             for key, _, _ in SECTIONS + DETAIL_SECTIONS}, 'hidden': {'prompt': 'PROMPT'}}
 
     RETURN_TYPES = ('STRING',)
     RETURN_NAMES = ('report_path',)
     FUNCTION = 'save'
     CATEGORY = 'RPG Illustration/Debug'
     OUTPUT_NODE = True
-    DESCRIPTION = 'When enabled, save existing text diagnostics and submitted graphical settings in a new local Markdown report. No additional VLM or GPU calls.'
+    DESCRIPTION = 'When enabled, save existing text diagnostics and submitted graphical settings in a new local Markdown report. Detailer reports are separately opt-in and may request upstream rendering or sampling.'
 
     @classmethod
     def IS_CHANGED(cls, enable_debug, **fields):
         return float('nan') if enable_debug else 'disabled'
 
-    def check_lazy_status(self, enable_debug, **fields):
-        return [key for key, _, _ in SECTIONS if key in fields and fields[key] is None] if enable_debug else []
+    def check_lazy_status(self, enable_debug, include_detailers=False, **fields):
+        sections = SECTIONS + (DETAIL_SECTIONS if include_detailers else ())
+        return [key for key, _, _ in sections if key in fields and fields[key] is None] if enable_debug else []
 
-    def save(self, enable_debug, prompt=None, **fields):
+    def save(self, enable_debug, prompt=None, include_detailers=False, **fields):
         if not enable_debug:
             return ('',)
         created = datetime.now().astimezone()
-        report = render_report(fields, created)
+        report = render_report(fields, created, include_detailers)
         if prompt is not None:
             value = json.dumps(snapshot_graph(prompt), ensure_ascii=False, indent=2)
             fence = '`' * max(3, 1 + max((len(m.group()) for m in re.finditer(r'`+', value)), default=0))

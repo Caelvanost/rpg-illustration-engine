@@ -1,5 +1,6 @@
 """Optional CPU face detection for generic illustrated characters; spatial matching, not recognition."""
 import json
+import hashlib
 import math
 from pathlib import Path
 from .scene import SLOTS
@@ -138,7 +139,7 @@ class RPGRegionalFaceDetector:
             'confidence': ('FLOAT', {'default': .65, 'min': .05, 'max': .99, 'step': .05}),
             'min_overlap': ('FLOAT', {'default': .50, 'min': .05, 'max': 1., 'step': .05}),
             'min_margin': ('FLOAT', {'default': .15, 'min': 0., 'max': 1., 'step': .05}),
-            'max_side': ('INT', {'default': 1024, 'min': 256, 'max': 2048, 'step': 64}),
+            'max_side': ('INT', {'default': 2048, 'min': 256, 'max': 2048, 'step': 64}),
             'solo_use_mask': ('BOOLEAN', {'default': False}),
         }, 'optional': {
             'image': ('IMAGE', {'lazy': True}), 'scene': ('RPG_SCENE', {'lazy': True}),
@@ -190,6 +191,9 @@ class RPGRegionalFaceDetector:
         data = {'status': 'review_required', 'width': w, 'height': h, 'active': active,
                 'regions': regions, 'missing_slots': [s for s in active if not any(r['slot']==s for r in regions)],
                 'warnings': warnings, 'detector': 'YuNet CPU'}
+        data['solo_use_mask'] = solo_use_mask
         report = json.dumps(data, ensure_ascii=False, indent=2)
+        data['image_digest'] = hashlib.sha256(image.detach().cpu().float().contiguous().numpy().tobytes()).hexdigest()
+        data['mask_digests'] = {s: hashlib.sha256(m.contiguous().numpy().tobytes()).hexdigest() for s,m in masks.items()}
         print(f'[RPG Face Detector] boxes={len(boxes)}, assigned={sum(r["slot"] is not None for r in regions)}; review preview.')
         return draw_preview(image, regions), data, report

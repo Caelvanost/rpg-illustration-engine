@@ -1,8 +1,8 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 4,
-  "last_node_id": 185,
-  "last_link_id": 212,
+  "revision": 5,
+  "last_node_id": 193,
+  "last_link_id": 245,
   "nodes": [
     {
       "id": 23,
@@ -4216,7 +4216,8 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            118
+            118,
+            217
           ]
         },
         {
@@ -4245,7 +4246,8 @@
             158,
             161,
             164,
-            178
+            178,
+            218
           ]
         }
       ],
@@ -4412,7 +4414,7 @@
         650
       ],
       "flags": {},
-      "order": 105,
+      "order": 104,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGRegionalConditioning",
@@ -4738,7 +4740,8 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            72
+            72,
+            220
           ]
         },
         {
@@ -4747,7 +4750,8 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            73
+            73,
+            221
           ]
         }
       ],
@@ -4827,7 +4831,8 @@
           "links": [
             74,
             192,
-            205
+            205,
+            219
           ]
         }
       ],
@@ -4938,7 +4943,8 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            78
+            78,
+            223
           ]
         },
         {
@@ -4947,7 +4953,8 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            79
+            79,
+            224
           ]
         }
       ],
@@ -5027,7 +5034,8 @@
           "links": [
             80,
             193,
-            206
+            206,
+            222
           ]
         }
       ],
@@ -5138,7 +5146,8 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            84
+            84,
+            226
           ]
         },
         {
@@ -5147,7 +5156,8 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            85
+            85,
+            227
           ]
         }
       ],
@@ -5227,7 +5237,8 @@
           "links": [
             86,
             194,
-            207
+            207,
+            225
           ]
         }
       ],
@@ -5338,7 +5349,8 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            90
+            90,
+            229
           ]
         },
         {
@@ -5347,7 +5359,8 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            91
+            91,
+            230
           ]
         }
       ],
@@ -5427,7 +5440,8 @@
           "links": [
             92,
             195,
-            208
+            208,
+            228
           ]
         }
       ],
@@ -5538,7 +5552,8 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            96
+            96,
+            232
           ]
         },
         {
@@ -5547,7 +5562,8 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            97
+            97,
+            233
           ]
         }
       ],
@@ -5627,7 +5643,8 @@
           "links": [
             98,
             196,
-            209
+            209,
+            231
           ]
         }
       ],
@@ -5738,7 +5755,8 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            102
+            102,
+            235
           ]
         },
         {
@@ -5747,7 +5765,8 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            103
+            103,
+            236
           ]
         }
       ],
@@ -5827,7 +5846,8 @@
           "links": [
             104,
             197,
-            210
+            210,
+            234
           ]
         }
       ],
@@ -5853,7 +5873,7 @@
         260
       ],
       "flags": {},
-      "order": 106,
+      "order": 105,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -6084,7 +6104,7 @@
         262
       ],
       "flags": {},
-      "order": 110,
+      "order": 109,
       "mode": 0,
       "properties": {
         "Node name for S&R": "KSampler",
@@ -6238,7 +6258,7 @@
         46
       ],
       "flags": {},
-      "order": 111,
+      "order": 110,
       "mode": 0,
       "properties": {
         "Node name for S&R": "VAEDecode",
@@ -6284,7 +6304,9 @@
           "type": "IMAGE",
           "links": [
             122,
-            203
+            203,
+            214,
+            215
           ]
         }
       ]
@@ -6301,7 +6323,7 @@
         397.4260268249505
       ],
       "flags": {},
-      "order": 112,
+      "order": 111,
       "mode": 2,
       "properties": {
         "Node name for S&R": "SaveImage",
@@ -8101,7 +8123,7 @@
         260
       ],
       "flags": {},
-      "order": 107,
+      "order": 106,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -8244,7 +8266,7 @@
         260
       ],
       "flags": {},
-      "order": 108,
+      "order": 107,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -8387,7 +8409,7 @@
         260
       ],
       "flags": {},
-      "order": 109,
+      "order": 108,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGOptionalControlNet"
@@ -8530,7 +8552,7 @@
         320
       ],
       "flags": {},
-      "order": 104,
+      "order": 123,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGDebugMarkdown"
@@ -8617,6 +8639,40 @@
           "localized_name": "regional_prompts",
           "dir": 3,
           "shape": 7
+        },
+        {
+          "name": "include_detailers",
+          "localized_name": "include_detailers",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "include_detailers"
+          }
+        },
+        {
+          "name": "face_report",
+          "localized_name": "face_report",
+          "type": "STRING",
+          "link": 243,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "face_mask_report",
+          "localized_name": "face_mask_report",
+          "type": "STRING",
+          "link": 244,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "face_detail_report",
+          "localized_name": "face_detail_report",
+          "type": "STRING",
+          "link": 245,
+          "dir": 3,
+          "shape": 7
         }
       ],
       "outputs": [
@@ -8629,10 +8685,12 @@
         }
       ],
       "widgets_values": [
+        false,
         false
       ],
       "widgets_values_named": {
-        "enable_debug": false
+        "enable_debug": false,
+        "include_detailers": false
       }
     },
     {
@@ -9811,7 +9869,7 @@
         500
       ],
       "flags": {},
-      "order": 113,
+      "order": 112,
       "mode": 0,
       "properties": {
         "Node name for S&R": "RPGRegionalFaceDetector"
@@ -9966,7 +10024,9 @@
           "name": "regions",
           "localized_name": "regions",
           "type": "RPG_FACE_REGIONS",
-          "links": null,
+          "links": [
+            213
+          ],
           "dir": 4
         },
         {
@@ -9974,7 +10034,8 @@
           "localized_name": "report",
           "type": "STRING",
           "links": [
-            212
+            212,
+            243
           ],
           "dir": 4
         }
@@ -9985,7 +10046,7 @@
         0.65,
         0.5,
         0.15,
-        1024,
+        2048,
         false
       ],
       "widgets_values_named": {
@@ -9994,7 +10055,7 @@
         "confidence": 0.65,
         "min_overlap": 0.5,
         "min_margin": 0.15,
-        "max_side": 1024,
+        "max_side": 2048,
         "solo_use_mask": false
       }
     },
@@ -10011,7 +10072,7 @@
         450
       ],
       "flags": {},
-      "order": 114,
+      "order": 113,
       "mode": 2,
       "properties": {
         "Node name for S&R": "PreviewImage"
@@ -10041,7 +10102,7 @@
         340
       ],
       "flags": {},
-      "order": 115,
+      "order": 114,
       "mode": 2,
       "properties": {
         "Node name for S&R": "ShowText|pysssss"
@@ -10065,6 +10126,732 @@
         }
       ],
       "widgets_values": []
+    },
+    {
+      "id": 186,
+      "type": "RPGRegionalFaceMaskBuilder",
+      "title": "Face Mask Builder — review overlays",
+      "pos": [
+        7480,
+        -730
+      ],
+      "size": [
+        400,
+        400
+      ],
+      "flags": {},
+      "order": 115,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGRegionalFaceMaskBuilder"
+      },
+      "inputs": [
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "edge_guard",
+          "localized_name": "edge_guard",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "edge_guard"
+          }
+        },
+        {
+          "name": "neighbor_guard",
+          "localized_name": "neighbor_guard",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "neighbor_guard"
+          }
+        },
+        {
+          "name": "feather",
+          "localized_name": "feather",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "feather"
+          }
+        },
+        {
+          "name": "min_coverage",
+          "localized_name": "min_coverage",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_coverage"
+          }
+        },
+        {
+          "name": "regions",
+          "localized_name": "regions",
+          "type": "RPG_FACE_REGIONS",
+          "link": 213,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 214,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_a",
+          "localized_name": "mask_a",
+          "type": "MASK",
+          "link": 219,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_b",
+          "localized_name": "mask_b",
+          "type": "MASK",
+          "link": 222,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_c",
+          "localized_name": "mask_c",
+          "type": "MASK",
+          "link": 225,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_d",
+          "localized_name": "mask_d",
+          "type": "MASK",
+          "link": 228,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_e",
+          "localized_name": "mask_e",
+          "type": "MASK",
+          "link": 231,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_f",
+          "localized_name": "mask_f",
+          "type": "MASK",
+          "link": 234,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "regional_preview",
+          "localized_name": "regional_preview",
+          "type": "IMAGE",
+          "links": [
+            237
+          ],
+          "dir": 4
+        },
+        {
+          "name": "retouch_preview",
+          "localized_name": "retouch_preview",
+          "type": "IMAGE",
+          "links": [
+            238
+          ],
+          "dir": 4
+        },
+        {
+          "name": "plan",
+          "localized_name": "plan",
+          "type": "RPG_FACE_PLAN",
+          "links": [
+            216
+          ],
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            239,
+            244
+          ],
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        false,
+        3,
+        6,
+        8,
+        0.25
+      ],
+      "widgets_values_named": {
+        "enabled": false,
+        "edge_guard": 3,
+        "neighbor_guard": 6,
+        "feather": 8,
+        "min_coverage": 0.25
+      }
+    },
+    {
+      "id": 187,
+      "type": "RPGRegionalFaceDetailer",
+      "title": "Face Detailer — approve slots after review",
+      "pos": [
+        7480,
+        -260
+      ],
+      "size": [
+        420,
+        740
+      ],
+      "flags": {},
+      "order": 116,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGRegionalFaceDetailer"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 215,
+          "dir": 3
+        },
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "approve_a",
+          "localized_name": "approve_a",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approve_a"
+          }
+        },
+        {
+          "name": "approve_b",
+          "localized_name": "approve_b",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approve_b"
+          }
+        },
+        {
+          "name": "approve_c",
+          "localized_name": "approve_c",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approve_c"
+          }
+        },
+        {
+          "name": "approve_d",
+          "localized_name": "approve_d",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approve_d"
+          }
+        },
+        {
+          "name": "approve_e",
+          "localized_name": "approve_e",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approve_e"
+          }
+        },
+        {
+          "name": "approve_f",
+          "localized_name": "approve_f",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approve_f"
+          }
+        },
+        {
+          "name": "seed",
+          "localized_name": "seed",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "localized_name": "steps",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "localized_name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "denoise",
+          "localized_name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "denoise"
+          }
+        },
+        {
+          "name": "target_size",
+          "localized_name": "target_size",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "target_size"
+          }
+        },
+        {
+          "name": "padding",
+          "localized_name": "padding",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "padding"
+          }
+        },
+        {
+          "name": "plan",
+          "localized_name": "plan",
+          "type": "RPG_FACE_PLAN",
+          "link": 216,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "model",
+          "localized_name": "model",
+          "type": "MODEL",
+          "link": 217,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "localized_name": "vae",
+          "type": "VAE",
+          "link": 218,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_a",
+          "localized_name": "positive_a",
+          "type": "CONDITIONING",
+          "link": 220,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_a",
+          "localized_name": "negative_a",
+          "type": "CONDITIONING",
+          "link": 221,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_b",
+          "localized_name": "positive_b",
+          "type": "CONDITIONING",
+          "link": 223,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_b",
+          "localized_name": "negative_b",
+          "type": "CONDITIONING",
+          "link": 224,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_c",
+          "localized_name": "positive_c",
+          "type": "CONDITIONING",
+          "link": 226,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_c",
+          "localized_name": "negative_c",
+          "type": "CONDITIONING",
+          "link": 227,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_d",
+          "localized_name": "positive_d",
+          "type": "CONDITIONING",
+          "link": 229,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_d",
+          "localized_name": "negative_d",
+          "type": "CONDITIONING",
+          "link": 230,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_e",
+          "localized_name": "positive_e",
+          "type": "CONDITIONING",
+          "link": 232,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_e",
+          "localized_name": "negative_e",
+          "type": "CONDITIONING",
+          "link": 233,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_f",
+          "localized_name": "positive_f",
+          "type": "CONDITIONING",
+          "link": 235,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_f",
+          "localized_name": "negative_f",
+          "type": "CONDITIONING",
+          "link": 236,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "links": [
+            240,
+            242
+          ],
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            241,
+            245
+          ],
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        123456789,
+        16,
+        5,
+        0.25,
+        512,
+        0.35
+      ],
+      "widgets_values_named": {
+        "enabled": false,
+        "approve_a": false,
+        "approve_b": false,
+        "approve_c": false,
+        "approve_d": false,
+        "approve_e": false,
+        "approve_f": false,
+        "seed": 123456789,
+        "steps": 16,
+        "cfg": 5,
+        "denoise": 0.25,
+        "target_size": 512,
+        "padding": 0.35
+      }
+    },
+    {
+      "id": 188,
+      "type": "PreviewImage",
+      "title": "Regional masks — unmute",
+      "pos": [
+        7940,
+        -730
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 117,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 237,
+          "dir": 3
+        }
+      ],
+      "outputs": [],
+      "widgets_values": []
+    },
+    {
+      "id": 189,
+      "type": "PreviewImage",
+      "title": "Editable face masks — unmute",
+      "pos": [
+        8380,
+        -730
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 118,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 238,
+          "dir": 3
+        }
+      ],
+      "outputs": [],
+      "widgets_values": []
+    },
+    {
+      "id": 190,
+      "type": "ShowText|pysssss",
+      "title": "Face mask report — unmute",
+      "pos": [
+        8820,
+        -730
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 119,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "localized_name": "text",
+          "type": "STRING",
+          "link": 239,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 191,
+      "type": "PreviewImage",
+      "title": "Refined image — unmute",
+      "pos": [
+        7940,
+        -260
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 120,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 240,
+          "dir": 3
+        }
+      ],
+      "outputs": [],
+      "widgets_values": []
+    },
+    {
+      "id": 192,
+      "type": "ShowText|pysssss",
+      "title": "Retouch report — unmute",
+      "pos": [
+        8820,
+        -260
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 121,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "localized_name": "text",
+          "type": "STRING",
+          "link": 241,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 193,
+      "type": "SaveImage",
+      "title": "Save refined image — optional",
+      "pos": [
+        8380,
+        -260
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 122,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 242,
+          "dir": 3
+        },
+        {
+          "name": "filename_prefix",
+          "localized_name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "RPG_Illustration_Refined"
+      ]
     }
   ],
   "links": [
@@ -11587,6 +12374,270 @@
       185,
       0,
       "STRING"
+    ],
+    [
+      213,
+      183,
+      1,
+      186,
+      5,
+      "RPG_FACE_REGIONS"
+    ],
+    [
+      214,
+      46,
+      0,
+      186,
+      6,
+      "IMAGE"
+    ],
+    [
+      215,
+      46,
+      0,
+      187,
+      0,
+      "IMAGE"
+    ],
+    [
+      216,
+      186,
+      2,
+      187,
+      14,
+      "RPG_FACE_PLAN"
+    ],
+    [
+      217,
+      31,
+      0,
+      187,
+      15,
+      "MODEL"
+    ],
+    [
+      218,
+      31,
+      2,
+      187,
+      16,
+      "VAE"
+    ],
+    [
+      219,
+      135,
+      1,
+      186,
+      7,
+      "MASK"
+    ],
+    [
+      220,
+      134,
+      0,
+      187,
+      17,
+      "CONDITIONING"
+    ],
+    [
+      221,
+      134,
+      1,
+      187,
+      18,
+      "CONDITIONING"
+    ],
+    [
+      222,
+      137,
+      1,
+      186,
+      8,
+      "MASK"
+    ],
+    [
+      223,
+      136,
+      0,
+      187,
+      19,
+      "CONDITIONING"
+    ],
+    [
+      224,
+      136,
+      1,
+      187,
+      20,
+      "CONDITIONING"
+    ],
+    [
+      225,
+      139,
+      1,
+      186,
+      9,
+      "MASK"
+    ],
+    [
+      226,
+      138,
+      0,
+      187,
+      21,
+      "CONDITIONING"
+    ],
+    [
+      227,
+      138,
+      1,
+      187,
+      22,
+      "CONDITIONING"
+    ],
+    [
+      228,
+      141,
+      1,
+      186,
+      10,
+      "MASK"
+    ],
+    [
+      229,
+      140,
+      0,
+      187,
+      23,
+      "CONDITIONING"
+    ],
+    [
+      230,
+      140,
+      1,
+      187,
+      24,
+      "CONDITIONING"
+    ],
+    [
+      231,
+      143,
+      1,
+      186,
+      11,
+      "MASK"
+    ],
+    [
+      232,
+      142,
+      0,
+      187,
+      25,
+      "CONDITIONING"
+    ],
+    [
+      233,
+      142,
+      1,
+      187,
+      26,
+      "CONDITIONING"
+    ],
+    [
+      234,
+      145,
+      1,
+      186,
+      12,
+      "MASK"
+    ],
+    [
+      235,
+      144,
+      0,
+      187,
+      27,
+      "CONDITIONING"
+    ],
+    [
+      236,
+      144,
+      1,
+      187,
+      28,
+      "CONDITIONING"
+    ],
+    [
+      237,
+      186,
+      0,
+      188,
+      0,
+      "IMAGE"
+    ],
+    [
+      238,
+      186,
+      1,
+      189,
+      0,
+      "IMAGE"
+    ],
+    [
+      239,
+      186,
+      3,
+      190,
+      0,
+      "STRING"
+    ],
+    [
+      240,
+      187,
+      0,
+      191,
+      0,
+      "IMAGE"
+    ],
+    [
+      241,
+      187,
+      1,
+      192,
+      0,
+      "STRING"
+    ],
+    [
+      242,
+      187,
+      0,
+      193,
+      0,
+      "IMAGE"
+    ],
+    [
+      243,
+      183,
+      2,
+      173,
+      11,
+      "STRING"
+    ],
+    [
+      244,
+      186,
+      3,
+      173,
+      12,
+      "STRING"
+    ],
+    [
+      245,
+      187,
+      1,
+      173,
+      13,
+      "STRING"
     ]
   ],
   "groups": [
@@ -11754,6 +12805,18 @@
         -810,
         930,
         960
+      ],
+      "color": "#496d56",
+      "flags": {}
+    },
+    {
+      "id": 15,
+      "title": "17  Regional detailers — mask review and face retouch (experimental)",
+      "bounding": [
+        7440,
+        -810,
+        1830,
+        1350
       ],
       "color": "#496d56",
       "flags": {}

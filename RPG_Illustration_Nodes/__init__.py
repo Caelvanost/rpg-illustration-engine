@@ -35,3 +35,9 @@ for _cls, _name in ((RPGControlPreset, 'RPG ControlNet Preset'), (RPGControlMap,
 from .face_regions import RPGRegionalFaceDetector
 NODE_CLASS_MAPPINGS['RPGRegionalFaceDetector'] = RPGRegionalFaceDetector
 NODE_DISPLAY_NAME_MAPPINGS['RPGRegionalFaceDetector'] = 'RPG Regional Face Detector'
+
+from .face_detail import RPGRegionalFaceMaskBuilder, RPGRegionalFaceDetailer
+for _cls, _name in ((RPGRegionalFaceMaskBuilder, 'RPG Regional Face Mask Builder'),
+                    (RPGRegionalFaceDetailer, 'RPG Regional Face Detailer')):
+    NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
+    NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name

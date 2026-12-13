@@ -1,6 +1,21 @@
-# RPG Illustration Nodes v0.7 alpha 1
+# RPG Illustration Nodes v0.7 alpha 2
 
 Extension locale ComfyUI pour des illustrations fantasy/RPG. Workflow associé : `Workflows/RPG Illustration Engine.json`.
+
+
+## v0.7 alpha 2 / Engine v2.6 alpha 2 — masques et retouche faciale expérimentale
+
+La campagne F1–F8 a validé sur une illustration à trois personnages la détection, les seuils, le refus des doublons et ambiguïtés et la désactivation à chaud. YuNet a pris environ 0,4–0,5 s par exécution à image en cache (temps total, non isolé). Le recouvrement régional ne garantit pas la précision pixel par pixel ; F8 montre des débordements aux frontières. La valeur proposée pour max_side passe à 2048 (plafond, pas un upscale) sur les nouveaux nœuds et le modèle public ; les migrations préservent les valeurs locales.
+
+- Nouveau **RPG Regional Face Mask Builder**, qui produit deux aperçus (masques régionaux en couleurs et alpha de retouche), un plan et un rapport. Intersection boîte/masque propre, érosion, exclusion des masques voisins dilatés et des boîtes non assignées, feather borné à la zone autorisée, rejet des zones trop petites et des doublons. Les masques restent des approximations, pas une segmentation faciale.
+- Nouveau **RPG Regional Face Detailer**, opt-in, approbation indépendante A–F ; échantillonnage séquentiel des crops à partir de la même image de base avec les conditionnements LoRA/CLIP propres au slot, modèle/VAE natifs, latent noise mask et composite local. Aucun ControlNet pleine image réappliqué au crop. Les pixels hors alpha sont conservés par construction du composite ; la protection réelle des voisins dépend de la précision des masques. La liaison du plan à l'image et aux masques de détection est contrôlée par empreinte locale. Ne pas modifier le seed ni les entrées après revue sans revoir les overlays.
+- Le Save Image original est inchangé ; un second Save Image, un aperçu et un rapport des retouches sont mutés par défaut. Le builder et le detailer sont désactivés et les six approbations sont False par défaut.
+- Debug Markdown : option supplémentaire include_detailers (False par défaut) pour inclure les rapports de détection, masques et retouches. Ce choix peut demander un rendu/sampling amont ; enable_debug=False conserve l'export désactivé.
+- Migration alpha 1 : `py -3 .\scripts\add_face_detail_v7.py "CHEMIN_WORKFLOW_PERSONNEL.json"`. Copie `- face-detail-alpha2.json`, original non écrasé. Avant migration, retirer toute branche de test temporaire et reconnecter les vrais masques au détecteur. Les modèles et réglages locaux restent inchangés.
+- Premier test : activer le détecteur YuNet et le builder, laisser le detailer et toutes les approbations OFF ; démuter seulement les deux previews de masques et le rapport du builder. Valeurs initiales edge_guard=3, neighbor_guard=6, feather=8 (pixels du rendu), min_coverage=.25. Vérifier les frontières sur l'image réelle. Ne pas activer les retouches tant que les overlays ne sont pas validés.
+- Après validation des overlays : un seul slot approuvé à la fois pour les premiers essais, 512 px côté long du crop, 16 steps, CFG 5, denoise .25, padding .35 ; comparer avant/après, préserver les autres régions et mesurer VRAM. Aucun gain de fidélité ni budget GPU garanti.
+
+Validation : nouveaux tests CPU ajoutés (masks, composite, sélection, debug, échantillonnage simulé), non exécutés dans cet environnement ; graphe public vérifié structurellement. La suite CPU historique, la migration réelle, les retouches GPU et la couverture de 0 à 6 personnages restent à tester. Hand Detailer et inpainting manuel restent futurs. Aucun média ou diagnostic privé ajouté au dépôt.
 
 ## v0.7 alpha 1 / Engine v2.6 alpha 1 — détection régionale des visages
 
