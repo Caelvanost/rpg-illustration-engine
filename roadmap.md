@@ -95,6 +95,13 @@ Critère : sur des croquis génériques aux silhouettes superposées, les descri
 - [ ] Comparer des budgets de contexte et de sortie inférieurs aux valeurs actuelles (16384 / 4096) sans réintroduire de troncatures.
 - [ ] Préserver les schémas stricts, les retries bornés, la séparation des appels et la libération de VRAM avant le sampling.
 
+## v0.5.1 / Engine v2.4.1 — Export des diagnostics
+
+- [x] Premier test réel v0.5 à trois personnages : mode strict, rôles spatiaux et filtrage d'absence constatés dans les sorties ; rendu généré. Des approximations de pose et de visibilité persistent.
+- [x] Ajouter un interrupteur d'export Markdown local des neuf diagnostics ; six tests CPU réussis et migration non destructive vérifiée.
+- [ ] Valider l'export réel dans ComfyUI (activé, désactivé et exécutions répétées).
+- [ ] Confirmer les observations d'occultation sur plusieurs croquis ; ne pas assimiler le test réel à une validation anatomique générale.
+
 ## v0.6 / Engine v2.5 — Contrôle graphique et anatomie
 
 Le premier rendu graphique de référence a été obtenu ; les tests suivants doivent conserver une comparaison contrôlée.

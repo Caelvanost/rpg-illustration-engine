@@ -22,3 +22,7 @@ for _cls, _name in (
 ):
     NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
     NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name
+
+from .debug_export import RPGDebugMarkdown
+NODE_CLASS_MAPPINGS['RPGDebugMarkdown'] = RPGDebugMarkdown
+NODE_DISPLAY_NAME_MAPPINGS['RPGDebugMarkdown'] = 'RPG Debug Markdown'

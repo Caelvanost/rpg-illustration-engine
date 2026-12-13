@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.1 beta
+- Nœud RPG Debug Markdown : export local facultatif des neuf diagnostics, UTF-8, fichiers uniques, aucune requête supplémentaire.
+- Workflow v2.4.1 : 108 nœuds, 165 liens, 14 groupes ; export désactivé par défaut, paramètres existants inchangés.
+- Script de migration non destructif pour workflows personnels v2.3/v2.4.
+- Six nouveaux tests CPU réussis ; anciens tests non relancés ; nouveau nœud à valider dans ComfyUI.
+
 ## v0.5 beta
 - Conservation canonique facultative stricte, rapport de l'identité réellement sélectionnée et comparaison lexicale avec la synthèse.
 - Rôles spatiaux régionaux facultatifs ; valeurs de compatibilité pour les anciens workflows.

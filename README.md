@@ -1,6 +1,6 @@
 # RPG Illustration Engine
 
-Moteur local d’illustration fantasy pour ComfyUI, conçu pour des scènes de jeu de rôle de zéro à six personnages. Version actuelle : **workflow v2.4 bêta / custom nodes v0.5 bêta**.
+Moteur local d’illustration fantasy pour ComfyUI, conçu pour des scènes de jeu de rôle de zéro à six personnages. Version actuelle : **workflow v2.4.1 bêta / custom nodes v0.5.1 bêta**.
 
 ## Architecture
 
@@ -20,10 +20,28 @@ L'analyse du croquis ajoute `visibility_*`, `contacts_*` et `uncertainty_*` pour
 
 Validation : 34 tests unitaires CPU réussis (dont 4 nouveaux), avec réponses VLM et opérations ComfyUI simulées. Les 107 nœuds, 156 liens et 14 groupes sont conservés ; liens vérifiés dans les deux sens et absence de cycle. La v0.4 a été testée en conditions réelles sur un cas à trois personnages ; la v0.5 reste à valider dans ComfyUI/Ollama et sur GPU. Aucun nouveau modèle ni dépendance. Cache disque, Multi-ControlNet avancé et detailers restent à développer.
 
+## v0.5.1 / Engine v2.4.1 — Export Markdown des diagnostics
+
+Le nouveau nœud `RPG Debug Markdown` possède un interrupteur `enable_debug` (désactivé par défaut). Le workflow public le précâble aux neuf sorties de diagnostic existantes : analyses et rapports d'identité/croquis, détails et rapport de synthèse, JSON validé, rapport de validation, prompts régionaux et négatif partagé.
+
+Quand il est activé, il écrit un fichier UTF-8 horodaté et unique dans le sous-dossier `RPG_Debug/` du répertoire de sortie configuré de ComfyUI. La sortie `report_path` et la console indiquent le chemin. Les valeurs sont recopiées sans réanalyse ; les résultats peuvent provenir du cache ComfyUI. L'export est indépendant de Save Image et ne nécessite pas de rendu GPU, mais il dépend de la réussite des étapes texte. Il n'inclut ni image, ni workflow, ni les négatifs supplémentaires propres à chaque LoRA (non présents dans le rapport régional existant).
+
+Désactivé, le nœud ne demande pas ses entrées paresseuses et n'écrit rien. Les affichages Show Text existants et la génération continuent de fonctionner indépendamment. Les rapports restent locaux et peuvent contenir des données privées : ne pas les committer, vérifier avant partage.
+
+Pour ajouter l'export à un workflow personnel v2.3/v2.4, depuis la racine du dépôt :
+
+```powershell
+py -3 .\scripts\add_debug_export.py "C:\chemin\Workflow personnel.json" --enable
+```
+
+Le script accepte le format JSON UI avec liens classiques, identifie les cinq nœuds sources par type et port, et crée un nouveau fichier `Workflow personnel - Debug.json` sans écraser l'original ou une copie existante. Il refuse les sources manquantes ou ambiguës. Ouvrir la copie dans ComfyUI après redémarrage ; le nœud se trouve sous les autres nœuds. Sans `--enable`, l'export reste désactivé. Les réglages graphiques et connexions existantes sont conservés.
+
+Six nouveaux tests CPU d'export et migration exécutés avec succès, dont écriture UTF-8, fichiers distincts, absence d'écriture quand désactivé, entrées manquantes et vérification des liens ; migration aussi vérifiée sur un workflow v2.3 local. Graphe public : 108 nœuds, 165 connexions, 14 groupes. Les tests de la version précédente n'ont pas été relancés pour ce correctif. Exécution du nouveau nœud dans ComfyUI Desktop à confirmer.
+
 ## Organisation
 
 - `RPG_Illustration_Nodes/` : extension Python, documentation, changelog et tests.
-- `Workflows/RPG Illustration Engine.json` : workflow ComfyUI v2.4, modèle neutralisé.
+- `Workflows/RPG Illustration Engine.json` : workflow ComfyUI v2.4.1, modèle neutralisé.
 - `AGENTS.md` : contexte technique et règles de contribution pour les agents IA.
 
 ## Installation
