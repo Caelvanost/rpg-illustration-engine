@@ -103,3 +103,9 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 
 - Instruction explicite : ne pas ajouter de tests LoRA (FD-L1 non retenu), poursuivre directement la campagne FD2 initialement prévue. Ne pas intercaler de nouveaux essais sans demande. Conserver l'architecture LoRA actuelle et noter que l'application native effective des hooks n'a pas été isolée expérimentalement.
 - Point de reprise : FD2-A denoise=.15, FD2-B=.25 (FD1 réutilisable à image identique), FD2-C=.35 ; autres paramètres de FD1 inchangés. Aucun changement de code ni de valeurs par défaut.
+
+### 2026-12-13 — FD2-A (denoise 0.15)
+
+- Sampling terminé, C seul, crop 314 × 374, seed effectif 123456791, 35 977 pixels éditables, 5,969 s contre 6,148 s à .25. Steps 16, CFG 5, target_size 512, padding .35, feather 16, guards 5/10, filtre ON ; paramètres rapportés conformes. La représentation .15000000000000002 est un arrondi flottant normal.
+- Aperçu : retouche locale discrète, expression et pose globalement conservées, texture cutanée encore lissée par rapport à la source ; aucun changement manifeste des autres régions. Gain esthétique non démontré. FD2-A fonctionnel sur ce cas ; pas de comparaison brute des pixels ni mesure VRAM, écart temporel non significatif sur un seul passage.
+- FD2-B (.25) dispose déjà de la référence FD1. Prochaine action FD2-C (.35) à paramètres constants, conformément à la décision utilisateur de ne pas ajouter de tests. Aucun changement de code ni de défaut.
