@@ -98,3 +98,8 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 ### 2026-12-13 — Question utilisateur : LoRA dans le Face Detailer
 
 - Vérification du code et du workflow canonique : RPGCharacterConditioning crée les hooks LoRA (strength_model/strength_clip), les attache au CLIP avec apply_to_conds=True, puis produit positive/negative. Le Detailer reçoit ces conditionnements bruts par slot A–F ainsi que le modèle de base et le VAE, et les transmet au common_ksampler pour le slot sélectionné. Le LoRA est donc prévu via les hooks, sans port LoRA dédié ; ne pas ajouter un LoRA global qui contaminerait les autres slots. FD1 ne démontre pas à lui seul l'application effective des hooks natifs ni leur effet esthétique. Proposition : vérifier le câblage local et tester sur un portrait générique une comparaison contrôlée LoRA OFF/ON avec image de base figée, avant d'envisager des forces spécifiques de retouche ou un modèle patché par slot. Ne pas modifier le moteur sans validation.
+
+### 2026-12-13 — Décision utilisateur : poursuivre FD2
+
+- Instruction explicite : ne pas ajouter de tests LoRA (FD-L1 non retenu), poursuivre directement la campagne FD2 initialement prévue. Ne pas intercaler de nouveaux essais sans demande. Conserver l'architecture LoRA actuelle et noter que l'application native effective des hooks n'a pas été isolée expérimentalement.
+- Point de reprise : FD2-A denoise=.15, FD2-B=.25 (FD1 réutilisable à image identique), FD2-C=.35 ; autres paramètres de FD1 inchangés. Aucun changement de code ni de valeurs par défaut.
