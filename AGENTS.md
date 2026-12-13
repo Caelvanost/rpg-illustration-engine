@@ -51,3 +51,10 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 - FM5 validé sur ce cas uniquement. Comparaison fondée sur aperçus et compteurs, non sur les tenseurs bruts ; avertissements de ratio d'aspect A–C persistants. La plus grande composante n'est pas une segmentation faciale. Tests CPU complets et autres compositions encore ouverts.
 - Protocole FM4 proposé par l'agent, non encore exécuté : feather 0, 8, 16, 32, autres paramètres de FM5-B fixes, filtre ON, detailer OFF. FM5-B sert de référence feather=8. Vérifier invariance des compteurs du masque dur, transition alpha et absence de débordement ou réapparition du fragment. Prochaine action : FM4-A feather=0. Ne pas changer les valeurs par défaut générales sur ce seul cas.
 - Après FM4 : suite CPU complète, puis premier essai de retouche sur un seul slot après revue des overlays, contrôle des pixels hors masque et mesure VRAM. Aucun résultat de sampling de retouche acquis à ce stade.
+
+### 2026-12-13 — FM4-A / FM4-B (feather 0 / 8)
+
+- FM4-A exécuté : feather=0, edge_guard=5, neighbor_guard=10, min_coverage=.25, filter_components=True, detailer OFF et aucune approbation. FM5-B réutilisé comme FM4-B (feather=8).
+- Compteurs identiques pour les deux essais : A 28 804 pixels / 72,67 %, B 36 688 / 73,65 %, C 35 977 / 88,88 % ; composantes détectées 1/1/2, pixels supprimés 0/0/418. Total 101 469. Attributions et boîtes YuNet inchangées dans les rapports.
+- Aperçu feather=0 : frontières nettes, contrairement à feather=8 ; fragment isolé toujours absent, aucun nouveau débordement apparent. Aucune retouche exécutée. FM4-A/B conformes sur ce cas ; alpha brut non mesuré, avertissements ratio A–C persistants. Ne pas assimiler l'aperçu à une preuve d'étanchéité pixel par pixel.
+- Prochaine action : FM4-C, feather=16 uniquement, puis FM4-D feather=32 ; garder les autres paramètres et l'image fixes. Ensuite bilan FM4 et suite CPU complète avant sampling.
