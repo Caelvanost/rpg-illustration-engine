@@ -111,10 +111,12 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 - [x] Essais manuels DWPose global/régional, Lineart Realistic/Coarse/Anime/AnyLine et Depth Anything V2 Base/Large sur un cas à trois personnages. DWPose régional améliore la carte, sans gain anatomique démontré au sampling ; M5 (Scribble 1 / Lineart .3) et DPT5 (Depth 1 / Lineart .3) références provisoires ; Depth seul efficace sur le test corrigé. Comparaison visuelle, réglages graphiques non exportés dans les anciens rapports.
 - [x] Implémenter les quatre cartes automatiques/manuelles, OpenPose régional A–F par isolation et fusion screen, presets et aperçu facultatif (v0.6 bêta).
 - [x] Implémenter snapshot graphique soumis dans le Markdown ; les paramètres effectivement exécutés et durées GPU restent à instrumenter.
-- [ ] Exécuter les tests CPU v0.6 et valider le workflow réel, les presets, les modes manuels et le coût mémoire.
-- [ ] Recadrage régional, fusion POSE_KEYPOINT, filtrage par confiance et détecteur par personnage : expérimentations futures, non livrées.
+- [x] Validation réelle partielle de v0.6 : import/migration et conservation des réglages personnels, reproduction visuelle des références M5 et DPT5 par les presets automatiques, export des réglages soumis, cartes DWPose globales et régionales produites.
+- [ ] Exécuter les tests CPU v0.6 ; valider les modes manuels, Custom/Disabled, les branches paresseuses et le coût mémoire. Les rapports soumis ne prouvent pas à eux seuls l'exécution GPU.
+- [ ] Recadrage régional, détecteur par personnage et fusion structurée POSE_KEYPOINT : pistes expérimentales non livrées, regroupées avec RPG Pose Refinement ci-dessous.
 - [ ] Ajouter le mode visual_strict et une validation des contradictions anatomiques ; ne pas inventer les membres masqués.
-- [ ] Ajouter des aperçus des cartes ControlNet et vérifier visuellement la détection, les articulations, les contours et les occultations avant sampling.
+- [x] Ajouter les aperçus des cartes ControlNet ; détection globale et régionale DWPose vérifiée visuellement sur un cas à trois personnages.
+- [ ] Étendre l'évaluation visuelle des cartes à plusieurs scènes génériques, avec contrôle des articulations, des contours et des occultations.
 - [ ] Étudier un prétraitement facultatif des croquis : réduction des hachures et des traits parasites sans supprimer les contours, les détails utiles des mains et des vêtements. Comparer les cartes et les rendus avec/sans filtrage ; conserver l'image originale.
 - [ ] Vérifier la compatibilité SDXL des préprocesseurs et modèles, et la fiabilité des cartes sur des silhouettes superposées.
 - [ ] Vérifier la préservation du ratio d'aspect du croquis lors du redimensionnement vers le VLM et lors de l'adaptation à la résolution de génération ; éviter les déformations et contrôler l'alignement des masques. Distinguer le padding de l'analyse du redimensionnement ControlNet.
@@ -122,7 +124,14 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 - [ ] Améliorer les diagnostics de masques (aperçus, dimensions, couverture et chevauchements).
 ## v0.7 / Engine v2.6 — Retouches locales
 
-- [ ] Évaluer les retouches locales : Hand Detailer en priorité pour les mains, puis Face Detailer pour les expressions et visages, et inpainting régional. Vérifier que la retouche ne dégrade pas l'identité ni les contacts entre personnages.
+Priorité immédiate après les vérifications restantes de v0.6 : Face Detailer régional, puis Hand Detailer et inpainting facultatifs. Les essais précédents montrent que des occultations intentionnelles peuvent être confondues avec des défauts ; une retouche automatique systématique n'est pas souhaitable.
+
+- [ ] Tester d'abord la détection des visages sur une illustration générique multi-personnages, avec aperçu des régions détectées et association aux masques A–F.
+- [ ] Tester le Face Detailer avec conditionnement propre à chaque personnage (identité, expression, LoRA et masque), retouche localisée et intensité configurable ; comparer avec/sans retouche sur une même image de départ.
+- [ ] Conserver le rendu global, les accessoires distinctifs, les expressions demandées et les pixels hors région de retouche ; prévoir désactivation et correction manuelle des régions ambiguës.
+- [ ] Évaluer Hand Detailer et inpainting séparément, uniquement pour les défauts visibles confirmés ; ne pas révéler les doigts ou membres intentionnellement occultés.
+- [ ] Exporter les paramètres de retouche et les régions sélectionnées dans les diagnostics locaux ; distinguer la configuration soumise de l'exécution réelle.
+- [ ] Prévoir des tests CPU et une validation réelle sur plusieurs scènes génériques avant livraison.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 
 ## v0.8 / Engine v2.7 — IP-Adapter régional
@@ -136,6 +145,19 @@ Le premier rendu graphique de référence a été obtenu ; les tests suivants do
 ## v1.0 / Engine v3.0 — Stabilisation
 
 - [ ] Validation réelle 0–6, documentation et régressions avant version stable.
+
+## Recherche différée — RPG Pose Refinement (version cible à déterminer)
+
+Ne bloque ni v0.7 / Engine v2.6 ni les autres étapes de livraison. La complétion intégrale d'un squelette n'est pas l'objectif : la fusion régionale actuelle fournit déjà davantage de points visibles que le détecteur global sur le cas étudié, mais un gain au rendu n'est pas démontré.
+
+- [ ] Exploiter les coordonnées et scores de confiance de POSE_KEYPOINT lorsque le format et la version du préprocesseur le permettent ; préserver les résultats bruts.
+- [ ] Associer les points aux personnages par masques régionaux, sans fusionner leurs identités ; étudier recadrage avec restitution des coordonnées d'origine.
+- [ ] Filtrer les points aberrants et corriger les articulations mal localisées ; préserver les points fiables.
+- [ ] Étudier une complétion 2D conservatrice des articulations visibles manquantes, avec contraintes anatomiques et, si utiles, cartes Depth/Lineart alignées.
+- [ ] Distinguer visible, occulté, hors champ et incertain ; ne pas dessiner de membre entièrement masqué ni imposer d'hypothèse non fiable au ControlNet.
+- [ ] Prévoir un aperçu différenciant points détectés, corrigés et estimés, des diagnostics et une validation manuelle facultative.
+- [ ] Conserver le module désactivé par défaut et la carte brute comme alternative. Mesurer l'apport sur plusieurs scènes génériques (combat, portage, acrobatie), avec comparaison contrôlée des cartes et rendus.
+- [ ] N'étudier IK avancée ou reconstruction 3D qu'en cas de bénéfice démontré.
 
 ## Critères transversaux de validation
 
