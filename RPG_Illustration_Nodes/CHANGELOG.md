@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7 alpha 1 — détection de visages régionale
+- Nouveau nœud CPU opt-in YuNet, association spatiale aux masques, aperçu annoté et rapport JSON ; aucune retouche.
+- Branche d'aperçu indépendante, migration personnelle non destructive, aperçu et rapport mutés par défaut.
+- Tests CPU ajoutés mais non exécutés ; graphe public vérifié, détection et import réels à tester. Suite v0.6 encore ouverte.
+
 ## v0.6 beta — clôture fonctionnelle v2.5 (2026-12-13)
 - Campagne V1–V6 terminée : Lineart manuel, Custom/Disabled, Debug OFF, Lazy Execution sur Scribble Only et mesure GPU à froid ; nettoyage personnel vérifié.
 - Presets Scribble + Lineart et Depth + Lineart reproduits visuellement ; cartes DWPose globales et régionales produites. Aucun gain anatomique général revendiqué.

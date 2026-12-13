@@ -1,6 +1,17 @@
-# RPG Illustration Nodes v0.6 beta
+# RPG Illustration Nodes v0.7 alpha 1
 
 Extension locale ComfyUI pour des illustrations fantasy/RPG. Workflow associé : `Workflows/RPG Illustration Engine.json`.
+
+## v0.7 alpha 1 / Engine v2.6 alpha 1 — détection régionale des visages
+
+Première étape expérimentale des Regional Detailers : **détection et aperçu uniquement**, aucune retouche et aucun changement de l'image enregistrée. YuNet (OpenCV FaceDetectorYN, CPU) détecte des boîtes, pas des identités biométriques. Association spatiale aux masques des slots actifs, par couverture moyenne et marge entre les deux meilleurs scores ; détections ambiguës, multiples pour un slot ou sans correspondance laissées non assignées. Solo sans masque : une seule détection requise. Zéro slot : aucun calcul détecteur. Les masques sont redimensionnés sur le canvas complet ; vérifier l'alignement, notamment si les ratios diffèrent. Aucune extrapolation des visages masqués.
+
+- Installer un poids ONNX YuNet compatible avec OpenCV (nom proposé : `face_detection_yunet_2023mar.onnx`, source officielle https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) dans `ComfyUI/models/face_detection/` (répertoire models configuré). Aucun téléchargement ni installation automatique ; OpenCV avec FaceDetectorYN est requis uniquement à l'activation. Choisir un poids de confiance. La fiabilité sur illustrations stylisées reste à mesurer.
+- Importer le modèle public ou migrer une copie personnelle v2.5 : `py -3 .\\scripts\\add_face_preview_v7.py "CHEMIN_WORKFLOW_PERSONNEL.json"`. Le script écrit une nouvelle copie `- face-preview.json` sans écraser l'original, conserve Save Image et les contrôles existants. Refuse les graphes incompatibles.
+- Dans le groupe Regional detailers, passer enabled à True, démuter Preview Image et Face report. Save Image peut rester muté ; l'aperçu demande alors une image décodée et peut lancer le rendu de base. Vert = slot attribué ; orange = à vérifier, pas de correction. Le rapport donne les boîtes en pixels, scores, recouvrements, slots manquants et avertissements. Le rapport n'est pas encore intégré au Markdown.
+- Réglages initiaux : confidence .65, overlap .50, margin .15, max_side 1024. Désactivé par défaut, aperçus mutés ; aucun modèle chargé ni demande d'image par ce module quand désactivé. L'image de base reste inchangée.
+
+Tests CPU de la nouvelle logique ajoutés avec détecteur simulé ; non exécutés dans cette session. Graphe public vérifié structurellement. La suite CPU v0.6 reste à exécuter (clonage réseau impossible depuis le conteneur). Validation réelle du détecteur, association, migration et compatibilité OpenCV en attente. Face Detailer, Hand Detailer et inpainting ne sont pas livrés. Ne pas publier les images, profils ou rapports privés.
 
 ## v0.6 bêta / Engine v2.5 — Contrôle graphique modulaire
 

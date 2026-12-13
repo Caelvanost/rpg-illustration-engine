@@ -150,7 +150,8 @@ Mesure globale GPU par nvidia-smi, 649 échantillons espacés d'environ une seco
 
 Prochaine étape de développement après clôture fonctionnelle v0.6 : Face Detailer régional, puis Hand Detailer et inpainting facultatifs. Exécuter les tests CPU en attente avant de modifier le moteur de rendu. Privilégier des retouches séquentielles, facultatives et désactivées par défaut, avec conservation de l'image de base, plutôt que des traitements simultanés compte tenu du budget VRAM. Les essais précédents montrent que des occultations intentionnelles peuvent être confondues avec des défauts ; une retouche automatique systématique n'est pas souhaitable.
 
-- [ ] Tester d'abord la détection des visages sur une illustration générique multi-personnages, avec aperçu des régions détectées et association aux masques A–F.
+- [x] Implémenter la première branche de détection facultative CPU YuNet, association spatiale conservatrice aux masques A–F, aperçu annoté et rapport local (v0.7 alpha 1). Aucun changement du rendu.
+- [ ] Exécuter les nouveaux tests CPU, valider la migration et tester la détection sur une illustration générique multi-personnages, avec contrôle des associations, ambiguïtés, visages manquants et alignement des masques ; comparer un autre détecteur si YuNet est insuffisant.
 - [ ] Tester le Face Detailer avec conditionnement propre à chaque personnage (identité, expression, LoRA et masque), retouche localisée et intensité configurable ; comparer avec/sans retouche sur une même image de départ.
 - [ ] Conserver le rendu global, les accessoires distinctifs, les expressions demandées et les pixels hors région de retouche ; prévoir désactivation et correction manuelle des régions ambiguës.
 - [ ] Évaluer Hand Detailer et inpainting séparément, uniquement pour les défauts visibles confirmés ; ne pas révéler les doigts ou membres intentionnellement occultés.

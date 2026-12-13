@@ -31,3 +31,7 @@ from .control_maps import RPGControlPreset, RPGControlMap
 for _cls, _name in ((RPGControlPreset, 'RPG ControlNet Preset'), (RPGControlMap, 'RPG Control Map')):
     NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
     NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name
+
+from .face_regions import RPGRegionalFaceDetector
+NODE_CLASS_MAPPINGS['RPGRegionalFaceDetector'] = RPGRegionalFaceDetector
+NODE_DISPLAY_NAME_MAPPINGS['RPGRegionalFaceDetector'] = 'RPG Regional Face Detector'

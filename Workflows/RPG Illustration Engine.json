@@ -1,8 +1,8 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 2,
-  "last_node_id": 182,
-  "last_link_id": 202,
+  "revision": 3,
+  "last_node_id": 185,
+  "last_link_id": 212,
   "nodes": [
     {
       "id": 23,
@@ -2066,7 +2066,8 @@
             136,
             139,
             141,
-            191
+            191,
+            204
           ]
         }
       ],
@@ -4825,7 +4826,8 @@
           "type": "MASK",
           "links": [
             74,
-            192
+            192,
+            205
           ]
         }
       ],
@@ -5024,7 +5026,8 @@
           "type": "MASK",
           "links": [
             80,
-            193
+            193,
+            206
           ]
         }
       ],
@@ -5223,7 +5226,8 @@
           "type": "MASK",
           "links": [
             86,
-            194
+            194,
+            207
           ]
         }
       ],
@@ -5422,7 +5426,8 @@
           "type": "MASK",
           "links": [
             92,
-            195
+            195,
+            208
           ]
         }
       ],
@@ -5621,7 +5626,8 @@
           "type": "MASK",
           "links": [
             98,
-            196
+            196,
+            209
           ]
         }
       ],
@@ -5820,7 +5826,8 @@
           "type": "MASK",
           "links": [
             104,
-            197
+            197,
+            210
           ]
         }
       ],
@@ -6276,7 +6283,8 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            122
+            122,
+            203
           ]
         }
       ]
@@ -9789,6 +9797,274 @@
       "outputs": [],
       "widgets_values": [],
       "widgets_values_named": {}
+    },
+    {
+      "id": 183,
+      "type": "RPGRegionalFaceDetector",
+      "title": "Regional Face Detector — preview only",
+      "pos": [
+        6430,
+        -730
+      ],
+      "size": [
+        400,
+        500
+      ],
+      "flags": {},
+      "order": 113,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGRegionalFaceDetector"
+      },
+      "inputs": [
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "model_name",
+          "localized_name": "model_name",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "model_name"
+          }
+        },
+        {
+          "name": "confidence",
+          "localized_name": "confidence",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "confidence"
+          }
+        },
+        {
+          "name": "min_overlap",
+          "localized_name": "min_overlap",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_overlap"
+          }
+        },
+        {
+          "name": "min_margin",
+          "localized_name": "min_margin",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_margin"
+          }
+        },
+        {
+          "name": "max_side",
+          "localized_name": "max_side",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "max_side"
+          }
+        },
+        {
+          "name": "solo_use_mask",
+          "localized_name": "solo_use_mask",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "solo_use_mask"
+          }
+        },
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 203,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "scene",
+          "localized_name": "scene",
+          "type": "RPG_SCENE",
+          "link": 204,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_a",
+          "localized_name": "mask_a",
+          "type": "MASK",
+          "link": 205,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_b",
+          "localized_name": "mask_b",
+          "type": "MASK",
+          "link": 206,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_c",
+          "localized_name": "mask_c",
+          "type": "MASK",
+          "link": 207,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_d",
+          "localized_name": "mask_d",
+          "type": "MASK",
+          "link": 208,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_e",
+          "localized_name": "mask_e",
+          "type": "MASK",
+          "link": 209,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_f",
+          "localized_name": "mask_f",
+          "type": "MASK",
+          "link": 210,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "localized_name": "preview",
+          "type": "IMAGE",
+          "links": [
+            211
+          ],
+          "dir": 4
+        },
+        {
+          "name": "regions",
+          "localized_name": "regions",
+          "type": "RPG_FACE_REGIONS",
+          "links": null,
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            212
+          ],
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        false,
+        "face_detection_yunet_2023mar.onnx",
+        0.65,
+        0.5,
+        0.15,
+        1024,
+        false
+      ],
+      "widgets_values_named": {
+        "enabled": false,
+        "model_name": "face_detection_yunet_2023mar.onnx",
+        "confidence": 0.65,
+        "min_overlap": 0.5,
+        "min_margin": 0.15,
+        "max_side": 1024,
+        "solo_use_mask": false
+      }
+    },
+    {
+      "id": 184,
+      "type": "PreviewImage",
+      "title": "Face regions — unmute to inspect",
+      "pos": [
+        6870,
+        -730
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "flags": {},
+      "order": 114,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 211,
+          "dir": 3
+        }
+      ],
+      "outputs": [],
+      "widgets_values": []
+    },
+    {
+      "id": 185,
+      "type": "ShowText|pysssss",
+      "title": "Face report — unmute to inspect",
+      "pos": [
+        6870,
+        -240
+      ],
+      "size": [
+        400,
+        340
+      ],
+      "flags": {},
+      "order": 115,
+      "mode": 2,
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "localized_name": "text",
+          "type": "STRING",
+          "link": 212,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": []
     }
   ],
   "links": [
@@ -11231,6 +11507,86 @@
       182,
       0,
       "IMAGE"
+    ],
+    [
+      203,
+      46,
+      0,
+      183,
+      7,
+      "IMAGE"
+    ],
+    [
+      204,
+      90,
+      4,
+      183,
+      8,
+      "RPG_SCENE"
+    ],
+    [
+      205,
+      135,
+      1,
+      183,
+      9,
+      "MASK"
+    ],
+    [
+      206,
+      137,
+      1,
+      183,
+      10,
+      "MASK"
+    ],
+    [
+      207,
+      139,
+      1,
+      183,
+      11,
+      "MASK"
+    ],
+    [
+      208,
+      141,
+      1,
+      183,
+      12,
+      "MASK"
+    ],
+    [
+      209,
+      143,
+      1,
+      183,
+      13,
+      "MASK"
+    ],
+    [
+      210,
+      145,
+      1,
+      183,
+      14,
+      "MASK"
+    ],
+    [
+      211,
+      183,
+      0,
+      184,
+      0,
+      "IMAGE"
+    ],
+    [
+      212,
+      183,
+      2,
+      185,
+      0,
+      "STRING"
     ]
   ],
   "groups": [
@@ -11388,6 +11744,18 @@
         2570
       ],
       "color": "#6b527d",
+      "flags": {}
+    },
+    {
+      "id": 14,
+      "title": "16  Regional detailers — face detection preview (experimental)",
+      "bounding": [
+        6390,
+        -810,
+        930,
+        960
+      ],
+      "color": "#496d56",
       "flags": {}
     }
   ],
