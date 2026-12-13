@@ -1,6 +1,6 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 6,
+  "revision": 7,
   "last_node_id": 193,
   "last_link_id": 245,
   "nodes": [
@@ -10259,6 +10259,17 @@
           "link": 234,
           "dir": 3,
           "shape": 7
+        },
+        {
+          "name": "filter_components",
+          "localized_name": "filter_components",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "filter_components"
+          },
+          "shape": 7
         }
       ],
       "outputs": [
@@ -10305,14 +10316,16 @@
         3,
         6,
         8,
-        0.25
+        0.25,
+        true
       ],
       "widgets_values_named": {
         "enabled": false,
         "edge_guard": 3,
         "neighbor_guard": 6,
         "feather": 8,
-        "min_coverage": 0.25
+        "min_coverage": 0.25,
+        "filter_components": true
       }
     },
     {

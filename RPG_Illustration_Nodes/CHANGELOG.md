@@ -1,6 +1,7 @@
 # Changelog
 
 ## v0.7 alpha 2 — retouches faciales expérimentales
+- Correctif FM5 : plus grande composante 8-connexe facultative (ON par défaut), avant feather et contrôle de couverture ; diagnostics des fragments supprimés, migration en place et tests synthétiques ajoutés. Validation réelle à faire.
 - F1–F8 fonctionnellement vérifiés sur un cas, alignement des masques approximatif ; max_side proposé à 2048.
 - Construction/aperçu des masques protégés, approbations par slot, retouche séquentielle native et sortie indépendante, tous facultatifs.
 - Empreintes locales de cohérence image/masques, diagnostics Markdown opt-in, migration non destructive.

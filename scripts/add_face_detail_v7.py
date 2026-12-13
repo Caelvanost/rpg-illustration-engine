@@ -69,13 +69,13 @@ def migrate(source):
         connect(a,si,b,ti)
     m=add('RPGRegionalFaceMaskBuilder','Face Mask Builder — review overlays',[x+40,y+80],[400,400],
           settings(mw)+[port('regions','RPG_FACE_REGIONS',optional=True),port('image','IMAGE',optional=True)]
-          +[port('mask_'+s,'MASK',optional=True) for s in slots],
-          [out('regional_preview','IMAGE'),out('retouch_preview','IMAGE'),out('plan','RPG_FACE_PLAN'),out('report','STRING')],vals(mw))
+          +[port('mask_'+s,'MASK',optional=True) for s in slots]+[port('filter_components','BOOLEAN',widget=True,optional=True)],
+          [out('regional_preview','IMAGE'),out('retouch_preview','IMAGE'),out('plan','RPG_FACE_PLAN'),out('report','STRING')],vals(mw)+[True])
     d=add('RPGRegionalFaceDetailer','Face Detailer — approve slots after review',[x+40,y+550],[420,740],
           [port('image','IMAGE')]+settings(dw)+[port('plan','RPG_FACE_PLAN',optional=True),port('model','MODEL',optional=True),port('vae','VAE',optional=True)]
           +[port(k+'_'+s,'CONDITIONING',optional=True) for s in slots for k in ('positive','negative')],
           [out('image','IMAGE'),out('report','STRING')],vals(dw))
-    named(m,mw);named(d,dw)
+    named(m,mw);m['widgets_values_named']['filter_components']=True;named(d,dw)
     wire(detector,1,m,'regions');wire(decoder,0,m,'image');wire(decoder,0,d,'image');wire(m,2,d,'plan')
     wire(*src(sampler,'model'),d,'model');wire(*src(decoder,'vae'),d,'vae')
     for s in slots:

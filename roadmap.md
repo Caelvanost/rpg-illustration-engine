@@ -153,7 +153,8 @@ Prochaine étape de développement après clôture fonctionnelle v0.6 : Face Det
 - [x] Implémenter la première branche de détection facultative CPU YuNet, association spatiale conservatrice aux masques A–F, aperçu annoté et rapport local (v0.7 alpha 1). Aucun changement du rendu.
 - [x] F1–F8 sur un cas à trois personnages : seuils, ambiguïtés, doublons, absence de détection, désactivation à chaud et performance (~0,4–0,5 s avec cache) validés ; F8 révèle des frontières imparfaites.
 - [x] Alpha 2 : implémenter aperçu des régions, construction conservatrice des masques faciaux, retouches séquentielles expérimentales par slot approuvé, diagnostics facultatifs et migration non destructive.
-- [ ] Exécuter les suites CPU, valider la migration alpha 2 et les overlays avant tout sampling, puis étendre la détection à d'autres compositions ; comparer un autre détecteur si nécessaire.
+- [x] FM1–FM3 : aperçus et marges vérifiés sur un cas ; fragments isolés possibles malgré les protections. Correctif FM5 par composantes connexes implémenté, diagnostic et migration en place.
+- [ ] FM5 OFF/ON puis FM4 feather : vérifier sur image fixe la disparition des fragments et les surfaces ; exécuter les suites CPU, valider les overlays avant tout sampling, puis étendre la détection à d'autres compositions.
 - [ ] Tester le Face Detailer avec conditionnement propre à chaque personnage (identité, expression, LoRA et masque), retouche localisée et intensité configurable ; comparer avec/sans retouche sur une même image de départ.
 - [ ] Conserver le rendu global, les accessoires distinctifs, les expressions demandées et les pixels hors région de retouche ; prévoir désactivation et correction manuelle des régions ambiguës.
 - [ ] Évaluer Hand Detailer et inpainting séparément, uniquement pour les défauts visibles confirmés ; ne pas révéler les doigts ou membres intentionnellement occultés.

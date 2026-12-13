@@ -59,7 +59,33 @@ def box_mask(box, h, w):
     return mask
 
 
-def build_masks(regions, masks, h, w, edge_guard, neighbor_guard, feather, min_coverage):
+def keep_largest_component(hard):
+    """Keep the largest 8-connected foreground component of a binary CPU mask.
+
+    Ties are resolved by the first foreground pixel in row-major order.
+    Never fill holes, dilate, or add pixels to the authorized area.
+    """
+    import cv2
+    import numpy as np
+    import torch
+    binary = np.ascontiguousarray(hard.detach().cpu().numpy() > 0, dtype=np.uint8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
+    components = int(count - 1)
+    if components <= 1:
+        return hard, components, 0
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    largest = int(areas.max())
+    candidates = np.flatnonzero(areas == largest) + 1
+    if len(candidates) == 1:
+        chosen = int(candidates[0])
+    else:
+        chosen = int(labels.ravel()[np.flatnonzero(np.isin(labels.ravel(), candidates))[0]])
+    kept = torch.from_numpy(labels == chosen).to(device=hard.device, dtype=hard.dtype)
+    return hard * kept, components, int(areas.sum()) - largest
+
+
+def build_masks(regions, masks, h, w, edge_guard, neighbor_guard, feather, min_coverage,
+                filter_components=True):
     import torch
     active = tuple(s for s in SLOTS if s in regions['active'])
     records = regions['regions']
@@ -91,10 +117,18 @@ def build_masks(regions, masks, h, w, edge_guard, neighbor_guard, feather, min_c
                 forbidden = torch.maximum(forbidden, (m >= .10).float())
         own = erode((own >= .70).float(), edge_guard)
         hard = b * own * (1-dilate(forbidden, neighbor_guard))
+        # Filter after neighbor protection, before feathering and coverage gating.
+        # Only the face box needs component analysis, not the full render canvas.
+        components, removed_pixels = None, 0
+        if filter_components:
+            x1, y1, x2, y2 = r['box']
+            kept, components, removed_pixels = keep_largest_component(hard[y1:y2, x1:x2])
+            hard[y1:y2, x1:x2] = kept
         alpha = inward_feather(hard, feather)
         coverage = float(hard.sum() / b.sum())
         row = {'slot': s, 'box': r['box'], 'coverage': round(coverage, 4),
                'editable_pixels': int((alpha > 0).sum()),
+               'component_count': components, 'removed_component_pixels': removed_pixels,
                'status': 'review_required' if coverage >= min_coverage and alpha.max() > 0 else 'insufficient_area'}
         reports.append(row)
         if row['status'] == 'review_required':
@@ -130,6 +164,7 @@ class RPGRegionalFaceMaskBuilder:
             'regions': ('RPG_FACE_REGIONS', {'lazy': True}),
             'image': ('IMAGE', {'lazy': True}),
             **{f'mask_{s}': ('MASK', {'lazy': True}) for s in SLOTS},
+            'filter_components': ('BOOLEAN', {'default': True}),
         }}
     RETURN_TYPES = ('IMAGE', 'IMAGE', 'RPG_FACE_PLAN', 'STRING')
     RETURN_NAMES = ('regional_preview', 'retouch_preview', 'plan', 'report')
@@ -151,7 +186,7 @@ class RPGRegionalFaceMaskBuilder:
         return [k for k in names if k in kw and kw[k] is None]
 
     def build(self, enabled, edge_guard, neighbor_guard, feather, min_coverage,
-              regions=None, image=None, **kw):
+              regions=None, image=None, filter_components=True, **kw):
         import torch
         if not enabled or (regions is not None and regions.get('status') != 'review_required'):
             status = 'disabled' if not enabled else 'detector_inactive'
@@ -171,13 +206,14 @@ class RPGRegionalFaceMaskBuilder:
         for s,m in masks.items():
             if regions.get('mask_digests',{}).get(s) != hashlib.sha256(m.contiguous().numpy().tobytes()).hexdigest():
                 raise ValueError('Regional masks differ from detection; reconnect the same masks and rerun.')
-        plans, rows = build_masks(regions,masks,h,w,edge_guard,neighbor_guard,feather,min_coverage)
+        plans, rows = build_masks(regions,masks,h,w,edge_guard,neighbor_guard,feather,min_coverage,
+                                  filter_components=filter_components)
         data = {'status':'review_required', 'image_digest':digest, 'slots':plans}
         report = {'status':'review_required', 'width':w,'height':h,'regions':rows,
                   'warnings':regions.get('warnings',[]),
                   'edge_guard':edge_guard,'neighbor_guard':neighbor_guard,'feather':feather,
-                  'min_coverage':min_coverage,
-                  'note':'Masks are approximate. Verify overlays on this exact image; not face segmentation.'}
+                  'min_coverage':min_coverage, 'filter_components':filter_components,
+                  'note':'Masks are approximate. Largest component is a spatial heuristic, not face segmentation. Review overlays. Component count is null when filtering is off.'}
         return overlay(image,masks), overlay(image,{s:v['alpha'] for s,v in plans.items()}, .65), data, json.dumps(report,indent=2)
 
 

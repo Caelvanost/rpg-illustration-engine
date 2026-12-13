@@ -5,6 +5,17 @@ Moteur local d’illustration fantasy pour ComfyUI, conçu pour des scènes de j
 
 ## v0.7 alpha 2 / Engine v2.6 alpha 2 — masques et retouche faciale expérimentale
 
+### Alpha 2 — correctif FM5 (filtrage des fragments isolés)
+
+Les tests FM3 ont montré qu'augmenter les marges peut réduire la couverture sans supprimer une région parasite isolée. Le builder dispose désormais de `filter_components` (True par défaut, y compris si absent d'un ancien prompt). Après érosion et exclusion des voisins, il conserve la plus grande composante 8-connexe dans la boîte du visage, sans combler de trous ni ajouter de pixels. En cas d'égalité, la première composante rencontrée en ordre ligne/colonne est retenue. L'adoucissement et le seuil de couverture sont appliqués après ce filtrage. OpenCV, déjà utilisé par YuNet, suffit ; aucun nouveau modèle.
+
+Le rapport indique `filter_components`, `component_count` (null si désactivé) et `removed_component_pixels` pour chaque région éligible. Ce sont des comptes de pixels du masque dur, avant feather. Le toggle OFF restitue le comportement précédent. La plus grande composante n'est pas nécessairement un visage : une main connectée au visage ou un masque mal aligné reste une limite. Revue visuelle obligatoire avant approbation.
+
+Workflow alpha 2 existant : fermer ComfyUI puis `py -3 .\scripts\enable_face_component_filter.py "CHEMIN_WORKFLOW_PERSONNEL.json"`. Le script ajoute uniquement le widget, conserve les réglages/connexions, remplace atomiquement le fichier sans sauvegarde et ne fait rien s'il est déjà migré. La migration depuis alpha 1 et le workflow canonique incluent également le toggle.
+
+FM5 : comparer OFF puis ON sur la même image, edge_guard=5, neighbor_guard=10, feather=8, min_coverage=.25 (compromis provisoire, pas de modification des valeurs historiques par défaut). Garder le Face Detailer désactivé et toutes les approbations à False. Vérifier la disparition des fragments, la couverture et les diagnostics ; les seuils restent à tester sur d'autres compositions. Tests synthétiques ajoutés ; validation ComfyUI et GPU non effectuée.
+
+
 La campagne F1–F8 a validé sur une illustration à trois personnages la détection, les seuils, le refus des doublons et ambiguïtés et la désactivation à chaud. YuNet a pris environ 0,4–0,5 s par exécution à image en cache (temps total, non isolé). Le recouvrement régional ne garantit pas la précision pixel par pixel ; F8 montre des débordements aux frontières. La valeur proposée pour max_side passe à 2048 (plafond, pas un upscale) sur les nouveaux nœuds et le modèle public ; les migrations préservent les valeurs locales.
 
 - Nouveau **RPG Regional Face Mask Builder**, qui produit deux aperçus (masques régionaux en couleurs et alpha de retouche), un plan et un rapport. Intersection boîte/masque propre, érosion, exclusion des masques voisins dilatés et des boîtes non assignées, feather borné à la zone autorisée, rejet des zones trop petites et des doublons. Les masques restent des approximations, pas une segmentation faciale.

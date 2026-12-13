@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 import torch
-from RPG_Illustration_Nodes.face_detail import (build_masks, composite, image_digest,
+from RPG_Illustration_Nodes.face_detail import (build_masks, composite, image_digest, keep_largest_component,
     RPGRegionalFaceMaskBuilder, RPGRegionalFaceDetailer)
 from RPG_Illustration_Nodes.debug_export import RPGDebugMarkdown
 
@@ -81,3 +81,58 @@ class DetailTests(unittest.TestCase):
                                                     plan=plan,approve_a=True)
             self.assertIs(out,self.image)
             f.assert_not_called()
+
+    def test_components_remove_isolated_fragment_and_preserve_holes(self):
+        hard=torch.zeros(32,32)
+        hard[4:20,4:20]=1
+        hard[10,10]=0
+        hard[24:27,24:28]=1
+        original=hard.clone()
+        kept,count,removed=keep_largest_component(hard)
+        self.assertEqual((count,removed),(2,12))
+        self.assertEqual(int(kept.sum()),255)
+        self.assertEqual(float(kept[10,10]),0)
+        self.assertTrue(torch.equal(hard,original))
+        self.assertTrue((kept<=hard).all())
+
+    def test_components_empty_diagonal_and_tie(self):
+        hard=torch.zeros(8,8)
+        kept,count,removed=keep_largest_component(hard)
+        self.assertEqual((count,removed),(0,0))
+        self.assertTrue(torch.equal(kept,hard))
+        hard[1,1]=hard[2,2]=1
+        hard[5,5]=hard[5,6]=1
+        kept,count,removed=keep_largest_component(hard)
+        self.assertEqual((count,removed),(2,2))
+        self.assertEqual(float(kept[2,2]),1)
+        self.assertEqual(float(kept[5,5]),0)
+
+    def test_component_filter_toggle_and_post_filter_coverage(self):
+        own=torch.zeros(32,32)
+        own[4:16,4:16]=1
+        own[20:24,20:24]=1
+        regions={'active':['a'],'regions':[
+            {'slot':'a','box':[0,0,32,32],'reason':'mask_overlap'}]}
+        p,rows=build_masks(regions,{'a':own},32,32,0,0,2,.1)
+        self.assertEqual(rows[0]['component_count'],2)
+        self.assertEqual(rows[0]['removed_component_pixels'],16)
+        self.assertEqual(rows[0]['editable_pixels'],144)
+        self.assertFalse((p['a']['alpha'][20:24,20:24]>0).any())
+        old,rows=build_masks(regions,{'a':own},32,32,0,0,2,.15,False)
+        self.assertIn('a',old)
+        self.assertIsNone(rows[0]['component_count'])
+        self.assertEqual(rows[0]['removed_component_pixels'],0)
+        self.assertTrue((old['a']['alpha'][20:24,20:24]>0).all())
+        p,rows=build_masks(regions,{'a':own},32,32,0,0,2,.15)
+        self.assertNotIn('a',p)
+        self.assertEqual(rows[0]['status'],'insufficient_area')
+
+    def test_filter_runs_after_neighbor_exclusion(self):
+        own=torch.zeros(32,32); own[4:24,4:24]=1
+        other=torch.zeros(32,32); other[:,17:19]=1
+        regions={'active':['a','b'],'regions':[
+            {'slot':'a','box':[0,0,32,32],'reason':'mask_overlap'}]}
+        p,rows=build_masks(regions,{'a':own,'b':other},32,32,0,0,3,.1)
+        self.assertEqual(rows[0]['component_count'],2)
+        self.assertEqual(rows[0]['removed_component_pixels'],100)
+        self.assertFalse((p['a']['alpha'][:,17:]>0).any())

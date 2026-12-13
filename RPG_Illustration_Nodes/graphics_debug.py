@@ -15,7 +15,7 @@ FIELDS = {
     'RPGControlMap': ('kind', 'mode', 'resolution', 'lineart_method', 'depth_model', 'bbox_detector', 'pose_estimator', 'detect_body', 'detect_hand', 'detect_face', 'xinsir_scaling', 'sketch', 'manual_map', *('mask_' + s for s in 'abcdef')),
     'RPGControlPreset': ('preset',),
     'RPGRegionalFaceDetector': ('enabled','model_name','confidence','min_overlap','min_margin','max_side','solo_use_mask'),
-    'RPGRegionalFaceMaskBuilder': ('enabled','edge_guard','neighbor_guard','feather','min_coverage'),
+    'RPGRegionalFaceMaskBuilder': ('enabled','edge_guard','neighbor_guard','feather','min_coverage','filter_components'),
     'RPGRegionalFaceDetailer': ('enabled', *('approve_'+s for s in 'abcdef'), 'detail_seed','steps','cfg','denoise','target_size','padding'),
     'LoadImage': ('image',),
     'SaveImage': ('filename_prefix',),
