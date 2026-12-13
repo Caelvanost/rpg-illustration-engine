@@ -114,3 +114,9 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 
 - FD2-C completed, slot C seul sampled, denoise .35, 6,078 s, crop 314 × 374, seed effectif 123456791, 35 977 pixels éditables. Paramètres constants : 16 steps, CFG 5, target_size 512, padding .35, feather 16, guards 5/10, filtre ON. FD2-A/B/C : .15/.25/.35, durées 5,969/6,148/6,078 s. Aucun échec rapporté.
 - Aperçus : expression et géométrie globalement conservées, texture faciale lissée par rapport à la source aux trois valeurs, aucun changement manifeste hors région ; pas de gain esthétique clairement établi. FD2 terminé fonctionnellement sur ce cas ; pas de mesure brute des pixels, VRAM ni preuve d'effet LoRA isolé. Proposition : .15 comme référence prudente pour FD3, sans changer les défauts. FD3 prévu : comparer feather 8 et 32 à la référence 16 de FD2-A, sur la même base et avec les autres paramètres fixes. Aucun test supplémentaire hors programme.
+
+### 2026-12-13 — FD3-A, écart de protocole puis correction
+
+- Premier passage à 23:10:35 : feather=8 mais denoise=.35 au lieu de .15 ; sampling C réussi en 6,169 s, exclu de la comparaison FD3 prévue.
+- Passage corrigé à 23:11:17 : feather=8, denoise=.15, slot C seul sampled, completed, crop 314 × 374, seed effectif 123456791, 35 977 pixels éditables, 6,157 s. Steps 16, CFG 5, target_size 512, padding .35, guards 5/10, min_coverage .25, filtre ON. Compteurs stables. Aucun raccord évident sur aperçu, différences subtiles par rapport à la référence feather=16 ; microdétails encore atténués. Pas de comparaison brute ni mesure VRAM, avertissements ratio persistants.
+- FD3-A conforme sur ce cas ; FD3-B réutilise FD2-A (feather=16, .15, 5,969 s). Prochaine action FD3-C : feather=32 uniquement, denoise=.15 et autres paramètres fixes. Aucun test supplémentaire ni changement de code ou défaut.
