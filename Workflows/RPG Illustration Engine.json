@@ -1,6 +1,6 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 5,
+  "revision": 6,
   "last_node_id": 193,
   "last_link_id": 245,
   "nodes": [
@@ -10412,13 +10412,13 @@
           }
         },
         {
-          "name": "seed",
-          "localized_name": "seed",
+          "name": "detail_seed",
+          "localized_name": "detail_seed",
           "type": "INT",
           "link": null,
           "dir": 3,
           "widget": {
-            "name": "seed"
+            "name": "detail_seed"
           }
         },
         {
@@ -10637,12 +10637,12 @@
         "approve_d": false,
         "approve_e": false,
         "approve_f": false,
-        "seed": 123456789,
         "steps": 16,
         "cfg": 5,
         "denoise": 0.25,
         "target_size": 512,
-        "padding": 0.35
+        "padding": 0.35,
+        "detail_seed": 123456789
       }
     },
     {

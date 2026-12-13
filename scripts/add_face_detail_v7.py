@@ -57,7 +57,7 @@ def migrate(source):
 
     slots='abcdef'
     mw=[["enabled","BOOLEAN",False],["edge_guard","INT",3],["neighbor_guard","INT",6],["feather","INT",8],["min_coverage","FLOAT",0.25]]
-    dw=[["enabled","BOOLEAN",False],["approve_a","BOOLEAN",False],["approve_b","BOOLEAN",False],["approve_c","BOOLEAN",False],["approve_d","BOOLEAN",False],["approve_e","BOOLEAN",False],["approve_f","BOOLEAN",False],["seed","INT",123456789],["steps","INT",16],["cfg","FLOAT",5],["denoise","FLOAT",0.25],["target_size","INT",512],["padding","FLOAT",0.35]]
+    dw=[["enabled","BOOLEAN",False],["approve_a","BOOLEAN",False],["approve_b","BOOLEAN",False],["approve_c","BOOLEAN",False],["approve_d","BOOLEAN",False],["approve_e","BOOLEAN",False],["approve_f","BOOLEAN",False],["detail_seed","INT",123456789],["steps","INT",16],["cfg","FLOAT",5],["denoise","FLOAT",0.25],["target_size","INT",512],["padding","FLOAT",0.35]]
     def settings(spec):
         return [port(n,t,widget=True) for n,t,v in spec]
     def vals(spec):

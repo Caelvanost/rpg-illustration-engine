@@ -40,7 +40,7 @@ class DetailTests(unittest.TestCase):
         self.assertEqual(n.check_lazy_status(False,regions=None,image=None),[])
         d=RPGRegionalFaceDetailer()
         self.assertEqual(d.check_lazy_status(False,.25,plan=None,model=None,approve_a=True),[])
-        opts=dict(enabled=False,seed=1,steps=16,cfg=5.,denoise=.25,target_size=512,padding=.35)
+        opts=dict(enabled=False,detail_seed=1,steps=16,cfg=5.,denoise=.25,target_size=512,padding=.35)
         with patch('RPG_Illustration_Nodes.face_detail.sample_patch') as f:
             out,_=d.detail(self.image,**opts)
             self.assertIs(out,self.image)
@@ -49,7 +49,7 @@ class DetailTests(unittest.TestCase):
     def test_sequential_composite_and_slot_selection(self):
         d=RPGRegionalFaceDetailer()
         plan={'image_digest':image_digest(self.image),'slots':self.plans}
-        opts=dict(enabled=True,seed=1,steps=16,cfg=5.,denoise=.25,target_size=512,padding=.5,
+        opts=dict(enabled=True,detail_seed=1,steps=16,cfg=5.,denoise=.25,target_size=512,padding=.5,
                   plan=plan,model=object(),vae=object(),approve_a=True,approve_b=True,
                   positive_a='pa',negative_a='na',positive_b='pb',negative_b='nb')
         with patch('RPG_Illustration_Nodes.face_detail.sample_patch',
@@ -67,3 +67,17 @@ class DetailTests(unittest.TestCase):
         self.assertEqual(n.check_lazy_status(True,face_report=None),[])
         self.assertEqual(n.check_lazy_status(True,include_detailers=True,face_report=None),['face_report'])
         self.assertEqual(n.check_lazy_status(False,include_detailers=True,face_report=None),[])
+
+    def test_stale_plan_refused(self):
+        plan={'image_digest':image_digest(self.image),'slots':self.plans}
+        with self.assertRaisesRegex(ValueError, 'stale'):
+            RPGRegionalFaceDetailer().detail(torch.ones_like(self.image),True,1,16,5.,.25,512,.35,
+                                               plan=plan,approve_a=True)
+
+    def test_missing_region_never_samples(self):
+        plan={'slots':{}}
+        with patch('RPG_Illustration_Nodes.face_detail.sample_patch') as f:
+            out,_=RPGRegionalFaceDetailer().detail(self.image,True,1,16,5.,.25,512,.35,
+                                                    plan=plan,approve_a=True)
+            self.assertIs(out,self.image)
+            f.assert_not_called()

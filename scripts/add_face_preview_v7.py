@@ -52,7 +52,7 @@ def migrate(source):
     widgets=[('enabled','BOOLEAN'),('model_name','COMBO'),('confidence','FLOAT'),('min_overlap','FLOAT'),
              ('min_margin','FLOAT'),('max_side','INT'),('solo_use_mask','BOOLEAN')]
     slots='abcdef'
-    values=[False,'(None)',.65,.5,.15,1024,False]
+    values=[False,'(None)',.65,.5,.15,2048,False]
     detector=add('RPGRegionalFaceDetector','Regional Face Detector — preview only',[x+40,y+80],[400,500],
         [port(n,t,widget=True) for n,t in widgets]+[port('image','IMAGE',optional=True),port('scene','RPG_SCENE',optional=True)]
         +[port('mask_'+s,'MASK',optional=True) for s in slots],

@@ -49,9 +49,10 @@ def render_report(fields, created, include_detailers=False):
 class RPGDebugMarkdown:
     @classmethod
     def INPUT_TYPES(cls):
-        return {'required': {'enable_debug': ('BOOLEAN', {'default': False}), 'include_detailers': ('BOOLEAN', {'default': False})},
-                'optional': {key: ('STRING', {'forceInput': True, 'lazy': True})
-                             for key, _, _ in SECTIONS + DETAIL_SECTIONS}, 'hidden': {'prompt': 'PROMPT'}}
+        return {'required': {'enable_debug': ('BOOLEAN', {'default': False})},
+                'optional': {'include_detailers': ('BOOLEAN', {'default': False}),
+                             **{key: ('STRING', {'forceInput': True, 'lazy': True})
+                                for key, _, _ in SECTIONS + DETAIL_SECTIONS}}, 'hidden': {'prompt': 'PROMPT'}}
 
     RETURN_TYPES = ('STRING',)
     RETURN_NAMES = ('report_path',)

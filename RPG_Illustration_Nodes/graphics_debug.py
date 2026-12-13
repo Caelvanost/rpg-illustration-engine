@@ -16,7 +16,7 @@ FIELDS = {
     'RPGControlPreset': ('preset',),
     'RPGRegionalFaceDetector': ('enabled','model_name','confidence','min_overlap','min_margin','max_side','solo_use_mask'),
     'RPGRegionalFaceMaskBuilder': ('enabled','edge_guard','neighbor_guard','feather','min_coverage'),
-    'RPGRegionalFaceDetailer': ('enabled', *('approve_'+s for s in 'abcdef'), 'seed','steps','cfg','denoise','target_size','padding'),
+    'RPGRegionalFaceDetailer': ('enabled', *('approve_'+s for s in 'abcdef'), 'detail_seed','steps','cfg','denoise','target_size','padding'),
     'LoadImage': ('image',),
     'SaveImage': ('filename_prefix',),
     'RPGSplitSceneInputs': tuple('enable_' + s for s in 'abcdef') + ('enable_sketch',),

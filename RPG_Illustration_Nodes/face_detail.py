@@ -218,7 +218,7 @@ class RPGRegionalFaceDetailer:
             'image': ('IMAGE',),
             'enabled': ('BOOLEAN', {'default': False}),
             **{f'approve_{s}': ('BOOLEAN', {'default': False}) for s in SLOTS},
-            'seed': ('INT', {'default':123456789,'min':0,'max':0xffffffffffffffff}),
+            'detail_seed': ('INT', {'default':123456789,'min':0,'max':0xffffffffffffffff}),
             'steps': ('INT', {'default':16,'min':1,'max':40}),
             'cfg': ('FLOAT', {'default':5.,'min':1.,'max':12.,'step':.1}),
             'denoise': ('FLOAT', {'default':.25,'min':0.,'max':.65,'step':.05}),
@@ -250,7 +250,7 @@ class RPGRegionalFaceDetailer:
         names=['model','vae']+[f'{k}_{s}' for s in selected for k in ('positive','negative')] if selected else []
         return [k for k in names if k in kw and kw[k] is None]
 
-    def detail(self, image, enabled, seed, steps, cfg, denoise, target_size, padding, **kw):
+    def detail(self, image, enabled, detail_seed, steps, cfg, denoise, target_size, padding, **kw):
         import torch
         selected=self.selected(enabled,denoise,kw)
         if not selected:
@@ -284,7 +284,7 @@ class RPGRegionalFaceDetailer:
             x1,y1,x2,y2=crop_bounds(entry['box'],h,w,padding)
             a=entry['alpha'][y1:y2,x1:x2]
             source=image[:,y1:y2,x1:x2,:]
-            local_seed=(seed+SLOTS.index(s)) & 0xffffffffffffffff
+            local_seed=(detail_seed+SLOTS.index(s)) & 0xffffffffffffffff
             patch=sample_patch(source,a,model,vae,kw['positive_'+s],kw['negative_'+s],
                                local_seed,steps,cfg,denoise,target_size)
             # Update only this alpha; do not overwrite previous slots in overlapping context crops.
