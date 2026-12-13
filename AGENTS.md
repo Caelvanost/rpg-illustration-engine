@@ -81,3 +81,5 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 
 - Première tentative via py -3 : Python système 3.10, sept erreurs de chargement unittest, notamment ModuleNotFoundError: torch. Aucun test fonctionnel validé ; ne pas assimiler ces erreurs d'import à des régressions du moteur.
 - Reprendre avec l'interpréteur de l'environnement ComfyUI Desktop (localiser python.exe via le processus actif ou le dossier .venv, vérifier import torch, cv2, PIL avant relance). Ne pas installer ni modifier les dépendances du Python système inutilement. Chemins machine conservés hors dépôt. Prochaine action : relancer la suite CPU et examiner le résultat complet avant sampling.
+
+- Diagnostic complémentaire : le premier chemin .venv supposé était incorrect. La liste des processus actifs montre un Python standalone et un environnement virtuel dans un sous-dossier ComfyUI imbriqué. Utiliser le python.exe de ce dernier, vérifier les imports puis relancer unittest depuis la racine du dépôt. Aucun test supplémentaire exécuté à ce stade ; ne pas publier les chemins absolus locaux.
