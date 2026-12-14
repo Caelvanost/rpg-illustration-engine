@@ -41,3 +41,7 @@ for _cls, _name in ((RPGRegionalFaceMaskBuilder, 'RPG Regional Face Mask Builder
                     (RPGRegionalFaceDetailer, 'RPG Regional Face Detailer')):
     NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
     NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name
+
+from .hand_regions import RPGRegionalHandDetector
+NODE_CLASS_MAPPINGS['RPGRegionalHandDetector'] = RPGRegionalHandDetector
+NODE_DISPLAY_NAME_MAPPINGS['RPGRegionalHandDetector'] = 'RPG Regional Hand Detector (Manual Preview)'
