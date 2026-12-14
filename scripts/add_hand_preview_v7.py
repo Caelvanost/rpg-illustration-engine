@@ -2,6 +2,8 @@
 import argparse
 import copy
 import json
+import os
+import tempfile
 from pathlib import Path
 
 def migrate(source):
@@ -16,7 +18,7 @@ def migrate(source):
         found=[n for n in nodes.values() if n['type']==kind]
         if len(found)!=1: raise ValueError(f'Expected exactly one {kind}.')
         return found[0]
-    regional=only('RPGRegionalConditioning')
+    only('RPGRegionalConditioning')
     # Reuse the exact original render and regional sources already connected to
     # the face detector, even when additional VAE decoders exist.
     face=only('RPGRegionalFaceDetector')
@@ -26,11 +28,6 @@ def migrate(source):
         return (nodes[link[1]],link[2]) if link else None
     image=face_source('image')
     if image is None: raise ValueError('Missing original image connection on Face Detector.')
-    def upstream(name):
-        port=next(p for p in regional['inputs'] if p['name']==name)
-        l=links.get(port.get('link'))
-        if l is None: return None
-        return nodes[l[1]],l[2]
     scene=face_source('scene')
     if scene is None: raise ValueError('Missing scene connection.')
     next_node=max([graph.get('last_node_id',0),*nodes])+1
@@ -105,13 +102,40 @@ def migrate(source):
                  revision=graph.get('revision',0)+1)
     return graph
 
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('workflow',type=Path);args=p.parse_args()
-    target=args.workflow.with_name(args.workflow.stem+' - hand-preview.json')
+def update_in_place(workflow):
+    workflow=Path(workflow)
+    if workflow.is_symlink() or not workflow.is_file():
+        raise ValueError('Expected an existing regular workflow file.')
+    original=workflow.read_bytes()
+    source=json.loads(original.decode('utf-8-sig'))
+    if sum(n['type']=='RPGRegionalHandDetector' for n in source['nodes'])==1:
+        return False
+    graph=migrate(source)
+    payload=json.dumps(graph,indent=2,ensure_ascii=False)+'\n'
+    temporary=None
     try:
-        graph=migrate(json.loads(args.workflow.read_text(encoding='utf-8-sig')))
-        payload=json.dumps(graph,indent=2,ensure_ascii=False)+'\n'
-        with target.open('x',encoding='utf-8') as f:f.write(payload)
+        # Same directory and filesystem: replace only after a complete write.
+        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',newline='\n',
+                dir=workflow.parent,prefix='.'+workflow.name+'.',suffix='.tmp',delete=False) as f:
+            temporary=Path(f.name)
+            f.write(payload)
+            f.flush()
+            os.fsync(f.fileno())
+        if workflow.read_bytes()!=original:
+            raise ValueError('Workflow changed during migration; close ComfyUI and retry.')
+        os.replace(temporary,workflow)
+        temporary=None
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return True
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('workflow',type=Path)
+    args=p.parse_args()
+    try:
+        changed=update_in_place(args.workflow)
     except (OSError,ValueError,TypeError,KeyError,IndexError,StopIteration) as exc:
         p.exit(1,f'Migration refused: {exc}\n')
-    print(f'Created {target}; original unchanged.')
+    print(f'Updated in place: {args.workflow}' if changed else 'Hand Detector already present; no changes.')
