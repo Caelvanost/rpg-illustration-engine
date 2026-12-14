@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7 alpha 2 — consolidation (2026-12-14)
+- Validation fonctionnelle du 14 décembre 2026 : F1–F8, FM1–FM5 et FD1–FD6 exécutés sur un cas à trois personnages ; 70 tests CPU réussis avant cette consolidation. FM5 retire 418 pixels isolés sans changer A/B ; FD5 : 17,805 s pour trois retouches, pic GPU global échantillonné 7 152 / 16 376 Mio (base potentiellement en cache). FD6 : disabled_or_no_approval, aucune retouche, égalité visuelle seulement. Réglages initiaux révisés : guards 5/10, feather 16, couverture .25, filtre ON, denoise .45, steps 16, CFG 5, taille 512, padding .35. Correction plus visible à .45 mais qualité non garantie. Détecteur, builder, detailer et approbations restent OFF par défaut. Limites : alignement, microdétails, hooks LoRA non isolés, égalité exacte hors masque non mesurée en réel, couverture 0–6 et pipeline à froid non validés. Version alpha 2 conservée.
+- Défauts Python, workflow canonique et migration alpha 1 harmonisés ; aucun changement d'algorithme ni de ports. Les copies personnelles existantes ne sont pas modifiées. Suite CPU non relancée après consolidation.
+
 ## v0.7 alpha 2 — retouches faciales expérimentales
 - Correctif FM5 : plus grande composante 8-connexe facultative (ON par défaut), avant feather et contrôle de couverture ; diagnostics des fragments supprimés, migration en place et tests synthétiques ajoutés. Validation réelle à faire.
 - F1–F8 fonctionnellement vérifiés sur un cas, alignement des masques approximatif ; max_side proposé à 2048.
