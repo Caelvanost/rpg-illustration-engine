@@ -44,3 +44,37 @@ class HandRegionsTests(unittest.TestCase):
             _,data,_=RPGRegionalHandDetector().detect(False,'invalid',.5,.15,mode='automatic')
             self.assertEqual(data['status'],'disabled')
             run.assert_not_called()
+
+    def test_auto_preserves_joint_indices(self):
+        from RPG_Illustration_Nodes.hand_regions import automatic_boxes
+        points=[v for i in range(21) for v in (10+i,20+i,0 if i==3 else 1)]
+        rows,_=automatic_boxes({'canvas_width':64,'canvas_height':64,
+            'people':[{'hand_left_keypoints_2d':points}]},60,60)
+        self.assertEqual(rows[0]['joint_indices'],[i for i in range(21) if i!=3])
+
+    @staticmethod
+    def _candidate(i,person,dx=0,side='right',joint_shift=0):
+        points=[[20+j*3+dx,30+j*2+joint_shift] for j in range(21)]
+        return dict(id=i,person=person,side=side,box=[10+dx,20,110+dx,120],
+                    valid_points=21,joint_indices=list(range(21)),keypoints=points)
+
+    def test_dedup_near_identical(self):
+        from RPG_Illustration_Nodes.hand_regions import deduplicate_hands
+        a=self._candidate(1,0);b=self._candidate(2,1,dx=3)
+        rows,duplicates=deduplicate_hands([a,b])
+        self.assertEqual([r['id'] for r in rows],[1])
+        self.assertEqual((duplicates[0]['removed_id'],duplicates[0]['kept_id']),(2,1))
+
+    def test_dedup_different_sides_preserves_overlap(self):
+        from RPG_Illustration_Nodes.hand_regions import deduplicate_hands
+        a=self._candidate(1,0);b=self._candidate(2,1,side='left')
+        rows,duplicates=deduplicate_hands([a,b])
+        self.assertEqual(duplicates,[])
+        self.assertEqual([r['slot'] for r in associate_hands(rows,{},['a'])],[None,None])
+
+    def test_dedup_distinct_joints_and_ambiguous_chain(self):
+        from RPG_Illustration_Nodes.hand_regions import deduplicate_hands
+        a=self._candidate(1,0);b=self._candidate(2,1,joint_shift=20)
+        self.assertEqual(len(deduplicate_hands([a,b])[0]),2)
+        b=self._candidate(2,1,dx=5);c=self._candidate(3,2,dx=10)
+        self.assertEqual(len(deduplicate_hands([a,b,c])[0]),3)
