@@ -44,8 +44,8 @@ class RPGHandAnatomyConditioning:
             'strength_model': ('FLOAT', {'default': .85, 'min': 0., 'max': 2., 'step': .05}),
             'strength_clip': ('FLOAT', {'default': .85, 'min': 0., 'max': 2., 'step': .05}),
             'additional_negative': ('STRING', {'default': '', 'multiline': True}),
-            'hand_positive': ('STRING', {'forceInput': True}),
-            'hand_negative': ('STRING', {'forceInput': True}),
+            'hand_positive': ('STRING', {'default': 'anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose', 'multiline': True}),
+            'hand_negative': ('STRING', {'default': 'extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand', 'multiline': True}),
         }}
     RETURN_TYPES = ('CONDITIONING', 'CONDITIONING')
     RETURN_NAMES = ('positive', 'negative')
