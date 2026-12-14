@@ -1,6 +1,7 @@
-"""Experimental hand region preview from explicitly supplied render-coordinate boxes."""
+"""Experimental manual and DWPose hand candidate preview."""
 import json
 from .scene import SLOTS
+from .control_maps import BBOX, POSE
 from .face_regions import align_mask
 from .face_detail import image_digest
 
@@ -44,6 +45,72 @@ def parse_boxes(value,h,w):
         result.append({'id':i+1,'box':box})
     return result
 
+def automatic_boxes(payload,h,w,min_points=8,padding=.10):
+    """Read one OpenPose frame, retaining only reported points, not inferred fingers."""
+    import math
+    if isinstance(payload,str):payload=json.loads(payload)
+    if isinstance(payload,(list,tuple)):
+        if len(payload)!=1:raise ValueError('Expected one DWPose frame.')
+        payload=payload[0]
+    if not isinstance(payload,dict) or not isinstance(payload.get('people'),list):
+        raise ValueError('Unsupported DWPose keypoint schema.')
+    cw,ch=payload.get('canvas_width'),payload.get('canvas_height')
+    if type(cw) is not int or type(ch) is not int or min(cw,ch)<=0:
+        raise ValueError('Invalid DWPose canvas.')
+    # The caller pads to a multiple of 64 before inference. Refuse an
+    # unexpected coordinate canvas instead of guessing its transform.
+    if (cw,ch)!=(math.ceil(w/64)*64,math.ceil(h/64)*64):
+        raise ValueError(f'Unexpected DWPose canvas {cw}x{ch}; expected padded render size.')
+    rows=[];skipped=[]
+    for i,person in enumerate(payload['people']):
+        if not isinstance(person,dict):raise ValueError('Invalid DWPose person.')
+        for side in ('left','right'):
+            raw=person.get('hand_'+side+'_keypoints_2d')
+            if raw is None or raw==[]:continue
+            if not isinstance(raw,list) or len(raw)!=63:
+                raise ValueError('Expected 21 flat DWPose hand point triples.')
+            points=[]
+            for j in range(0,63,3):
+                x,y,c=raw[j:j+3]
+                if not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y,c)):
+                    raise ValueError('Invalid DWPose point.')
+                if c>=.5 and 0<=x<w and 0<=y<h:
+                    points.append([float(x),float(y)])
+            if len(points)<min_points:
+                skipped.append({'person':i,'side':side,'valid_points':len(points),'reason':'insufficient_points'})
+                continue
+            xs,ys=zip(*points)
+            span=max(max(xs)-min(xs),max(ys)-min(ys))
+            if span<8 or min(max(xs)-min(xs),max(ys)-min(ys))<2:
+                skipped.append({'person':i,'side':side,'valid_points':len(points),'reason':'degenerate_points'})
+                continue
+            p=span*padding
+            box=[max(0,math.floor(min(xs)-p)),max(0,math.floor(min(ys)-p)),
+                 min(w,math.ceil(max(xs)+p+1)),min(h,math.ceil(max(ys)+p+1))]
+            rows.append({'id':len(rows)+1,'box':box,'person':i,'side':side,
+                         'valid_points':len(points),'keypoints':points})
+    if len(rows)>12:raise ValueError('More than 12 automatic hand candidates; use manual mode.')
+    return rows,skipped
+
+def run_dwpose(image,bbox_detector,pose_estimator):
+    import torch.nn.functional as F
+    from nodes import NODE_CLASS_MAPPINGS
+    cls=NODE_CLASS_MAPPINGS.get('DWPreprocessor')
+    if cls is None:raise RuntimeError('DWPose unavailable; install the existing controlnet_aux extension or use manual mode.')
+    if tuple(getattr(cls,'RETURN_TYPES',()))[:2]!=('IMAGE','POSE_KEYPOINT'):
+        raise RuntimeError('Unsupported DWPose output contract; use manual mode.')
+    h,w=image.shape[1:3]
+    # Explicit bottom/right padding avoids ambiguity about the internal canvas.
+    padded=F.pad(image.permute(0,3,1,2),(0,(-w)%64,0,(-h)%64),mode='replicate').permute(0,2,3,1)
+    obj=cls()
+    result=getattr(obj,obj.FUNCTION)(image=padded,detect_hand='enable',detect_body='disable',
+        detect_face='disable',resolution=1024,bbox_detector=bbox_detector,
+        pose_estimator=pose_estimator,scale_stick_for_xinsr_cn='disable')
+    if isinstance(result,dict):result=result.get('result')
+    if not isinstance(result,(tuple,list)) or len(result)!=2:
+        raise RuntimeError('Unexpected DWPose result; use manual mode.')
+    return result[1]
+
 class RPGRegionalHandDetector:
     @classmethod
     def INPUT_TYPES(cls):
@@ -56,12 +123,17 @@ class RPGRegionalHandDetector:
         },'optional':{
             'image':('IMAGE',{'lazy':True}),'scene':('RPG_SCENE',{'lazy':True}),
             **{f'mask_{s}':('MASK',{'lazy':True}) for s in SLOTS},
+            'mode':(['manual','automatic'],{'default':'manual'}),
+            'bbox_detector':(BBOX,{'default':'yolo_nas_m_fp16.onnx'}),
+            'pose_estimator':(POSE,{'default':'dw-ll_ucoco_384.onnx'}),
+            'min_points':('INT',{'default':8,'min':3,'max':21}),
+            'box_padding':('FLOAT',{'default':.10,'min':0.,'max':.50,'step':.05}),
         }}
     RETURN_TYPES=('IMAGE','RPG_HAND_REGIONS','STRING')
     RETURN_NAMES=('preview','regions','report')
     FUNCTION='detect'
     CATEGORY='RPG Illustration/Detailers'
-    DESCRIPTION='Manual hand candidate preview and regional association. No automatic detection or sampling.'
+    DESCRIPTION='Manual or DWPose hand candidate preview; regional association only, no sampling.'
     def check_lazy_status(self,enabled,solo_use_mask=False,**kw):
         if not enabled:return []
         if kw.get('scene') is None:return ['scene'] if 'scene' in kw else []
@@ -69,7 +141,8 @@ class RPGRegionalHandDetector:
         if not active:return []
         names=['image']+([f'mask_{s}' for s in active] if len(active)>1 or solo_use_mask else [])
         return [k for k in names if k in kw and kw[k] is None]
-    def detect(self,enabled,boxes_json,min_overlap,min_margin,solo_use_mask=False,image=None,scene=None,**kw):
+    def detect(self,enabled,boxes_json,min_overlap,min_margin,solo_use_mask=False,image=None,scene=None,mode='manual',bbox_detector='yolo_nas_m_fp16.onnx',
+               pose_estimator='dw-ll_ucoco_384.onnx',min_points=8,box_padding=.10,**kw):
         import torch
         if not enabled or (scene is not None and not scene['active']):
             data={'status':'disabled' if not enabled else 'no_active_slots','regions':[]}
@@ -85,7 +158,13 @@ class RPGRegionalHandDetector:
                 masks[s]=align_mask(m,h,w)
                 if abs((m.shape[-1]/m.shape[-2])/(w/h)-1.)>.01:
                     warnings.append(f'Mask {s.upper()} aspect ratio differs; verify alignment.')
-        rows=associate_hands(parse_boxes(boxes_json,h,w),masks,active,min_overlap,min_margin)
+        skipped=[]
+        if mode=='automatic':
+            candidates,skipped=automatic_boxes(run_dwpose(image,bbox_detector,pose_estimator),h,w,min_points,box_padding)
+        elif mode=='manual':
+            candidates=parse_boxes(boxes_json,h,w)
+        else:raise ValueError('Unknown hand detector mode.')
+        rows=associate_hands(candidates,masks,active,min_overlap,min_margin)
         from PIL import Image,ImageDraw
         import numpy as np
         canvas=Image.fromarray(image[0].detach().cpu().clamp(0,1).mul(255).round().byte().numpy())
@@ -95,7 +174,11 @@ class RPGRegionalHandDetector:
             color='#3bea87' if row['slot'] else '#ffae35'
             draw.rectangle((x,y,X-1,Y-1),outline=color,width=3)
             draw.text((x+2,max(0,y-13)),f"H{row['id']} {(row['slot'] or '?').upper()}",fill=color,stroke_width=1,stroke_fill='black')
-        data={'status':'review_required','source':'manual_boxes','width':w,'height':h,'active':active,'regions':rows,'warnings':warnings}
+        data={'status':'review_required','source':'dwpose' if mode=='automatic' else 'manual_boxes','width':w,'height':h,'active':active,'regions':rows,'warnings':warnings}
+        if mode=='automatic':
+            data.update(skipped=skipped,min_points=min_points,box_padding=box_padding,
+                        bbox_detector=bbox_detector,pose_estimator=pose_estimator,
+                        note='Exported point validity is not calibrated confidence; review all candidates.')
         report=json.dumps(data,indent=2)
         data['image_digest']=digest
         return torch.from_numpy(np.array(canvas).copy()).float().div(255).unsqueeze(0),data,report
