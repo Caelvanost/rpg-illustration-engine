@@ -231,3 +231,7 @@ Essais H1 : désactivé (disabled, regions=[]), puis H2 : deux boîtes non cheva
 
 - Retour au mode manual : review_required, source manual_boxes, 960×1056, A/B/C actifs. Deux régions vertes, attribution B et C, scores identiques à H2 (A/B/C=.0104/.7128/.0000 et .0742/.1086/.7524), marges .7024/.6438. Avertissements de ratio inchangés. HA2 validé ; HA1 reste partiellement validé (doublons et aucune attribution automatique exploitable). Pas de comparaison pixel à pixel.
 - Prochaine action : suite CPU déjà prévue, 79 tests attendus, avant correctif de déduplication. Aucun test intermédiaire ajouté, aucun changement de code ni publication de données privées.
+
+### 2026-12-14 — Suite CPU après intégration DWPose
+
+- Capture console utilisateur : Ran 79 tests in 0.377s, OK. Total attendu atteint (75 précédents + 4 nouveaux), aucun échec ni erreur signalé. HA2 et suite CPU validés ; HA1 reste partiellement validé (6 candidats, tous rejetés pour chevauchement). Prochaine priorité : déduplication conservatrice des candidats automatiques avant rejet des chevauchements, en conservant les indices articulaires et le mode manuel. Aucun changement de code ni nouvelle campagne dans ce bilan. Aucune donnée privée publiée.
