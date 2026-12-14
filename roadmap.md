@@ -1,6 +1,6 @@
 # Roadmap — RPG Illustration Engine
 
-Dernière mise à jour : 13 décembre 2026.
+Dernière mise à jour : 14 décembre 2026.
 
 Ce document centralise les améliorations à développer. Les priorités et les versions cibles sont indicatives ; les cases ne sont cochées qu'après validation effective. Voir [AGENTS.md](AGENTS.md) pour les invariants techniques et les règles de contribution.
 
@@ -154,13 +154,19 @@ Prochaine étape de développement après clôture fonctionnelle v0.6 : Face Det
 - [x] F1–F8 sur un cas à trois personnages : seuils, ambiguïtés, doublons, absence de détection, désactivation à chaud et performance (~0,4–0,5 s avec cache) validés ; F8 révèle des frontières imparfaites.
 - [x] Alpha 2 : implémenter aperçu des régions, construction conservatrice des masques faciaux, retouches séquentielles expérimentales par slot approuvé, diagnostics facultatifs et migration non destructive.
 - [x] FM1–FM3 : aperçus et marges vérifiés sur un cas ; fragments isolés possibles malgré les protections. Correctif FM5 par composantes connexes implémenté, diagnostic et migration en place.
-- [ ] FM5 OFF/ON puis FM4 feather : vérifier sur image fixe la disparition des fragments et les surfaces ; exécuter les suites CPU, valider les overlays avant tout sampling, puis étendre la détection à d'autres compositions.
+- [x] FM5 OFF/ON, FM4 et suite CPU (70/70 avant consolidation) validés sur le cas de référence.
+- [ ] Étendre la détection à d'autres compositions.
 - [ ] Tester le Face Detailer avec conditionnement propre à chaque personnage (identité, expression, LoRA et masque), retouche localisée et intensité configurable ; comparer avec/sans retouche sur une même image de départ.
 - [ ] Conserver le rendu global, les accessoires distinctifs, les expressions demandées et les pixels hors région de retouche ; prévoir désactivation et correction manuelle des régions ambiguës.
 - [ ] Évaluer Hand Detailer et inpainting séparément, uniquement pour les défauts visibles confirmés ; ne pas révéler les doigts ou membres intentionnellement occultés.
-- [ ] Exporter les paramètres de retouche et les régions sélectionnées dans les diagnostics locaux ; distinguer la configuration soumise de l'exécution réelle.
-- [ ] Mesurer le pic de VRAM et la durée de chaque retouche séquentielle, vérifier le déchargement/réemploi des modèles et l'absence de calcul quand le module est désactivé ; ne pas supposer que la marge observée en v2.5 suffit.
-- [ ] Prévoir des tests CPU et une validation réelle sur plusieurs scènes génériques avant livraison.
+- [x] Exporter les paramètres de retouche et les régions sélectionnées dans les diagnostics locaux ; distinguer la configuration soumise de l'exécution réelle.
+- [x] FD1–FD6 : sampling individuel, denoise, feather, trois retouches séquentielles, pic GPU global sur ce passage et désactivation sans retouche rapportée.
+- [ ] Vérifier le déchargement/réemploi des modèles et la mémoire à froid / six slots.
+- [ ] Validation réelle élargie avant version stable ; aucune campagne supplémentaire intercalée à la demande utilisateur.
+
+Validation fonctionnelle du 14 décembre 2026 : F1–F8, FM1–FM5 et FD1–FD6 exécutés sur un cas à trois personnages ; 70 tests CPU réussis avant cette consolidation. FM5 retire 418 pixels isolés sans changer A/B ; FD5 : 17,805 s pour trois retouches, pic GPU global échantillonné 7 152 / 16 376 Mio (base potentiellement en cache). FD6 : disabled_or_no_approval, aucune retouche, égalité visuelle seulement. Réglages initiaux révisés : guards 5/10, feather 16, couverture .25, filtre ON, denoise .45, steps 16, CFG 5, taille 512, padding .35. Correction plus visible à .45 mais qualité non garantie. Détecteur, builder, detailer et approbations restent OFF par défaut. Limites : alignement, microdétails, hooks LoRA non isolés, égalité exacte hors masque non mesurée en réel, couverture 0–6 et pipeline à froid non validés. Version alpha 2 conservée.
+
+Prochaine priorité de développement : Hand Detailer, après consolidation alpha 2.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 
 ## v0.8 / Engine v2.7 — IP-Adapter régional
