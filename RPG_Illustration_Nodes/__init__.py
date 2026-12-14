@@ -53,3 +53,7 @@ NODE_DISPLAY_NAME_MAPPINGS['RPGRegionalHandMaskBuilder'] = 'RPG Regional Hand Ma
 from .hand_detail import RPGRegionalHandDetailer
 NODE_CLASS_MAPPINGS['RPGRegionalHandDetailer'] = RPGRegionalHandDetailer
 NODE_DISPLAY_NAME_MAPPINGS['RPGRegionalHandDetailer'] = 'RPG Regional Hand Detailer'
+
+from .conditioning import RPGHandAnatomyConditioning
+NODE_CLASS_MAPPINGS['RPGHandAnatomyConditioning'] = RPGHandAnatomyConditioning
+NODE_DISPLAY_NAME_MAPPINGS['RPGHandAnatomyConditioning'] = 'RPG Hand Anatomy Conditioning'
