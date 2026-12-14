@@ -307,3 +307,8 @@ Essais H1 : désactivé (disabled, regions=[]), puis H2 : deux boîtes non cheva
 
 - Rapport utilisateur disabled_or_no_approval, retouches=[] ; image visuellement conforme au rendu original. Selon protocole enabled=True et approved_hands=[], denoise .25 ; ces réglages ne sont pas réexportés dans le rapport. HD4 validé fonctionnellement, sans comparaison exacte des pixels ni mesure GPU. HD1–HD4 clôturés sur le cas de référence ; qualité de correction anatomique encore limitée, prompts dédiés et intégration visage+mains non implémentés. Aucune validation multi-main réelle.
 - Prochaine action : suite CPU 96 déjà prévue (89 antérieurs + 7 nouveaux), puis bilan et prochaine étape de développement. Aucun code ni seuil modifié, aucun test supplémentaire ni donnée privée publiée.
+
+### 2026-12-14 — Suite CPU après Hand Detailer
+
+- Capture console utilisateur : Ran 96 tests in 0.254s, OK. Total attendu atteint (89 précédents + 7 nouveaux), aucun échec ni erreur signalé par unittest. HD1–HD4 et suite CPU clôturés sur le cas de référence ; prototype Hand Detailer validé fonctionnellement, correction anatomique encore limitée. Pas de validation réelle multi-main, mesure VRAM ou comparaison exacte hors alpha. Faux positif YuNet et avertissements de ratio restent documentés.
+- Proposition de prochaine priorité : prompts anatomiques dédiés au sampling des mains, préservation du conditionnement régional et des hooks LoRA, puis intégration des branches visage/mains avec contrôle de provenance. Aucun développement lancé dans ce bilan, aucun test supplémentaire ni donnée privée publiée. Prévoir migration en place si nouveaux widgets/ports et commande de synchronisation locale.
