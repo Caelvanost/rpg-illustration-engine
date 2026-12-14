@@ -156,9 +156,9 @@ class RPGRegionalFaceMaskBuilder:
     def INPUT_TYPES(cls):
         return {'required': {
             'enabled': ('BOOLEAN', {'default': False}),
-            'edge_guard': ('INT', {'default': 3, 'min': 0, 'max': 24}),
-            'neighbor_guard': ('INT', {'default': 6, 'min': 0, 'max': 32}),
-            'feather': ('INT', {'default': 8, 'min': 0, 'max': 32}),
+            'edge_guard': ('INT', {'default': 5, 'min': 0, 'max': 24}),
+            'neighbor_guard': ('INT', {'default': 10, 'min': 0, 'max': 32}),
+            'feather': ('INT', {'default': 16, 'min': 0, 'max': 32}),
             'min_coverage': ('FLOAT', {'default': .25, 'min': .05, 'max': 1., 'step': .05}),
         }, 'optional': {
             'regions': ('RPG_FACE_REGIONS', {'lazy': True}),
@@ -257,7 +257,7 @@ class RPGRegionalFaceDetailer:
             'detail_seed': ('INT', {'default':123456789,'min':0,'max':0xffffffffffffffff}),
             'steps': ('INT', {'default':16,'min':1,'max':40}),
             'cfg': ('FLOAT', {'default':5.,'min':1.,'max':12.,'step':.1}),
-            'denoise': ('FLOAT', {'default':.25,'min':0.,'max':.65,'step':.05}),
+            'denoise': ('FLOAT', {'default':.45,'min':0.,'max':.65,'step':.05}),
             'target_size': ('INT', {'default':512,'min':256,'max':768,'step':64}),
             'padding': ('FLOAT', {'default':.35,'min':.1,'max':1.,'step':.05}),
         }, 'optional': {
