@@ -19,7 +19,7 @@ Le mode croquis est déjà partiellement validé ; le pipeline sans croquis poss
 
 ## Cartographie du code
 
-- `__init__.py` : enregistrement des 21 classes de nœuds ; conserver les identifiants historiques.
+- `__init__.py` : enregistrement des 22 classes de nœuds ; conserver les identifiants historiques.
 - `scene.py` : entrées historiques et traitement d’images/slots.
 - `staged.py` : entrées séparées, profils automatiques/manuels, cache d’identité, analyse croquis, synthèse et construction régionale.
 - `ollama_local.py` : client HTTP loopback sans proxy/redirection, schémas JSON, retries bornés, statistiques et paramètres Ollama. Pas de service distant, téléchargement de modèles ou dépendance supplémentaire sans justification.
@@ -177,3 +177,12 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 ### 2026-12-14 — Vision produit à trois modes
 
 - L'utilisateur fixe les trois objectifs à terme : finition de croquis, remplacement de personnages dans une image, génération depuis une description naturelle, toujours avec des personnages désignés. Voir la section Vision produit et roadmap.md. Architecture mutualisée et ordre de développement proposés par l'agent, pas encore validés comme décisions définitives. Aucun changement de code, de défauts ni de campagne de tests ; aucune donnée privée publiée.
+
+### Hand Detailer — première étape expérimentale (2026-12-14)
+
+Nouveau nœud **RPG Regional Hand Detector (Manual Preview)** : sélection manuelle de boîtes en coordonnées du rendu, association par recouvrement des masques A–F, aperçu annoté et rapport JSON. Plusieurs mains peuvent appartenir au même slot ; les boîtes qui se chevauchent et les associations ambiguës restent non assignées. Pas de détection anatomique automatique, de segmentation de doigts, de sampling ou de nouvelle dépendance. Le nœud est désactivé par défaut ; le workflow canonique et les versions restent inchangés.
+
+Ajout manuel dans ComfyUI : connecter image issue du VAE Decode (sans retouches), scene depuis RPG Scene Inputs (Split), et les mêmes masks A–F que le Face Detector. Relier preview à Preview Image et report à un visualiseur STRING. boxes_json accepte une liste de 0 à 12 boîtes [x1,y1,x2,y2] en pixels du rendu, origine en haut à gauche, bornes finales exclusives. Exemple de syntaxe uniquement : [[10,20,50,80]]. Seuils .50/.15, solo_use_mask=False. Vert = associé, orange = non assigné ; une boîte ne prouve pas qu'une main est présente. Les masques de ratio différent sont étirés comme pour les visages et signalés.
+
+Essais H1 : désactivé (disabled, regions=[]), puis H2 : deux boîtes non chevauchantes autour de mains visibles sur le nouveau rendu générique, vérifier attribution et aperçu ; H3 : ajouter une boîte ambiguë ou chevauchant une autre, vérifier rejet conservateur. Ne pas inventer les doigts occultés. Transmettre rendu, aperçu et rapport. Suite CPU : 5 nouveaux tests ciblés ajoutés, non exécutés ; exécuter avec le Python virtuel ComfyUI. Prochaine étape après validation : source automatique de candidats (DWPose/keypoints à vérifier), puis masques et retouche. Aucune campagne antérieure à répéter.
+- Instruction utilisateur : commencer le Hand Detailer et fournir les essais. Choix agent : démarrer par une sélection manuelle conservatrice avant de dépendre d'une API de détection automatique non vérifiée. Aucun résultat de test acquis pour ce module.
