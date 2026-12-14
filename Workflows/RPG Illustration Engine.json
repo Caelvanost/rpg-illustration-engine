@@ -10313,17 +10313,17 @@
       ],
       "widgets_values": [
         false,
-        3,
-        6,
-        8,
+        5,
+        10,
+        16,
         0.25,
         true
       ],
       "widgets_values_named": {
         "enabled": false,
-        "edge_guard": 3,
-        "neighbor_guard": 6,
-        "feather": 8,
+        "edge_guard": 5,
+        "neighbor_guard": 10,
+        "feather": 16,
         "min_coverage": 0.25,
         "filter_components": true
       }
@@ -10638,7 +10638,7 @@
         123456789,
         16,
         5,
-        0.25,
+        0.45,
         512,
         0.35
       ],
@@ -10652,7 +10652,7 @@
         "approve_f": false,
         "steps": 16,
         "cfg": 5,
-        "denoise": 0.25,
+        "denoise": 0.45,
         "target_size": 512,
         "padding": 0.35,
         "detail_seed": 123456789
