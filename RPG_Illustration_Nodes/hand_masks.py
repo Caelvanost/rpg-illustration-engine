@@ -46,11 +46,15 @@ def build_hand_masks(regions,faces,masks,h,w,edge_guard=5,neighbor_guard=10,
     for r,b in zip(records,boxes):
         if r.get('slot') not in active:unknown=torch.maximum(unknown,b)
     unknown=dilate(unknown,neighbor_guard)
+    missing_faces=set(faces.get('missing_slots',[]))
     plans={};reports=[]
     for r,b in zip(records,boxes):
         s=r.get('slot');row={'id':r['id'],'slot':s,'box':r['box']}
         if s not in active:
             reports.append(dict(row,status='unassigned',reason=r.get('reason')))
+            continue
+        if s in missing_faces:
+            reports.append(dict(row,status='missing_assigned_face',reason='face_assignment_required_for_slot'))
             continue
         own=masks.get(s)
         if own is None:
@@ -128,15 +132,14 @@ class RPGRegionalHandMaskBuilder:
             (faces.get('width'),faces.get('height'),faces.get('image_digest'))!=(w,h,digest) or
             faces.get('active')!=regions.get('active')):
             raise ValueError('Enable Face Detector on the same original image and active slots.')
-        if faces.get('missing_slots') or any(not any(f.get('slot')==s for f in faces['regions']) for s in regions['active']):
-            raise ValueError('Missing assigned face; review Face Detector before building hand masks.')
+        missing_faces=[s for s in regions['active'] if not any(f.get('slot')==s for f in faces['regions'])]
         masks={}
         if len(regions['active'])>1 or regions.get('solo_use_mask'):
             masks={s:align_mask(kw.get('mask_'+s),h,w) for s in regions['active']}
         digests={s:hashlib.sha256(m.contiguous().numpy().tobytes()).hexdigest() for s,m in masks.items()}
         if regions.get('mask_digests')!=digests or faces.get('mask_digests')!=digests:
             raise ValueError('Regional masks differ between detectors and builder.')
-        plans,rows=build_hand_masks(regions,faces,masks,h,w,edge_guard,neighbor_guard,
+        plans,rows=build_hand_masks(regions,dict(faces,missing_slots=missing_faces),masks,h,w,edge_guard,neighbor_guard,
                                     feather,min_coverage,joint_radius,filter_components)
         combined={}
         for p in plans.values():
@@ -145,6 +148,8 @@ class RPGRegionalHandMaskBuilder:
         report={'status':'review_required','width':w,'height':h,'regions':rows,
                 'editable_hands':len(plans),'edge_guard':edge_guard,'neighbor_guard':neighbor_guard,
                 'feather':feather,'min_coverage':min_coverage,'joint_radius':joint_radius,
-                'filter_components':filter_components,'warnings':regions.get('warnings',[]),
+                'filter_components':filter_components,'missing_face_slots':missing_faces,
+                'protected_face_boxes':len(faces['regions']),
+                'warnings':regions.get('warnings',[])+(['Incomplete face assignment: affected slots excluded; all detected face boxes protected. Review missed faces visually.'] if missing_faces else []),
                 'note':'Approximate joint envelope or manual box, not anatomical segmentation. Review required; missed detections are not protected.'}
         return overlay(image,combined,.65),data,json.dumps(report,indent=2)
