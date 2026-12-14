@@ -46,6 +46,8 @@ class RPGRegionalHandDetailer:
             'plan':('RPG_HAND_PLAN',{'lazy':True}),
             'model':('MODEL',{'lazy':True}),'vae':('VAE',{'lazy':True}),
             **{f'{k}_{s}':('CONDITIONING',{'lazy':True}) for s in SLOTS for k in ('positive','negative')},
+            'use_anatomy':('BOOLEAN',{'default':False}),
+            **{f'anatomy_{k}_{s}':('CONDITIONING',{'lazy':True}) for s in SLOTS for k in ('positive','negative')},
         }}
     RETURN_TYPES=('IMAGE','STRING')
     RETURN_NAMES=('image','report')
@@ -58,7 +60,8 @@ class RPGRegionalHandDetailer:
         plan=kw.get('plan')
         if plan is None:return ['plan'] if 'plan' in kw else []
         slots={plan['hands'][i]['slot'] for i in ids if i in plan.get('hands',{})}
-        names=['model','vae']+[f'{k}_{s}' for s in sorted(slots) for k in ('positive','negative')] if slots else []
+        prefix='anatomy_' if kw.get('use_anatomy',False) else ''
+        names=['model','vae']+[f'{prefix}{k}_{s}' for s in sorted(slots) for k in ('positive','negative')] if slots else []
         return [k for k in names if k in kw and kw[k] is None]
     def detail(self,image,enabled,approved_hands,detail_seed,steps,cfg,denoise,target_size,padding,**kw):
         ids=approvals(enabled,denoise,approved_hands)
@@ -73,10 +76,11 @@ class RPGRegionalHandDetailer:
         validate_plan(image,plan)
         model,vae=kw.get('model'),kw.get('vae')
         if model is None or vae is None:raise ValueError('Connect base model and VAE.')
+        prefix='anatomy_' if kw.get('use_anatomy',False) else ''
         for i in ids:
             s=hands[i]['slot']
-            if any(kw.get(k+'_'+s) is None for k in ('positive','negative')):
-                raise ValueError('Missing raw slot conditioning: '+s)
+            if any(kw.get(prefix+k+'_'+s) is None for k in ('positive','negative')):
+                raise ValueError('Missing selected slot conditioning: '+s)
         h,w=image.shape[1:3]
         out=image.clone();rows=[]
         for i in ids:
@@ -86,7 +90,7 @@ class RPGRegionalHandDetailer:
             alpha=p['alpha'][y:Y,x:X]
             seed=(detail_seed+i-1)&0xffffffffffffffff
             patch=sample_patch(image[:,y:Y,x:X,:],alpha,model,vae,
-                kw['positive_'+s],kw['negative_'+s],seed,steps,cfg,denoise,target_size)
+                kw[prefix+'positive_'+s],kw[prefix+'negative_'+s],seed,steps,cfg,denoise,target_size)
             out[:,y:Y,x:X,:]=composite(out[:,y:Y,x:X,:],patch,alpha)
             rows.append({'id':i,'slot':s,'status':'sampled','crop':[x,y,X,Y],
                          'seed':seed,'editable_pixels':int((alpha>0).sum()),
@@ -95,4 +99,5 @@ class RPGRegionalHandDetailer:
         return out,json.dumps({'status':'completed','retouches':rows,'steps':steps,'cfg':cfg,
             'denoise':denoise,'target_size':target_size,'padding':padding,
             'sampler':'dpmpp_2m','scheduler':'karras',
-            'note':'Review current IDs before each run. Raw character conditioning; no dedicated hand prompt yet.'},indent=2)
+            'conditioning_mode':'anatomy' if prefix else 'raw',
+            'note':'Review current IDs before each run. Anatomy mode uses separately encoded augmented character prompts.'},indent=2)
