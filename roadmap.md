@@ -4,6 +4,17 @@ Dernière mise à jour : 14 décembre 2026.
 
 Ce document centralise les améliorations à développer. Les priorités et les versions cibles sont indicatives ; les cases ne sont cochées qu'après validation effective. Voir [AGENTS.md](AGENTS.md) pour les invariants techniques et les règles de contribution.
 
+## Vision produit — trois modes complémentaires
+
+Objectifs explicites de l'utilisateur (14 décembre 2026) :
+- **Sketch to Image** : finir un croquis en y intégrant les personnages désignés.
+- **Character Replacement** : remplacer les personnages sélectionnés d'une image existante par les personnages désignés.
+- **Text to Image** : générer une illustration à partir d'une description en langage naturel avec les personnages désignés.
+
+Proposition d'architecture (non encore implémentée) : un socle partagé de profils d'identité, LoRA et conditionnements régionaux A–F, analyse/synthèse textuelle, contrôles graphiques facultatifs, rendu et retouches locales. Trois routes d'entrée distinctes, sans dupliquer les modules. Sketch : composition issue du trait, masques et ControlNet adaptés. Replacement : analyse de l'image source, sélection/association explicite des sujets, masques de remplacement, img2img/inpainting régional et composite préservant les zones non sélectionnées ; pose, tenue, style et décor conservés ou modifiés selon consignes explicites. Text : description vers plan de scène, rôles spatiaux et prompts ; placement/masques manuels ou assistés à développer, aucun croquis obligatoire. Ne pas confondre remplacement intégral de personnage et retouche faciale.
+
+Le mode croquis est déjà partiellement validé ; le pipeline sans croquis possède des briques mais la génération libre avec placement fiable et le remplacement intégral ne sont pas validés. Prochain chantier Hand Detailer maintenu comme brique commune ; ensuite proposition de remplacement régional puis consolidation du mode texte, avec IP-Adapter régional en appui éventuel. Ordre et versions indicatifs, aucun nouveau test ajouté à la campagne actuelle. Confidentialité locale et approbations explicites conservées.
+
 ## Baseline validée partiellement — Nodes v0.4 bêta / Engine v2.3 bêta
 
 - [x] Séparation des analyses de portraits, de croquis et de la synthèse textuelle.
