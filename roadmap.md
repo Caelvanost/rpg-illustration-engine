@@ -178,6 +178,10 @@ Prochaine étape de développement après clôture fonctionnelle v0.6 : Face Det
 Validation fonctionnelle du 14 décembre 2026 : F1–F8, FM1–FM5 et FD1–FD6 exécutés sur un cas à trois personnages ; 70 tests CPU réussis avant cette consolidation. FM5 retire 418 pixels isolés sans changer A/B ; FD5 : 17,805 s pour trois retouches, pic GPU global échantillonné 7 152 / 16 376 Mio (base potentiellement en cache). FD6 : disabled_or_no_approval, aucune retouche, égalité visuelle seulement. Réglages initiaux révisés : guards 5/10, feather 16, couverture .25, filtre ON, denoise .45, steps 16, CFG 5, taille 512, padding .35. Correction plus visible à .45 mais qualité non garantie. Détecteur, builder, detailer et approbations restent OFF par défaut. Limites : alignement, microdétails, hooks LoRA non isolés, égalité exacte hors masque non mesurée en réel, couverture 0–6 et pipeline à froid non validés. Version alpha 2 conservée.
 
 Prochaine priorité de développement : Hand Detailer, après consolidation alpha 2.
+
+- [x] Implémenter le prototype de sélection manuelle et association régionale des mains (validation en attente).
+- [ ] H1–H3 : vérifier désactivation, attribution de plusieurs mains et ambiguïtés.
+- [ ] Détection automatique sur le rendu, construction des masques et sampling régional.
 - [ ] Envisager l'upscaling après stabilisation du rendu de base.
 
 ## v0.8 / Engine v2.7 — IP-Adapter régional
