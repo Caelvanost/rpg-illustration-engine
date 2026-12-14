@@ -33,6 +33,38 @@ class RPGCharacterConditioning:
         return (CLIPTextEncode().encode(clip=clip, text=positive)[0], CLIPTextEncode().encode(clip=clip, text=neg)[0])
 
 
+class RPGHandAnatomyConditioning:
+    @classmethod
+    def INPUT_TYPES(cls):
+        import folder_paths
+        return {'required': {
+            'clip': ('CLIP',), 'positive': ('STRING', {'forceInput': True}),
+            'negative': ('STRING', {'forceInput': True}),
+            'lora_name': ([NONE] + folder_paths.get_filename_list('loras'),),
+            'strength_model': ('FLOAT', {'default': .85, 'min': 0., 'max': 2., 'step': .05}),
+            'strength_clip': ('FLOAT', {'default': .85, 'min': 0., 'max': 2., 'step': .05}),
+            'additional_negative': ('STRING', {'default': '', 'multiline': True}),
+            'hand_positive': ('STRING', {'forceInput': True}),
+            'hand_negative': ('STRING', {'forceInput': True}),
+        }}
+    RETURN_TYPES = ('CONDITIONING', 'CONDITIONING')
+    RETURN_NAMES = ('positive', 'negative')
+    FUNCTION = 'encode'
+    CATEGORY = 'RPG Illustration'
+
+    def encode(self, clip, positive, negative, lora_name, strength_model, strength_clip, additional_negative, hand_positive, hand_negative):
+        from nodes import CLIPTextEncode
+        from comfy_extras.nodes_hooks import CreateHookLora, SetClipHooks
+        if not positive.strip():
+            raise ValueError('RPG Character Conditioning: active character has empty positive prompt.')
+        if lora_name != NONE and (strength_model or strength_clip):
+            hooks, = CreateHookLora().create_hook(lora_name=lora_name, strength_model=strength_model, strength_clip=strength_clip)
+            clip, = SetClipHooks().apply_hooks(clip=clip, apply_to_conds=True, schedule_clip=False, hooks=hooks)
+        positive = ', '.join(x.strip() for x in (positive, hand_positive) if x.strip())
+        neg = ', '.join(x.strip() for x in (negative, additional_negative, hand_negative) if x.strip())
+        return (CLIPTextEncode().encode(clip=clip, text=positive)[0], CLIPTextEncode().encode(clip=clip, text=neg)[0])
+
+
 class RPGRegionalConditioning:
     @classmethod
     def INPUT_TYPES(cls):
