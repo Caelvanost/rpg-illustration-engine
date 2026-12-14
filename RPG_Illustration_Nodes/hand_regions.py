@@ -69,13 +69,14 @@ def automatic_boxes(payload,h,w,min_points=8,padding=.10):
             if raw is None or raw==[]:continue
             if not isinstance(raw,list) or len(raw)!=63:
                 raise ValueError('Expected 21 flat DWPose hand point triples.')
-            points=[]
+            points=[];joint_indices=[]
             for j in range(0,63,3):
                 x,y,c=raw[j:j+3]
                 if not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y,c)):
                     raise ValueError('Invalid DWPose point.')
                 if c>=.5 and 0<=x<w and 0<=y<h:
                     points.append([float(x),float(y)])
+                    joint_indices.append(j//3)
             if len(points)<min_points:
                 skipped.append({'person':i,'side':side,'valid_points':len(points),'reason':'insufficient_points'})
                 continue
@@ -88,9 +89,64 @@ def automatic_boxes(payload,h,w,min_points=8,padding=.10):
             box=[max(0,math.floor(min(xs)-p)),max(0,math.floor(min(ys)-p)),
                  min(w,math.ceil(max(xs)+p+1)),min(h,math.ceil(max(ys)+p+1))]
             rows.append({'id':len(rows)+1,'box':box,'person':i,'side':side,
-                         'valid_points':len(points),'keypoints':points})
+                         'valid_points':len(points),'keypoints':points,'joint_indices':joint_indices})
     if len(rows)>12:raise ValueError('More than 12 automatic hand candidates; use manual mode.')
     return rows,skipped
+
+def duplicate_metrics(a,b):
+    """Compare corresponding joint indices, not compacted point positions."""
+    import math
+    x,y,X,Y=a['box'];u,v,U,V=b['box']
+    inter=max(0,min(X,U)-max(x,u))*max(0,min(Y,V)-max(y,v))
+    iou=inter/((X-x)*(Y-y)+(U-u)*(V-v)-inter)
+    pa=dict(zip(a['joint_indices'],a['keypoints']))
+    pb=dict(zip(b['joint_indices'],b['keypoints']))
+    common=sorted(pa.keys() & pb.keys())
+    scale=min(max(X-x,Y-y),max(U-u,V-v))
+    distances=sorted(math.dist(pa[i],pb[i])/scale for i in common)
+    return {'iou':iou,'common_points':len(common),
+            'mean_distance':sum(distances)/len(distances) if distances else None,
+            'max_distance':max(distances) if distances else None,
+            'wrist_distance':math.dist(pa[0],pb[0])/scale if 0 in common else None}
+
+def deduplicate_hands(rows):
+    """Suppress only mutually similar, same-side detections from different people.
+    Ambiguous chains and conflicting candidates remain for overlap protection.
+    """
+    pairs={}
+    for i,a in enumerate(rows):
+        for j in range(i+1,len(rows)):
+            b=rows[j]
+            if a['person']==b['person'] or a['side']!=b['side']:continue
+            m=duplicate_metrics(a,b)
+            if (m['iou']>=.75 and m['common_points']>=12 and
+                m['mean_distance']<=.06 and m['max_distance']<=.15 and
+                m['wrist_distance'] is not None and m['wrist_distance']<=.08):
+                pairs[i,j]=m
+    neighbors={i:set() for i in range(len(rows))}
+    for i,j in pairs:
+        neighbors[i].add(j);neighbors[j].add(i)
+    visited=set();removed=set();report=[]
+    for i in range(len(rows)):
+        if i in visited:continue
+        group={i};queue=[i]
+        while queue:
+            k=queue.pop()
+            for j in neighbors[k]-group:
+                group.add(j);queue.append(j)
+        visited.update(group)
+        if len(group)<2:continue
+        ordered=sorted(group)
+        if any((a,b) not in pairs for p,a in enumerate(ordered) for b in ordered[p+1:]):
+            continue
+        # Point count is completeness, not detector confidence. Stable ID breaks ties.
+        keep=min(group,key=lambda k:(-rows[k]['valid_points'],rows[k]['id']))
+        for k in sorted(group-{keep}):
+            removed.add(k)
+            report.append({'removed_id':rows[k]['id'],'kept_id':rows[keep]['id'],
+                           'reason':'same_hand_duplicate',
+                           **pairs[tuple(sorted((k,keep)))]})
+    return [r for i,r in enumerate(rows) if i not in removed],report
 
 def run_dwpose(image,bbox_detector,pose_estimator):
     import torch.nn.functional as F
@@ -158,9 +214,11 @@ class RPGRegionalHandDetector:
                 masks[s]=align_mask(m,h,w)
                 if abs((m.shape[-1]/m.shape[-2])/(w/h)-1.)>.01:
                     warnings.append(f'Mask {s.upper()} aspect ratio differs; verify alignment.')
-        skipped=[]
+        skipped=[];duplicates=[];raw_count=0
         if mode=='automatic':
             candidates,skipped=automatic_boxes(run_dwpose(image,bbox_detector,pose_estimator),h,w,min_points,box_padding)
+            raw_count=len(candidates)
+            candidates,duplicates=deduplicate_hands(candidates)
         elif mode=='manual':
             candidates=parse_boxes(boxes_json,h,w)
         else:raise ValueError('Unknown hand detector mode.')
@@ -177,6 +235,9 @@ class RPGRegionalHandDetector:
         data={'status':'review_required','source':'dwpose' if mode=='automatic' else 'manual_boxes','width':w,'height':h,'active':active,'regions':rows,'warnings':warnings}
         if mode=='automatic':
             data.update(skipped=skipped,min_points=min_points,box_padding=box_padding,
+                        raw_candidate_count=raw_count,duplicates=duplicates,
+                        deduplication={'iou_min':.75,'common_points_min':12,'mean_distance_max':.06,
+                                       'max_distance_max':.15,'wrist_distance_max':.08},
                         bbox_detector=bbox_detector,pose_estimator=pose_estimator,
                         note='Exported point validity is not calibrated confidence; review all candidates.')
         report=json.dumps(data,indent=2)
