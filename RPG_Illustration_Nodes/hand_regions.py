@@ -1,5 +1,6 @@
 """Experimental manual and DWPose hand candidate preview."""
 import json
+import hashlib
 from .scene import SLOTS
 from .control_maps import BBOX, POSE
 from .face_regions import align_mask
@@ -242,4 +243,6 @@ class RPGRegionalHandDetector:
                         note='Exported point validity is not calibrated confidence; review all candidates.')
         report=json.dumps(data,indent=2)
         data['image_digest']=digest
+        data['solo_use_mask']=solo_use_mask
+        data['mask_digests']={s:hashlib.sha256(m.contiguous().numpy().tobytes()).hexdigest() for s,m in masks.items()}
         return torch.from_numpy(np.array(canvas).copy()).float().div(255).unsqueeze(0),data,report
