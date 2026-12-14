@@ -6,6 +6,17 @@ Maintenir un moteur d’illustration fantasy local, modulaire et reproductible p
 
 Le système cible une installation Windows/ComfyUI Desktop avec GPU NVIDIA de 16 Go de VRAM (RTX 4070 Ti SUPER), 32 Go RAM, Ollama local et Illustrious XL/SDXL. Ne pas imposer des chemins absolus ; préserver les choix locaux de l’utilisateur lors des migrations. Les contraintes de VRAM doivent être mesurées, pas supposées.
 
+## Vision produit — trois modes complémentaires
+
+Objectifs explicites de l'utilisateur (14 décembre 2026) :
+- **Sketch to Image** : finir un croquis en y intégrant les personnages désignés.
+- **Character Replacement** : remplacer les personnages sélectionnés d'une image existante par les personnages désignés.
+- **Text to Image** : générer une illustration à partir d'une description en langage naturel avec les personnages désignés.
+
+Proposition d'architecture (non encore implémentée) : un socle partagé de profils d'identité, LoRA et conditionnements régionaux A–F, analyse/synthèse textuelle, contrôles graphiques facultatifs, rendu et retouches locales. Trois routes d'entrée distinctes, sans dupliquer les modules. Sketch : composition issue du trait, masques et ControlNet adaptés. Replacement : analyse de l'image source, sélection/association explicite des sujets, masques de remplacement, img2img/inpainting régional et composite préservant les zones non sélectionnées ; pose, tenue, style et décor conservés ou modifiés selon consignes explicites. Text : description vers plan de scène, rôles spatiaux et prompts ; placement/masques manuels ou assistés à développer, aucun croquis obligatoire. Ne pas confondre remplacement intégral de personnage et retouche faciale.
+
+Le mode croquis est déjà partiellement validé ; le pipeline sans croquis possède des briques mais la génération libre avec placement fiable et le remplacement intégral ne sont pas validés. Prochain chantier Hand Detailer maintenu comme brique commune ; ensuite proposition de remplacement régional puis consolidation du mode texte, avec IP-Adapter régional en appui éventuel. Ordre et versions indicatifs, aucun nouveau test ajouté à la campagne actuelle. Confidentialité locale et approbations explicites conservées.
+
 ## Cartographie du code
 
 - `__init__.py` : enregistrement des 21 classes de nœuds ; conserver les identifiants historiques.
@@ -162,3 +173,7 @@ Consigne utilisateur du 13 décembre 2026 : maintenir systématiquement dans ce 
 
 - Instruction explicite utilisateur : utiliser désormais un croquis moins détaillé, au trait léger, comme nouvelle référence des essais. Ne pas publier le croquis, ses dérivés ni les ressources personnelles.
 - Proposition de reprise : établir un rendu de base sur le nouveau croquis, sans detailers, conserver initialement les paramètres graphiques et identités de référence, refaire/aligner les masques régionaux sur le nouveau cadrage et revoir les cartes de contrôle. Les comparaisons entre anciens et nouveaux croquis ne sont pas des comparaisons à variable unique si cadrage/masques changent. Les résultats F/FM/FD précédents restent acquis sur leur cas, ne pas relancer systématiquement ces campagnes. Poursuivre ensuite le chantier Hand Detailer déjà prévu ; ne pas ajouter de campagne sans demande. Aucun changement de code ni de défaut dans cette entrée.
+
+### 2026-12-14 — Vision produit à trois modes
+
+- L'utilisateur fixe les trois objectifs à terme : finition de croquis, remplacement de personnages dans une image, génération depuis une description naturelle, toujours avec des personnages désignés. Voir la section Vision produit et roadmap.md. Architecture mutualisée et ordre de développement proposés par l'agent, pas encore validés comme décisions définitives. Aucun changement de code, de défauts ni de campagne de tests ; aucune donnée privée publiée.
