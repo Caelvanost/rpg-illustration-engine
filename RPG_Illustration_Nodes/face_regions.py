@@ -18,9 +18,12 @@ def face_model_directories():
     """Use configured ComfyUI category paths, with the native directory as fallback."""
     import folder_paths
     native = face_model_directory()
+    # ComfyUI loads extra_model_paths before custom nodes; preserve configured priority.
+    if hasattr(folder_paths, 'add_model_folder_path'):
+        folder_paths.add_model_folder_path('face_detection', str(native))
     try:
         configured = folder_paths.get_folder_paths('face_detection')
-    except KeyError:
+    except (KeyError, AttributeError):
         configured = []
     return list(dict.fromkeys([*(Path(p).resolve() for p in configured), native]))
 
