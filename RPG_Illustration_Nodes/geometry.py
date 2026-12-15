@@ -30,15 +30,16 @@ class RPGAdaptiveResolution:
             'manual_width': ('INT',{'default':960,'min':256,'max':2048,'step':8}),
             'manual_height': ('INT',{'default':1056,'min':256,'max':2048,'step':8}),
             'pixel_budget': ('INT',{'default':1048576,'min':65536,'max':4194304,'step':1024}),
-            'multiple': ([32,64,8],),
+            'multiple': (['32','64','8'],),
+            'align_enabled': ('BOOLEAN',{'default':False}),
         },'optional':{'sketch':('IMAGE',{'lazy':True})}}
-    RETURN_TYPES=('INT','INT','STRING')
-    RETURN_NAMES=('width','height','report')
+    RETURN_TYPES=('INT','INT','STRING','BOOLEAN')
+    RETURN_NAMES=('width','height','report','align_enabled')
     FUNCTION='resolve'
     CATEGORY='RPG Illustration/Geometry'
     def check_lazy_status(self,mode,enable_sketch,**kw):
         return ['sketch'] if mode=='adaptive' and enable_sketch and 'sketch' in kw and kw['sketch'] is None else []
-    def resolve(self,mode,enable_sketch,manual_width,manual_height,pixel_budget,multiple,sketch=None):
+    def resolve(self,mode,enable_sketch,manual_width,manual_height,pixel_budget,multiple,align_enabled=False,sketch=None):
         w,h=manual_width,manual_height
         source=None
         if mode=='adaptive' and enable_sketch:
@@ -52,15 +53,15 @@ class RPGAdaptiveResolution:
         if min(w,h)<256 or max(w,h)>2048 or w%8 or h%8:
             raise ValueError('Canvas dimensions must be multiples of 8 between 256 and 2048.')
         report={'mode':mode,'effective_mode':'adaptive' if source else 'manual',
-                'source':source,'width':w,'height':h,'pixels':w*h,'pixel_budget':pixel_budget,
+                'source':source,'width':w,'height':h,'pixels':w*h,'pixel_budget':pixel_budget,'alignment_enabled':align_enabled,
                 'ratio_error_percent':round(100*((w/h)/(source[0]/source[1])-1),4) if source else None}
-        return w,h,json.dumps(report,indent=2)
+        return w,h,json.dumps(report,indent=2),align_enabled
 
 class RPGAlignSpatial:
     @classmethod
     def INPUT_TYPES(cls):
         return {'required':{'width':('INT',{'forceInput':True}),'height':('INT',{'forceInput':True}),
-                            'enabled':('BOOLEAN',{'default':False})},
+                            'enabled':('BOOLEAN',{'default':False,'forceInput':True})},
                 'optional':{'image':('IMAGE',{'lazy':True}),'mask':('MASK',{'lazy':True})}}
     RETURN_TYPES=('IMAGE','MASK')
     RETURN_NAMES=('image','mask')
