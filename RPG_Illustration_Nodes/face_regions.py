@@ -14,15 +14,36 @@ def face_model_directory():
     return (Path(models_dir) / 'face_detection').resolve()
 
 
+def face_model_directories():
+    """Use configured ComfyUI category paths, with the native directory as fallback."""
+    import folder_paths
+    native = face_model_directory()
+    try:
+        configured = folder_paths.get_folder_paths('face_detection')
+    except KeyError:
+        configured = []
+    return list(dict.fromkeys([*(Path(p).resolve() for p in configured), native]))
+
+
 def face_model_choices():
-    """List local ONNX files in the same directory used by the detector."""
-    directory = face_model_directory()
-    if not directory.is_dir():
-        return [NO_MODEL]
-    names = sorted((p.name for p in directory.iterdir()
-                    if p.is_file() and p.suffix.lower() == '.onnx'
-                    and p.resolve().parent == directory), key=lambda n: (n.casefold(), n))
-    return [NO_MODEL, *names]
+    """List local ONNX basenames from configured model roots."""
+    names = set()
+    for directory in face_model_directories():
+        if directory.is_dir():
+            names.update(p.name for p in directory.iterdir()
+                         if p.is_file() and p.suffix.lower() == '.onnx'
+                         and p.resolve().parent == directory)
+    return [NO_MODEL, *sorted(names, key=lambda n: (n.casefold(), n))]
+
+
+def resolve_face_model(model_name):
+    if Path(model_name).name != model_name or '/' in model_name or chr(92) in model_name or not model_name.lower().endswith('.onnx'):
+        raise ValueError('Select a local ONNX filename, not a path or URL.')
+    for directory in face_model_directories():
+        model = (directory / model_name).resolve()
+        if model.parent == directory and model.is_file():
+            return model
+    raise FileNotFoundError(f'Cannot find {model_name}. Configure face_detection in extra_model_paths.yaml or use the native models/face_detection directory. No automatic download.')
 
 
 def align_mask(mask, height, width):
@@ -80,12 +101,7 @@ def associate(boxes, masks, active, minimum=.50, margin=.15):
 def detect_boxes(image, model_name, confidence, max_side):
     if model_name == NO_MODEL:
         raise ValueError('RPG Face Detector: select a local YuNet ONNX model from models/face_detection.')
-    if Path(model_name).name != model_name or '/' in model_name or chr(92) in model_name or not model_name.lower().endswith('.onnx'):
-        raise ValueError('Select a local ONNX filename, not a path or URL.')
-    directory = face_model_directory()
-    model = (directory / model_name).resolve()
-    if model.parent != directory or not model.is_file():
-        raise FileNotFoundError(f'Put {model_name} in ComfyUI models/face_detection. No automatic download.')
+    model = resolve_face_model(model_name)
     import cv2
     if not hasattr(cv2, 'FaceDetectorYN'):
         raise RuntimeError('OpenCV FaceDetectorYN is unavailable; use a compatible OpenCV build.')
