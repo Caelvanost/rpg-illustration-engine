@@ -57,3 +57,8 @@ NODE_DISPLAY_NAME_MAPPINGS['RPGRegionalHandDetailer'] = 'RPG Regional Hand Detai
 from .conditioning import RPGHandAnatomyConditioning
 NODE_CLASS_MAPPINGS['RPGHandAnatomyConditioning'] = RPGHandAnatomyConditioning
 NODE_DISPLAY_NAME_MAPPINGS['RPGHandAnatomyConditioning'] = 'RPG Hand Anatomy Conditioning'
+
+from .geometry import RPGAdaptiveResolution, RPGAlignSpatial
+for _cls, _name in ((RPGAdaptiveResolution, 'RPG Adaptive Resolution'), (RPGAlignSpatial, 'RPG Align Spatial')):
+    NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
+    NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name
