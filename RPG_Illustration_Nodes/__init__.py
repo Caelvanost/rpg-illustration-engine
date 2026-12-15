@@ -62,3 +62,7 @@ from .geometry import RPGAdaptiveResolution, RPGAlignSpatial
 for _cls, _name in ((RPGAdaptiveResolution, 'RPG Adaptive Resolution'), (RPGAlignSpatial, 'RPG Align Spatial')):
     NODE_CLASS_MAPPINGS[_cls.__name__] = _cls
     NODE_DISPLAY_NAME_MAPPINGS[_cls.__name__] = _name
+
+from .geometry import RPGRestoreGeometry
+NODE_CLASS_MAPPINGS['RPGRestoreGeometry'] = RPGRestoreGeometry
+NODE_DISPLAY_NAME_MAPPINGS['RPGRestoreGeometry'] = 'RPG Restore Geometry'
