@@ -1,8 +1,8 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 7,
-  "last_node_id": 193,
-  "last_link_id": 245,
+  "revision": 8,
+  "last_node_id": 210,
+  "last_link_id": 323,
   "nodes": [
     {
       "id": 23,
@@ -2067,7 +2067,9 @@
             139,
             141,
             191,
-            204
+            204,
+            247,
+            257
           ]
         }
       ],
@@ -3975,7 +3977,13 @@
             83,
             89,
             95,
-            101
+            101,
+            289,
+            294,
+            299,
+            304,
+            309,
+            314
           ]
         },
         {
@@ -3984,7 +3992,8 @@
           "name": "positive_a",
           "type": "STRING",
           "links": [
-            70
+            70,
+            288
           ]
         },
         {
@@ -3993,7 +4002,8 @@
           "name": "positive_b",
           "type": "STRING",
           "links": [
-            76
+            76,
+            293
           ]
         },
         {
@@ -4002,7 +4012,8 @@
           "name": "positive_c",
           "type": "STRING",
           "links": [
-            82
+            82,
+            298
           ]
         },
         {
@@ -4011,7 +4022,8 @@
           "name": "positive_d",
           "type": "STRING",
           "links": [
-            88
+            88,
+            303
           ]
         },
         {
@@ -4020,7 +4032,8 @@
           "name": "positive_e",
           "type": "STRING",
           "links": [
-            94
+            94,
+            308
           ]
         },
         {
@@ -4029,7 +4042,8 @@
           "name": "positive_f",
           "type": "STRING",
           "links": [
-            100
+            100,
+            313
           ]
         },
         {
@@ -4217,7 +4231,8 @@
           "type": "MODEL",
           "links": [
             118,
-            217
+            217,
+            273
           ]
         },
         {
@@ -4233,7 +4248,13 @@
             81,
             87,
             93,
-            99
+            99,
+            287,
+            292,
+            297,
+            302,
+            307,
+            312
           ]
         },
         {
@@ -4247,7 +4268,8 @@
             161,
             164,
             178,
-            218
+            218,
+            274
           ]
         }
       ],
@@ -4741,7 +4763,8 @@
           "type": "CONDITIONING",
           "links": [
             72,
-            220
+            220,
+            275
           ]
         },
         {
@@ -4751,7 +4774,8 @@
           "type": "CONDITIONING",
           "links": [
             73,
-            221
+            221,
+            276
           ]
         }
       ],
@@ -4832,7 +4856,10 @@
             74,
             192,
             205,
-            219
+            219,
+            248,
+            258,
+            259
           ]
         }
       ],
@@ -4944,7 +4971,8 @@
           "type": "CONDITIONING",
           "links": [
             78,
-            223
+            223,
+            277
           ]
         },
         {
@@ -4954,7 +4982,8 @@
           "type": "CONDITIONING",
           "links": [
             79,
-            224
+            224,
+            278
           ]
         }
       ],
@@ -5035,7 +5064,10 @@
             80,
             193,
             206,
-            222
+            222,
+            249,
+            260,
+            261
           ]
         }
       ],
@@ -5147,7 +5179,8 @@
           "type": "CONDITIONING",
           "links": [
             84,
-            226
+            226,
+            279
           ]
         },
         {
@@ -5157,7 +5190,8 @@
           "type": "CONDITIONING",
           "links": [
             85,
-            227
+            227,
+            280
           ]
         }
       ],
@@ -5238,7 +5272,10 @@
             86,
             194,
             207,
-            225
+            225,
+            250,
+            262,
+            263
           ]
         }
       ],
@@ -5350,7 +5387,8 @@
           "type": "CONDITIONING",
           "links": [
             90,
-            229
+            229,
+            281
           ]
         },
         {
@@ -5360,7 +5398,8 @@
           "type": "CONDITIONING",
           "links": [
             91,
-            230
+            230,
+            282
           ]
         }
       ],
@@ -5441,7 +5480,10 @@
             92,
             195,
             208,
-            228
+            228,
+            251,
+            264,
+            265
           ]
         }
       ],
@@ -5553,7 +5595,8 @@
           "type": "CONDITIONING",
           "links": [
             96,
-            232
+            232,
+            283
           ]
         },
         {
@@ -5563,7 +5606,8 @@
           "type": "CONDITIONING",
           "links": [
             97,
-            233
+            233,
+            284
           ]
         }
       ],
@@ -5644,7 +5688,10 @@
             98,
             196,
             209,
-            231
+            231,
+            252,
+            266,
+            267
           ]
         }
       ],
@@ -5756,7 +5803,8 @@
           "type": "CONDITIONING",
           "links": [
             102,
-            235
+            235,
+            285
           ]
         },
         {
@@ -5766,7 +5814,8 @@
           "type": "CONDITIONING",
           "links": [
             103,
-            236
+            236,
+            286
           ]
         }
       ],
@@ -5847,7 +5896,10 @@
             104,
             197,
             210,
-            234
+            234,
+            253,
+            268,
+            269
           ]
         }
       ],
@@ -10612,7 +10664,11 @@
           "type": "IMAGE",
           "links": [
             240,
-            242
+            242,
+            246,
+            254,
+            255,
+            256
           ],
           "dir": 4
         },
@@ -10865,6 +10921,2111 @@
       "widgets_values": [
         "RPG_Illustration_Refined"
       ]
+    },
+    {
+      "id": 194,
+      "type": "RPGRegionalFaceDetector",
+      "title": "Face protection — after face retouch",
+      "pos": [
+        9390,
+        -1400
+      ],
+      "size": [
+        400,
+        500
+      ],
+      "flags": {},
+      "order": 124,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGRegionalFaceDetector"
+      },
+      "inputs": [
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "model_name",
+          "localized_name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "model_name"
+          }
+        },
+        {
+          "name": "confidence",
+          "localized_name": "confidence",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "confidence"
+          }
+        },
+        {
+          "name": "min_overlap",
+          "localized_name": "min_overlap",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_overlap"
+          }
+        },
+        {
+          "name": "min_margin",
+          "localized_name": "min_margin",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_margin"
+          }
+        },
+        {
+          "name": "max_side",
+          "localized_name": "max_side",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "max_side"
+          }
+        },
+        {
+          "name": "solo_use_mask",
+          "localized_name": "solo_use_mask",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "solo_use_mask"
+          }
+        },
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 246,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "scene",
+          "localized_name": "scene",
+          "type": "RPG_SCENE",
+          "link": 247,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_a",
+          "localized_name": "mask_a",
+          "type": "MASK",
+          "link": 248,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_b",
+          "localized_name": "mask_b",
+          "type": "MASK",
+          "link": 249,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_c",
+          "localized_name": "mask_c",
+          "type": "MASK",
+          "link": 250,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_d",
+          "localized_name": "mask_d",
+          "type": "MASK",
+          "link": 251,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_e",
+          "localized_name": "mask_e",
+          "type": "MASK",
+          "link": 252,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_f",
+          "localized_name": "mask_f",
+          "type": "MASK",
+          "link": 253,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "localized_name": "preview",
+          "type": "IMAGE",
+          "links": null,
+          "dir": 4
+        },
+        {
+          "name": "regions",
+          "localized_name": "regions",
+          "type": "RPG_FACE_REGIONS",
+          "links": [
+            271
+          ],
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        true,
+        "(None)",
+        0.65,
+        0.5,
+        0.15,
+        2048,
+        false
+      ],
+      "widgets_values_named": {
+        "enabled": true,
+        "model_name": "(None)",
+        "confidence": 0.65,
+        "min_overlap": 0.5,
+        "min_margin": 0.15,
+        "max_side": 2048,
+        "solo_use_mask": false
+      }
+    },
+    {
+      "id": 195,
+      "type": "RPGRegionalHandDetector",
+      "title": "Regional Hand Detector — manual / automatic",
+      "inputs": [
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "boxes_json",
+          "localized_name": "boxes_json",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "boxes_json"
+          }
+        },
+        {
+          "name": "min_overlap",
+          "localized_name": "min_overlap",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_overlap"
+          }
+        },
+        {
+          "name": "min_margin",
+          "localized_name": "min_margin",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_margin"
+          }
+        },
+        {
+          "name": "solo_use_mask",
+          "localized_name": "solo_use_mask",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "solo_use_mask"
+          }
+        },
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 254,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "scene",
+          "localized_name": "scene",
+          "type": "RPG_SCENE",
+          "link": 257,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_a",
+          "localized_name": "mask_a",
+          "type": "MASK",
+          "link": 258,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_b",
+          "localized_name": "mask_b",
+          "type": "MASK",
+          "link": 260,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_c",
+          "localized_name": "mask_c",
+          "type": "MASK",
+          "link": 262,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_d",
+          "localized_name": "mask_d",
+          "type": "MASK",
+          "link": 264,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_e",
+          "localized_name": "mask_e",
+          "type": "MASK",
+          "link": 266,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_f",
+          "localized_name": "mask_f",
+          "type": "MASK",
+          "link": 268,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "localized_name": "mode",
+          "type": "COMBO",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "bbox_detector",
+          "localized_name": "bbox_detector",
+          "type": "COMBO",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "bbox_detector"
+          }
+        },
+        {
+          "name": "pose_estimator",
+          "localized_name": "pose_estimator",
+          "type": "COMBO",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "pose_estimator"
+          }
+        },
+        {
+          "name": "min_points",
+          "localized_name": "min_points",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_points"
+          }
+        },
+        {
+          "name": "box_padding",
+          "localized_name": "box_padding",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "box_padding"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "localized_name": "preview",
+          "type": "IMAGE",
+          "links": [
+            317
+          ],
+          "dir": 4
+        },
+        {
+          "name": "regions",
+          "localized_name": "regions",
+          "type": "RPG_HAND_REGIONS",
+          "links": [
+            270
+          ],
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            318
+          ],
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        false,
+        "[]",
+        0.5,
+        0.15,
+        false,
+        "automatic",
+        "yolo_nas_m_fp16.onnx",
+        "dw-ll_ucoco_384.onnx",
+        8,
+        0.1
+      ],
+      "pos": [
+        9390,
+        -810
+      ],
+      "size": [
+        400,
+        650
+      ],
+      "mode": 0,
+      "order": 125,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "RPGRegionalHandDetector"
+      },
+      "widgets_values_named": {
+        "enabled": false,
+        "boxes_json": "[]",
+        "min_overlap": 0.5,
+        "min_margin": 0.15,
+        "solo_use_mask": false,
+        "mode": "automatic",
+        "bbox_detector": "yolo_nas_m_fp16.onnx",
+        "pose_estimator": "dw-ll_ucoco_384.onnx",
+        "min_points": 8,
+        "box_padding": 0.1
+      }
+    },
+    {
+      "id": 196,
+      "type": "RPGRegionalHandMaskBuilder",
+      "title": "Hand Mask Builder — review only",
+      "inputs": [
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "edge_guard",
+          "localized_name": "edge_guard",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "edge_guard"
+          }
+        },
+        {
+          "name": "neighbor_guard",
+          "localized_name": "neighbor_guard",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "neighbor_guard"
+          }
+        },
+        {
+          "name": "feather",
+          "localized_name": "feather",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "feather"
+          }
+        },
+        {
+          "name": "min_coverage",
+          "localized_name": "min_coverage",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "min_coverage"
+          }
+        },
+        {
+          "name": "joint_radius",
+          "localized_name": "joint_radius",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "joint_radius"
+          }
+        },
+        {
+          "name": "filter_components",
+          "localized_name": "filter_components",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "filter_components"
+          }
+        },
+        {
+          "name": "regions",
+          "localized_name": "regions",
+          "type": "RPG_HAND_REGIONS",
+          "link": 270,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "faces",
+          "localized_name": "faces",
+          "type": "RPG_FACE_REGIONS",
+          "link": 271,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 255,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_a",
+          "localized_name": "mask_a",
+          "type": "MASK",
+          "link": 259,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_b",
+          "localized_name": "mask_b",
+          "type": "MASK",
+          "link": 261,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_c",
+          "localized_name": "mask_c",
+          "type": "MASK",
+          "link": 263,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_d",
+          "localized_name": "mask_d",
+          "type": "MASK",
+          "link": 265,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_e",
+          "localized_name": "mask_e",
+          "type": "MASK",
+          "link": 267,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "mask_f",
+          "localized_name": "mask_f",
+          "type": "MASK",
+          "link": 269,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "retouch_preview",
+          "localized_name": "retouch_preview",
+          "type": "IMAGE",
+          "links": [
+            319
+          ],
+          "dir": 4
+        },
+        {
+          "name": "plan",
+          "localized_name": "plan",
+          "type": "RPG_HAND_PLAN",
+          "links": [
+            272
+          ],
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            320
+          ],
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        false,
+        5,
+        10,
+        16,
+        0.25,
+        0.08,
+        true
+      ],
+      "pos": [
+        10290,
+        -810
+      ],
+      "size": [
+        400,
+        550
+      ],
+      "mode": 0,
+      "order": 126,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "RPGRegionalHandMaskBuilder"
+      },
+      "widgets_values_named": {
+        "enabled": false,
+        "edge_guard": 5,
+        "neighbor_guard": 10,
+        "feather": 16,
+        "min_coverage": 0.25,
+        "joint_radius": 0.08,
+        "filter_components": true
+      }
+    },
+    {
+      "id": 197,
+      "type": "RPGRegionalHandDetailer",
+      "title": "Hand Detailer — review and approve IDs",
+      "inputs": [
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 256,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "approved_hands",
+          "localized_name": "approved_hands",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "approved_hands"
+          }
+        },
+        {
+          "name": "detail_seed",
+          "localized_name": "detail_seed",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "detail_seed"
+          }
+        },
+        {
+          "name": "steps",
+          "localized_name": "steps",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "localized_name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "denoise",
+          "localized_name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "denoise"
+          }
+        },
+        {
+          "name": "target_size",
+          "localized_name": "target_size",
+          "type": "INT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "target_size"
+          }
+        },
+        {
+          "name": "padding",
+          "localized_name": "padding",
+          "type": "FLOAT",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "padding"
+          }
+        },
+        {
+          "name": "plan",
+          "localized_name": "plan",
+          "type": "RPG_HAND_PLAN",
+          "link": 272,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "model",
+          "localized_name": "model",
+          "type": "MODEL",
+          "link": 273,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "localized_name": "vae",
+          "type": "VAE",
+          "link": 274,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_a",
+          "localized_name": "positive_a",
+          "type": "CONDITIONING",
+          "link": 275,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_a",
+          "localized_name": "negative_a",
+          "type": "CONDITIONING",
+          "link": 276,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_b",
+          "localized_name": "positive_b",
+          "type": "CONDITIONING",
+          "link": 277,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_b",
+          "localized_name": "negative_b",
+          "type": "CONDITIONING",
+          "link": 278,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_c",
+          "localized_name": "positive_c",
+          "type": "CONDITIONING",
+          "link": 279,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_c",
+          "localized_name": "negative_c",
+          "type": "CONDITIONING",
+          "link": 280,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_d",
+          "localized_name": "positive_d",
+          "type": "CONDITIONING",
+          "link": 281,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_d",
+          "localized_name": "negative_d",
+          "type": "CONDITIONING",
+          "link": 282,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_e",
+          "localized_name": "positive_e",
+          "type": "CONDITIONING",
+          "link": 283,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_e",
+          "localized_name": "negative_e",
+          "type": "CONDITIONING",
+          "link": 284,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "positive_f",
+          "localized_name": "positive_f",
+          "type": "CONDITIONING",
+          "link": 285,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "negative_f",
+          "localized_name": "negative_f",
+          "type": "CONDITIONING",
+          "link": 286,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "use_anatomy",
+          "localized_name": "use_anatomy",
+          "type": "BOOLEAN",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "use_anatomy"
+          }
+        },
+        {
+          "name": "anatomy_positive_a",
+          "localized_name": "anatomy_positive_a",
+          "type": "CONDITIONING",
+          "link": 290,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_negative_a",
+          "localized_name": "anatomy_negative_a",
+          "type": "CONDITIONING",
+          "link": 291,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_positive_b",
+          "localized_name": "anatomy_positive_b",
+          "type": "CONDITIONING",
+          "link": 295,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_negative_b",
+          "localized_name": "anatomy_negative_b",
+          "type": "CONDITIONING",
+          "link": 296,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_positive_c",
+          "localized_name": "anatomy_positive_c",
+          "type": "CONDITIONING",
+          "link": 300,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_negative_c",
+          "localized_name": "anatomy_negative_c",
+          "type": "CONDITIONING",
+          "link": 301,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_positive_d",
+          "localized_name": "anatomy_positive_d",
+          "type": "CONDITIONING",
+          "link": 305,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_negative_d",
+          "localized_name": "anatomy_negative_d",
+          "type": "CONDITIONING",
+          "link": 306,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_positive_e",
+          "localized_name": "anatomy_positive_e",
+          "type": "CONDITIONING",
+          "link": 310,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_negative_e",
+          "localized_name": "anatomy_negative_e",
+          "type": "CONDITIONING",
+          "link": 311,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_positive_f",
+          "localized_name": "anatomy_positive_f",
+          "type": "CONDITIONING",
+          "link": 315,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "anatomy_negative_f",
+          "localized_name": "anatomy_negative_f",
+          "type": "CONDITIONING",
+          "link": 316,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "links": [
+            321,
+            323
+          ],
+          "dir": 4
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            322
+          ],
+          "dir": 4
+        }
+      ],
+      "widgets_values": [
+        false,
+        "[]",
+        123456789,
+        16,
+        5,
+        0.45,
+        512,
+        0.35,
+        false
+      ],
+      "pos": [
+        11190,
+        -810
+      ],
+      "size": [
+        440,
+        900
+      ],
+      "mode": 0,
+      "order": 127,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "RPGRegionalHandDetailer"
+      },
+      "widgets_values_named": {
+        "enabled": false,
+        "approved_hands": "[]",
+        "detail_seed": 123456789,
+        "steps": 16,
+        "cfg": 5,
+        "denoise": 0.45,
+        "target_size": 512,
+        "padding": 0.35,
+        "use_anatomy": false
+      }
+    },
+    {
+      "id": 198,
+      "type": "RPGHandAnatomyConditioning",
+      "pos": [
+        12190,
+        -810
+      ],
+      "size": [
+        410,
+        500
+      ],
+      "flags": {},
+      "order": 128,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGHandAnatomyConditioning"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 287
+        },
+        {
+          "dir": 3,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "link": 288
+        },
+        {
+          "dir": 3,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "link": 289
+        },
+        {
+          "dir": 3,
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "additional_negative",
+          "name": "additional_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "additional_negative"
+          },
+          "link": null
+        },
+        {
+          "name": "hand_positive",
+          "localized_name": "hand_positive",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_positive"
+          }
+        },
+        {
+          "name": "hand_negative",
+          "localized_name": "hand_negative",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_negative"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            290
+          ]
+        },
+        {
+          "dir": 4,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            291
+          ]
+        }
+      ],
+      "title": "Hand anatomy A",
+      "widgets_values": [
+        "(None)",
+        0.85,
+        0.85,
+        "",
+        "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      ],
+      "widgets_values_named": {
+        "lora_name": "(None)",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "additional_negative": "",
+        "hand_positive": "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "hand_negative": "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      }
+    },
+    {
+      "id": 199,
+      "type": "RPGHandAnatomyConditioning",
+      "pos": [
+        12630,
+        -810
+      ],
+      "size": [
+        410,
+        500
+      ],
+      "flags": {},
+      "order": 129,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGHandAnatomyConditioning"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 292
+        },
+        {
+          "dir": 3,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "link": 293
+        },
+        {
+          "dir": 3,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "link": 294
+        },
+        {
+          "dir": 3,
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "additional_negative",
+          "name": "additional_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "additional_negative"
+          },
+          "link": null
+        },
+        {
+          "name": "hand_positive",
+          "localized_name": "hand_positive",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_positive"
+          }
+        },
+        {
+          "name": "hand_negative",
+          "localized_name": "hand_negative",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_negative"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            295
+          ]
+        },
+        {
+          "dir": 4,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            296
+          ]
+        }
+      ],
+      "title": "Hand anatomy B",
+      "widgets_values": [
+        "(None)",
+        0.85,
+        0.85,
+        "",
+        "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      ],
+      "widgets_values_named": {
+        "lora_name": "(None)",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "additional_negative": "",
+        "hand_positive": "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "hand_negative": "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      }
+    },
+    {
+      "id": 200,
+      "type": "RPGHandAnatomyConditioning",
+      "pos": [
+        13070,
+        -810
+      ],
+      "size": [
+        410,
+        500
+      ],
+      "flags": {},
+      "order": 130,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGHandAnatomyConditioning"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 297
+        },
+        {
+          "dir": 3,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "link": 298
+        },
+        {
+          "dir": 3,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "link": 299
+        },
+        {
+          "dir": 3,
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "additional_negative",
+          "name": "additional_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "additional_negative"
+          },
+          "link": null
+        },
+        {
+          "name": "hand_positive",
+          "localized_name": "hand_positive",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_positive"
+          }
+        },
+        {
+          "name": "hand_negative",
+          "localized_name": "hand_negative",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_negative"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            300
+          ]
+        },
+        {
+          "dir": 4,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            301
+          ]
+        }
+      ],
+      "title": "Hand anatomy C",
+      "widgets_values": [
+        "(None)",
+        0.85,
+        0.85,
+        "",
+        "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      ],
+      "widgets_values_named": {
+        "lora_name": "(None)",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "additional_negative": "",
+        "hand_positive": "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "hand_negative": "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      }
+    },
+    {
+      "id": 201,
+      "type": "RPGHandAnatomyConditioning",
+      "pos": [
+        12190,
+        -260
+      ],
+      "size": [
+        410,
+        500
+      ],
+      "flags": {},
+      "order": 131,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGHandAnatomyConditioning"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 302
+        },
+        {
+          "dir": 3,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "link": 303
+        },
+        {
+          "dir": 3,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "link": 304
+        },
+        {
+          "dir": 3,
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "additional_negative",
+          "name": "additional_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "additional_negative"
+          },
+          "link": null
+        },
+        {
+          "name": "hand_positive",
+          "localized_name": "hand_positive",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_positive"
+          }
+        },
+        {
+          "name": "hand_negative",
+          "localized_name": "hand_negative",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_negative"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            305
+          ]
+        },
+        {
+          "dir": 4,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            306
+          ]
+        }
+      ],
+      "title": "Hand anatomy D",
+      "widgets_values": [
+        "(None)",
+        0.85,
+        0.85,
+        "",
+        "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      ],
+      "widgets_values_named": {
+        "lora_name": "(None)",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "additional_negative": "",
+        "hand_positive": "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "hand_negative": "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      }
+    },
+    {
+      "id": 202,
+      "type": "RPGHandAnatomyConditioning",
+      "pos": [
+        12630,
+        -260
+      ],
+      "size": [
+        410,
+        500
+      ],
+      "flags": {},
+      "order": 132,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGHandAnatomyConditioning"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 307
+        },
+        {
+          "dir": 3,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "link": 308
+        },
+        {
+          "dir": 3,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "link": 309
+        },
+        {
+          "dir": 3,
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "additional_negative",
+          "name": "additional_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "additional_negative"
+          },
+          "link": null
+        },
+        {
+          "name": "hand_positive",
+          "localized_name": "hand_positive",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_positive"
+          }
+        },
+        {
+          "name": "hand_negative",
+          "localized_name": "hand_negative",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_negative"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            310
+          ]
+        },
+        {
+          "dir": 4,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            311
+          ]
+        }
+      ],
+      "title": "Hand anatomy E",
+      "widgets_values": [
+        "(None)",
+        0.85,
+        0.85,
+        "",
+        "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      ],
+      "widgets_values_named": {
+        "lora_name": "(None)",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "additional_negative": "",
+        "hand_positive": "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "hand_negative": "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      }
+    },
+    {
+      "id": 203,
+      "type": "RPGHandAnatomyConditioning",
+      "pos": [
+        13070,
+        -260
+      ],
+      "size": [
+        410,
+        500
+      ],
+      "flags": {},
+      "order": 133,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RPGHandAnatomyConditioning"
+      },
+      "inputs": [
+        {
+          "dir": 3,
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 312
+        },
+        {
+          "dir": 3,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "STRING",
+          "link": 313
+        },
+        {
+          "dir": 3,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "STRING",
+          "link": 314
+        },
+        {
+          "dir": 3,
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        },
+        {
+          "dir": 3,
+          "localized_name": "additional_negative",
+          "name": "additional_negative",
+          "type": "STRING",
+          "widget": {
+            "name": "additional_negative"
+          },
+          "link": null
+        },
+        {
+          "name": "hand_positive",
+          "localized_name": "hand_positive",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_positive"
+          }
+        },
+        {
+          "name": "hand_negative",
+          "localized_name": "hand_negative",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "hand_negative"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            315
+          ]
+        },
+        {
+          "dir": 4,
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            316
+          ]
+        }
+      ],
+      "title": "Hand anatomy F",
+      "widgets_values": [
+        "(None)",
+        0.85,
+        0.85,
+        "",
+        "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      ],
+      "widgets_values_named": {
+        "lora_name": "(None)",
+        "strength_model": 0.85,
+        "strength_clip": 0.85,
+        "additional_negative": "",
+        "hand_positive": "anatomically correct hand, natural finger proportions, coherent knuckles and joints, natural wrist, preserve hand pose",
+        "hand_negative": "extra fingers, missing fingers, fused fingers, malformed fingers, distorted hand, broken wrist, duplicated hand"
+      }
+    },
+    {
+      "id": 204,
+      "type": "PreviewImage",
+      "title": "Hand regions",
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 317,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [],
+      "pos": [
+        9840,
+        -810
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 134,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 205,
+      "type": "ShowText|pysssss",
+      "title": "Hand report",
+      "inputs": [
+        {
+          "name": "text",
+          "localized_name": "text",
+          "type": "STRING",
+          "link": 318,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": [],
+      "pos": [
+        9840,
+        -320
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 135,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      }
+    },
+    {
+      "id": 206,
+      "type": "PreviewImage",
+      "title": "Hand masks",
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 319,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [],
+      "pos": [
+        10740,
+        -810
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 136,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 207,
+      "type": "ShowText|pysssss",
+      "title": "Hand mask report",
+      "inputs": [
+        {
+          "name": "text",
+          "localized_name": "text",
+          "type": "STRING",
+          "link": 320,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": [],
+      "pos": [
+        10740,
+        -320
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 137,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      }
+    },
+    {
+      "id": 208,
+      "type": "PreviewImage",
+      "title": "Final refined image — preview",
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 321,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [],
+      "pos": [
+        11670,
+        -810
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 138,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 209,
+      "type": "ShowText|pysssss",
+      "title": "Hand retouch report",
+      "inputs": [
+        {
+          "name": "text",
+          "localized_name": "text",
+          "type": "STRING",
+          "link": 322,
+          "dir": 3,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "localized_name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "dir": 4
+        }
+      ],
+      "widgets_values": [],
+      "pos": [
+        11670,
+        -320
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 139,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      }
+    },
+    {
+      "id": 210,
+      "type": "SaveImage",
+      "title": "Final refined image — save",
+      "inputs": [
+        {
+          "name": "images",
+          "localized_name": "images",
+          "type": "IMAGE",
+          "link": 323,
+          "dir": 3,
+          "shape": 7
+        },
+        {
+          "name": "filename_prefix",
+          "localized_name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "dir": 3,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "RPG_Refined"
+      ],
+      "pos": [
+        11670,
+        180
+      ],
+      "size": [
+        400,
+        450
+      ],
+      "mode": 2,
+      "order": 140,
+      "flags": {},
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      }
     }
   ],
   "links": [
@@ -12651,6 +14812,630 @@
       173,
       13,
       "STRING"
+    ],
+    [
+      246,
+      187,
+      0,
+      194,
+      7,
+      "IMAGE"
+    ],
+    [
+      247,
+      90,
+      4,
+      194,
+      8,
+      "RPG_SCENE"
+    ],
+    [
+      248,
+      135,
+      1,
+      194,
+      9,
+      "MASK"
+    ],
+    [
+      249,
+      137,
+      1,
+      194,
+      10,
+      "MASK"
+    ],
+    [
+      250,
+      139,
+      1,
+      194,
+      11,
+      "MASK"
+    ],
+    [
+      251,
+      141,
+      1,
+      194,
+      12,
+      "MASK"
+    ],
+    [
+      252,
+      143,
+      1,
+      194,
+      13,
+      "MASK"
+    ],
+    [
+      253,
+      145,
+      1,
+      194,
+      14,
+      "MASK"
+    ],
+    [
+      254,
+      187,
+      0,
+      195,
+      5,
+      "IMAGE"
+    ],
+    [
+      255,
+      187,
+      0,
+      196,
+      9,
+      "IMAGE"
+    ],
+    [
+      256,
+      187,
+      0,
+      197,
+      0,
+      "IMAGE"
+    ],
+    [
+      257,
+      90,
+      4,
+      195,
+      6,
+      "RPG_SCENE"
+    ],
+    [
+      258,
+      135,
+      1,
+      195,
+      7,
+      "MASK"
+    ],
+    [
+      259,
+      135,
+      1,
+      196,
+      10,
+      "MASK"
+    ],
+    [
+      260,
+      137,
+      1,
+      195,
+      8,
+      "MASK"
+    ],
+    [
+      261,
+      137,
+      1,
+      196,
+      11,
+      "MASK"
+    ],
+    [
+      262,
+      139,
+      1,
+      195,
+      9,
+      "MASK"
+    ],
+    [
+      263,
+      139,
+      1,
+      196,
+      12,
+      "MASK"
+    ],
+    [
+      264,
+      141,
+      1,
+      195,
+      10,
+      "MASK"
+    ],
+    [
+      265,
+      141,
+      1,
+      196,
+      13,
+      "MASK"
+    ],
+    [
+      266,
+      143,
+      1,
+      195,
+      11,
+      "MASK"
+    ],
+    [
+      267,
+      143,
+      1,
+      196,
+      14,
+      "MASK"
+    ],
+    [
+      268,
+      145,
+      1,
+      195,
+      12,
+      "MASK"
+    ],
+    [
+      269,
+      145,
+      1,
+      196,
+      15,
+      "MASK"
+    ],
+    [
+      270,
+      195,
+      1,
+      196,
+      7,
+      "RPG_HAND_REGIONS"
+    ],
+    [
+      271,
+      194,
+      1,
+      196,
+      8,
+      "RPG_FACE_REGIONS"
+    ],
+    [
+      272,
+      196,
+      1,
+      197,
+      9,
+      "RPG_HAND_PLAN"
+    ],
+    [
+      273,
+      31,
+      0,
+      197,
+      10,
+      "MODEL"
+    ],
+    [
+      274,
+      31,
+      2,
+      197,
+      11,
+      "VAE"
+    ],
+    [
+      275,
+      134,
+      0,
+      197,
+      12,
+      "CONDITIONING"
+    ],
+    [
+      276,
+      134,
+      1,
+      197,
+      13,
+      "CONDITIONING"
+    ],
+    [
+      277,
+      136,
+      0,
+      197,
+      14,
+      "CONDITIONING"
+    ],
+    [
+      278,
+      136,
+      1,
+      197,
+      15,
+      "CONDITIONING"
+    ],
+    [
+      279,
+      138,
+      0,
+      197,
+      16,
+      "CONDITIONING"
+    ],
+    [
+      280,
+      138,
+      1,
+      197,
+      17,
+      "CONDITIONING"
+    ],
+    [
+      281,
+      140,
+      0,
+      197,
+      18,
+      "CONDITIONING"
+    ],
+    [
+      282,
+      140,
+      1,
+      197,
+      19,
+      "CONDITIONING"
+    ],
+    [
+      283,
+      142,
+      0,
+      197,
+      20,
+      "CONDITIONING"
+    ],
+    [
+      284,
+      142,
+      1,
+      197,
+      21,
+      "CONDITIONING"
+    ],
+    [
+      285,
+      144,
+      0,
+      197,
+      22,
+      "CONDITIONING"
+    ],
+    [
+      286,
+      144,
+      1,
+      197,
+      23,
+      "CONDITIONING"
+    ],
+    [
+      287,
+      31,
+      1,
+      198,
+      0,
+      "CLIP"
+    ],
+    [
+      288,
+      130,
+      2,
+      198,
+      1,
+      "STRING"
+    ],
+    [
+      289,
+      130,
+      1,
+      198,
+      2,
+      "STRING"
+    ],
+    [
+      290,
+      198,
+      0,
+      197,
+      25,
+      "CONDITIONING"
+    ],
+    [
+      291,
+      198,
+      1,
+      197,
+      26,
+      "CONDITIONING"
+    ],
+    [
+      292,
+      31,
+      1,
+      199,
+      0,
+      "CLIP"
+    ],
+    [
+      293,
+      130,
+      3,
+      199,
+      1,
+      "STRING"
+    ],
+    [
+      294,
+      130,
+      1,
+      199,
+      2,
+      "STRING"
+    ],
+    [
+      295,
+      199,
+      0,
+      197,
+      27,
+      "CONDITIONING"
+    ],
+    [
+      296,
+      199,
+      1,
+      197,
+      28,
+      "CONDITIONING"
+    ],
+    [
+      297,
+      31,
+      1,
+      200,
+      0,
+      "CLIP"
+    ],
+    [
+      298,
+      130,
+      4,
+      200,
+      1,
+      "STRING"
+    ],
+    [
+      299,
+      130,
+      1,
+      200,
+      2,
+      "STRING"
+    ],
+    [
+      300,
+      200,
+      0,
+      197,
+      29,
+      "CONDITIONING"
+    ],
+    [
+      301,
+      200,
+      1,
+      197,
+      30,
+      "CONDITIONING"
+    ],
+    [
+      302,
+      31,
+      1,
+      201,
+      0,
+      "CLIP"
+    ],
+    [
+      303,
+      130,
+      5,
+      201,
+      1,
+      "STRING"
+    ],
+    [
+      304,
+      130,
+      1,
+      201,
+      2,
+      "STRING"
+    ],
+    [
+      305,
+      201,
+      0,
+      197,
+      31,
+      "CONDITIONING"
+    ],
+    [
+      306,
+      201,
+      1,
+      197,
+      32,
+      "CONDITIONING"
+    ],
+    [
+      307,
+      31,
+      1,
+      202,
+      0,
+      "CLIP"
+    ],
+    [
+      308,
+      130,
+      6,
+      202,
+      1,
+      "STRING"
+    ],
+    [
+      309,
+      130,
+      1,
+      202,
+      2,
+      "STRING"
+    ],
+    [
+      310,
+      202,
+      0,
+      197,
+      33,
+      "CONDITIONING"
+    ],
+    [
+      311,
+      202,
+      1,
+      197,
+      34,
+      "CONDITIONING"
+    ],
+    [
+      312,
+      31,
+      1,
+      203,
+      0,
+      "CLIP"
+    ],
+    [
+      313,
+      130,
+      7,
+      203,
+      1,
+      "STRING"
+    ],
+    [
+      314,
+      130,
+      1,
+      203,
+      2,
+      "STRING"
+    ],
+    [
+      315,
+      203,
+      0,
+      197,
+      35,
+      "CONDITIONING"
+    ],
+    [
+      316,
+      203,
+      1,
+      197,
+      36,
+      "CONDITIONING"
+    ],
+    [
+      317,
+      195,
+      0,
+      204,
+      0,
+      "IMAGE"
+    ],
+    [
+      318,
+      195,
+      2,
+      205,
+      0,
+      "STRING"
+    ],
+    [
+      319,
+      196,
+      0,
+      206,
+      0,
+      "IMAGE"
+    ],
+    [
+      320,
+      196,
+      2,
+      207,
+      0,
+      "STRING"
+    ],
+    [
+      321,
+      197,
+      0,
+      208,
+      0,
+      "IMAGE"
+    ],
+    [
+      322,
+      197,
+      1,
+      209,
+      0,
+      "STRING"
+    ],
+    [
+      323,
+      197,
+      0,
+      210,
+      0,
+      "IMAGE"
     ]
   ],
   "groups": [
@@ -12830,6 +15615,30 @@
         -810,
         1830,
         1350
+      ],
+      "color": "#496d56",
+      "flags": {}
+    },
+    {
+      "id": 16,
+      "title": "Regional detailers — integrated hand refinement",
+      "bounding": [
+        9360,
+        -1490,
+        2710,
+        2160
+      ],
+      "color": "#496d56",
+      "flags": {}
+    },
+    {
+      "id": 17,
+      "title": "Hand anatomy conditioning A–F",
+      "bounding": [
+        12160,
+        -890,
+        1360,
+        1200
       ],
       "color": "#496d56",
       "flags": {}
