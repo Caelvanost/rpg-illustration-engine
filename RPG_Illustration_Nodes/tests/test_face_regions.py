@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 import torch
-from RPG_Illustration_Nodes.face_regions import RPGRegionalFaceDetector, associate, align_mask, face_model_choices, detect_boxes, DEFAULT_MODEL, NO_MODEL
+from RPG_Illustration_Nodes.face_regions import RPGRegionalFaceDetector, associate, align_mask, face_model_choices, resolve_face_model, detect_boxes, DEFAULT_MODEL, NO_MODEL
 
 class FaceRegionsTests(unittest.TestCase):
     def setUp(self):
@@ -55,7 +55,7 @@ class FaceRegionsTests(unittest.TestCase):
     def test_model_dropdown(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp) / 'face_detection'
-            with patch('RPG_Illustration_Nodes.face_regions.face_model_directory', return_value=directory):
+            with patch('RPG_Illustration_Nodes.face_regions.face_model_directories', return_value=[directory]):
                 self.assertEqual(face_model_choices(), [NO_MODEL])
                 self.assertEqual(RPGRegionalFaceDetector.INPUT_TYPES()['required']['model_name'][1]['default'], NO_MODEL)
                 directory.mkdir()
@@ -67,6 +67,16 @@ class FaceRegionsTests(unittest.TestCase):
                 choices, options = RPGRegionalFaceDetector.INPUT_TYPES()['required']['model_name']
                 self.assertEqual(choices, [NO_MODEL, DEFAULT_MODEL, 'other.ONNX'])
                 self.assertEqual(options['default'], DEFAULT_MODEL)
+                self.assertEqual(resolve_face_model(DEFAULT_MODEL), directory / DEFAULT_MODEL)
+                external = Path(tmp) / 'external'
+                external.mkdir()
+                (external / DEFAULT_MODEL).touch()
+                (external / 'external.onnx').touch()
+                with patch('RPG_Illustration_Nodes.face_regions.face_model_directories', return_value=[external,directory]):
+                    self.assertEqual(face_model_choices(), [NO_MODEL,'external.onnx',DEFAULT_MODEL,'other.ONNX'])
+                    self.assertEqual(resolve_face_model(DEFAULT_MODEL), external / DEFAULT_MODEL)
+                    self.assertEqual(resolve_face_model('other.ONNX'), directory / 'other.ONNX')
+                    with self.assertRaises(ValueError):resolve_face_model('../external.onnx')
 
     def test_no_model_selection(self):
         with self.assertRaisesRegex(ValueError, 'select a local YuNet'):
