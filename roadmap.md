@@ -1,6 +1,16 @@
 # Roadmap — RPG Illustration Engine
 
-Dernière mise à jour : 14 décembre 2026.
+## Consolidation Alpha 2 — 15 décembre 2026
+
+**Engine v2.6 alpha 2 / Nodes v0.7 alpha 2 — base fonctionnelle expérimentale.** Les campagnes visage F/FM/FD, mains H/HA/HM/HD, prompts HP et intégration FH sont clôturées sur le cas de référence ; dernière suite CPU utilisateur : 96 tests, OK, 0.300 s avant consolidation du workflow canonique.
+
+Le workflow canonique comprend désormais 141 nœuds et 301 liens : chaîne visage puis mains, second détecteur facial sur la sortie visage, six encodeurs anatomiques, aperçu et sauvegarde finaux facultatifs. Audit structurel effectué : IDs uniques, liens réciproques et types concordants, aucun cycle. Le workflow canonique consolidé n'a pas été chargé/exécuté dans ComfyUI. Les réglages de génération existants sont conservés ; nouveaux Detailers et approbations OFF, protection faciale ON, sorties supplémentaires mutées. Le détecteur mains est désactivé avec mode automatique présélectionné ; YuNet reste à sélectionner localement sur les deux détecteurs, aucun modèle fourni. Les valeurs de référence restent guards 5/10, feather 16, couverture .25, filtre ON, joint_radius .08, min_points 8, box_padding .10, steps16 cfg5 denoise .45 target512 padding .35 ; prompts anatomiques facultatifs OFF. Aucun changement de défaut dans le code Python des nœuds. Les valeurs LoRA non câblées des encodeurs anatomiques sont à synchroniser avec leurs encodeurs d'origine.
+
+Migration unique pour workflow personnel Alpha 2 possédant déjà la branche visage : fermer ComfyUI, mettre à jour le dépôt, exécuter `py -3 .\scripts\consolidate_alpha2_v7.py "CHEMIN_WORKFLOW_PERSONNEL.json"` puis synchroniser les custom nodes avec le script local habituel. Le script compose les migrations historiques en mémoire, écrit une seule fois atomiquement, sans copie permanente ; un graphe déjà intégré reconnu est conservé. Les approbations de mains sont remises à vide et leur Detailer OFF seulement lors de l'intégration initiale. Un workflow plus ancien sans branche visage nécessite sa migration historique ; configurations partielles ou personnalisées incompatibles peuvent être refusées. Script consolidé non exécuté dans un environnement Python lors de cette consolidation. Ne pas remplacer un workflow personnel par le canonique.
+
+Limites : faux positifs YuNet, attribution des mains superposées, ratios des masques, efficacité anatomique modeste, identité exacte hors masque et VRAM combinée non mesurées, couverture réelle de zéro à six personnages non démontrée. Les 96 tests ne couvrent pas spécifiquement le graphe ni l'encodage anatomique. Aucune campagne supplémentaire demandée, aucun test CPU ajouté, aucune donnée privée publiée. Prochain chantier proposé : inpainting régional comme socle du Character Replacement, puis IP-Adapter régional et consolidation du mode texte. Ne pas assimiler cette consolidation à une version finale.
+
+Dernière mise à jour : 15 décembre 2026.
 
 Ce document centralise les améliorations à développer. Les priorités et les versions cibles sont indicatives ; les cases ne sont cochées qu'après validation effective. Voir [AGENTS.md](AGENTS.md) pour les invariants techniques et les règles de contribution.
 
