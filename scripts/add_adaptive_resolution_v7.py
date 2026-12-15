@@ -6,7 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
-def migrate(source):
+def migrate_base(source):
     graph=copy.deepcopy(source)
     nodes={n['id']:n for n in graph['nodes']}
     links={l[0]:l for l in graph['links']}
@@ -99,11 +99,11 @@ def migrate(source):
     # One shared resizer per original source and type; never resize portraits or VLM input.
     targets={}
     mask_consumers={'RPGRegionalConditioning','RPGRegionalFaceDetector','RPGRegionalFaceMaskBuilder',
-                    'RPGRegionalHandDetector','RPGRegionalHandMaskBuilder'}
+                    'RPGRegionalHandDetector','RPGRegionalHandMaskBuilder','RPGControlMap'}
     for n in list(nodes.values()):
         for p in n.get('inputs',[]):
             k=p['name']
-            typ='MASK' if n['type'] in mask_consumers and k in ['mask_'+s for s in 'abcdef'] else (
+            typ='MASK' if n['type'] in mask_consumers and n['type']!='RPGControlMap' and k in ['mask_'+s for s in 'abcdef'] else (
                 'IMAGE' if n['type']=='RPGOptionalControlNet' and k=='image' else None)
             if typ:
                 src=upstream(n,k)
@@ -123,6 +123,70 @@ def migrate(source):
     graph.update(nodes=list(nodes.values()),links=list(links.values()),last_node_id=ni,last_link_id=li,
                  revision=graph.get('revision',0)+1)
     return graph
+
+def migrate(source):
+    graph=migrate_base(source)
+    nodes={n['id']:n for n in graph['nodes']}
+    links={l[0]:l for l in graph['links']}
+    def only(kind):
+        found=[n for n in nodes.values() if n['type']==kind]
+        if len(found)!=1:raise ValueError('Expected exactly one '+kind)
+        return found[0]
+    r=only('RPGAdaptiveResolution')
+    hand=only('RPGRegionalHandDetailer')
+    ni=max([graph.get('last_node_id',0),*nodes])
+    li=max([graph.get('last_link_id',0),*links])
+    def connect(a,si,b,ti):
+        nonlocal li
+        p,q=a['outputs'][si],b['inputs'][ti]
+        if q.get('link') is not None or p['type']!=q['type']:
+            raise ValueError('Invalid geometry connection.')
+        li+=1;p['links']=(p.get('links') or [])+[li];q['link']=li
+        links[li]=[li,a['id'],si,b['id'],ti,p['type']]
+    def port(name,typ):
+        return {'name':name,'localized_name':name,'type':typ,'link':None}
+    restores=[n for n in nodes.values() if n['type']=='RPGRestoreGeometry']
+    if restores:
+        if len(restores)!=1:raise ValueError('Duplicate restoration nodes.')
+        # Existing complete migration: verify geometry connections before returning.
+        if len(r['outputs'])!=5:raise ValueError('Partial geometry upgrade.')
+        for n in [*restores,*[n for n in nodes.values() if n['type']=='RPGAlignSpatial']]:
+            q=next((p for p in n['inputs'] if p['name']=='geometry'),None)
+            l=links.get(q.get('link')) if q else None
+            if not l or l[1:3]!=[r['id'],4]:raise ValueError('Missing shared geometry.')
+        return graph
+    if len(r['outputs'])!=4:raise ValueError('Unexpected resolution outputs.')
+    r['outputs'].append({'name':'geometry','localized_name':'geometry','type':'RPG_GEOMETRY','links':None})
+    for n in nodes.values():
+        if n['type']=='RPGAlignSpatial':
+            if any(p['name']=='geometry' for p in n['inputs']):raise ValueError('Partial align upgrade.')
+            n['inputs'].append(port('geometry','RPG_GEOMETRY'))
+            connect(r,4,n,len(n['inputs'])-1)
+    si=next(i for i,p in enumerate(hand['outputs']) if p['name']=='image')
+    # Only terminal image sinks on the final hand branch; leave diagnostics in working coordinates.
+    destinations=[]
+    for lid in list(hand['outputs'][si].get('links') or []):
+        l=links[lid];dst=nodes[l[3]]
+        if dst['type'] in ('PreviewImage','SaveImage') and dst['inputs'][l[4]]['name']=='images':
+            destinations.append((lid,dst,l[4]))
+    if not destinations:raise ValueError('No final preview/save connected to Hand Detailer.')
+    ni+=1
+    n={'id':ni,'type':'RPGRestoreGeometry','title':'Restore original image geometry',
+       'pos':[hand['pos'][0],hand['pos'][1]+hand['size'][1]+80],'size':[350,110],
+       'mode':0,'order':max(v.get('order',0) for v in nodes.values())+1,'flags':{},
+       'properties':{'Node name for S&R':'RPGRestoreGeometry'},
+       'inputs':[port('image','IMAGE'),port('geometry','RPG_GEOMETRY')],
+       'outputs':[{'name':'image','localized_name':'image','type':'IMAGE','links':None}],
+       'widgets_values':[]}
+    nodes[ni]=n
+    for lid,dst,ti in destinations:
+        del links[lid];hand['outputs'][si]['links'].remove(lid);dst['inputs'][ti]['link']=None
+        connect(n,0,dst,ti)
+    connect(hand,si,n,0);connect(r,4,n,1)
+    graph.update(nodes=list(nodes.values()),links=list(links.values()),last_node_id=ni,last_link_id=li,
+                 revision=graph.get('revision',0)+1)
+    # Base migration validates reciprocal links and acyclicity even for an existing adaptive node.
+    return migrate_base(graph)
 
 def update_in_place(workflow):
     workflow=Path(workflow)
