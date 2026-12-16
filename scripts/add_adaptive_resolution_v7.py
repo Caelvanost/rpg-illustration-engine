@@ -6,6 +6,14 @@ import os
 import tempfile
 from pathlib import Path
 
+def compatible_types(source, target, link):
+    """Allow ComfyUI wildcard ports without accepting conflicting concrete types."""
+    concrete = [set(v.split(',')) for v in (source, target, link)
+                if isinstance(v, str) and v != '*']
+    if any(not isinstance(v, str) for v in (source, target, link)):
+        return source == target == link
+    return not concrete or bool(set.intersection(*concrete))
+
 def migrate_base(source):
     graph=copy.deepcopy(source)
     nodes={n['id']:n for n in graph['nodes']}
@@ -24,7 +32,7 @@ def migrate_base(source):
         adj={i:[] for i in nodes};degree={i:0 for i in nodes}
         for lid,a,si,b,ti,t in links.values():
             p,q=nodes[a]['outputs'][si],nodes[b]['inputs'][ti]
-            if lid not in (p.get('links') or []) or q.get('link')!=lid or p['type']!=t or q['type']!=t:
+            if lid not in (p.get('links') or []) or q.get('link')!=lid or not compatible_types(p['type'],q['type'],t):
                 raise ValueError('Inconsistent link '+str(lid))
             adj[a].append(b);degree[b]+=1
         for n in nodes.values():
