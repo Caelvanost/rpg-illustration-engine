@@ -1,8 +1,8 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 9,
-  "last_node_id": 210,
-  "last_link_id": 333,
+  "revision": 10,
+  "last_node_id": 211,
+  "last_link_id": 343,
   "nodes": [
     {
       "id": 23,
@@ -4859,7 +4859,8 @@
             219,
             248,
             258,
-            259
+            259,
+            337
           ]
         }
       ],
@@ -5067,7 +5068,8 @@
             222,
             249,
             260,
-            261
+            261,
+            338
           ]
         }
       ],
@@ -5275,7 +5277,8 @@
             225,
             250,
             262,
-            263
+            263,
+            339
           ]
         }
       ],
@@ -5483,7 +5486,8 @@
             228,
             251,
             264,
-            265
+            265,
+            340
           ]
         }
       ],
@@ -5691,7 +5695,8 @@
             231,
             252,
             266,
-            267
+            267,
+            341
           ]
         }
       ],
@@ -5899,7 +5904,8 @@
             234,
             253,
             268,
-            269
+            269,
+            342
           ]
         }
       ],
@@ -8805,6 +8811,13 @@
           "type": "STRING",
           "link": 333,
           "shape": 7
+        },
+        {
+          "name": "anatomical_assignment_report",
+          "localized_name": "anatomical_assignment_report",
+          "type": "STRING",
+          "link": 343,
+          "shape": 7
         }
       ],
       "outputs": [
@@ -10751,7 +10764,8 @@
             246,
             254,
             255,
-            256
+            256,
+            334
           ],
           "dir": 4
         },
@@ -11172,7 +11186,8 @@
           "localized_name": "regions",
           "type": "RPG_FACE_REGIONS",
           "links": [
-            271
+            271,
+            335
           ],
           "dir": 4
         },
@@ -11373,6 +11388,15 @@
           "widget": {
             "name": "box_padding"
           }
+        },
+        {
+          "name": "body_for_assignment",
+          "localized_name": "body_for_assignment",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "body_for_assignment"
+          }
         }
       ],
       "outputs": [
@@ -11391,7 +11415,8 @@
           "localized_name": "regions",
           "type": "RPG_HAND_REGIONS",
           "links": [
-            270
+            270,
+            336
           ],
           "dir": 4
         },
@@ -11416,7 +11441,8 @@
         "yolo_nas_m_fp16.onnx",
         "dw-ll_ucoco_384.onnx",
         8,
-        0.1
+        0.1,
+        false
       ],
       "pos": [
         9390,
@@ -11442,7 +11468,8 @@
         "bbox_detector": "yolo_nas_m_fp16.onnx",
         "pose_estimator": "dw-ll_ucoco_384.onnx",
         "min_points": 8,
-        "box_padding": 0.1
+        "box_padding": 0.1,
+        "body_for_assignment": false
       }
     },
     {
@@ -13117,6 +13144,139 @@
       "properties": {
         "Node name for S&R": "SaveImage"
       }
+    },
+    {
+      "id": 211,
+      "type": "RPGAnatomicalAssignment",
+      "pos": [
+        9850,
+        -610
+      ],
+      "size": [
+        340,
+        370
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "enabled",
+          "localized_name": "enabled",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "min_body_overlap",
+          "localized_name": "min_body_overlap",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "min_body_overlap"
+          }
+        },
+        {
+          "name": "min_margin",
+          "localized_name": "min_margin",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "min_margin"
+          }
+        },
+        {
+          "name": "image",
+          "localized_name": "image",
+          "type": "IMAGE",
+          "link": 334,
+          "shape": 7
+        },
+        {
+          "name": "face_regions",
+          "localized_name": "face_regions",
+          "type": "RPG_FACE_REGIONS",
+          "link": 335,
+          "shape": 7
+        },
+        {
+          "name": "hand_regions",
+          "localized_name": "hand_regions",
+          "type": "RPG_HAND_REGIONS",
+          "link": 336,
+          "shape": 7
+        },
+        {
+          "name": "mask_a",
+          "localized_name": "mask_a",
+          "type": "MASK",
+          "link": 337,
+          "shape": 7
+        },
+        {
+          "name": "mask_b",
+          "localized_name": "mask_b",
+          "type": "MASK",
+          "link": 338,
+          "shape": 7
+        },
+        {
+          "name": "mask_c",
+          "localized_name": "mask_c",
+          "type": "MASK",
+          "link": 339,
+          "shape": 7
+        },
+        {
+          "name": "mask_d",
+          "localized_name": "mask_d",
+          "type": "MASK",
+          "link": 340,
+          "shape": 7
+        },
+        {
+          "name": "mask_e",
+          "localized_name": "mask_e",
+          "type": "MASK",
+          "link": 341,
+          "shape": 7
+        },
+        {
+          "name": "mask_f",
+          "localized_name": "mask_f",
+          "type": "MASK",
+          "link": 342,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "assignment",
+          "localized_name": "assignment",
+          "type": "RPG_ANATOMICAL_ASSIGNMENT",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "localized_name": "report",
+          "type": "STRING",
+          "links": [
+            343
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RPGAnatomicalAssignment"
+      },
+      "widgets_values": [
+        false,
+        0.75,
+        0.3
+      ]
     }
   ],
   "links": [
@@ -15606,6 +15766,86 @@
       1,
       173,
       24,
+      "STRING"
+    ],
+    [
+      334,
+      187,
+      0,
+      211,
+      3,
+      "IMAGE"
+    ],
+    [
+      335,
+      194,
+      1,
+      211,
+      4,
+      "RPG_FACE_REGIONS"
+    ],
+    [
+      336,
+      195,
+      1,
+      211,
+      5,
+      "RPG_HAND_REGIONS"
+    ],
+    [
+      337,
+      135,
+      1,
+      211,
+      6,
+      "MASK"
+    ],
+    [
+      338,
+      137,
+      1,
+      211,
+      7,
+      "MASK"
+    ],
+    [
+      339,
+      139,
+      1,
+      211,
+      8,
+      "MASK"
+    ],
+    [
+      340,
+      141,
+      1,
+      211,
+      9,
+      "MASK"
+    ],
+    [
+      341,
+      143,
+      1,
+      211,
+      10,
+      "MASK"
+    ],
+    [
+      342,
+      145,
+      1,
+      211,
+      11,
+      "MASK"
+    ],
+    [
+      343,
+      211,
+      1,
+      173,
+      25,
       "STRING"
     ]
   ],
