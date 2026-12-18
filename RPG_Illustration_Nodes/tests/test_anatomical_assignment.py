@@ -82,6 +82,16 @@ class AA1Tests(unittest.TestCase):
         self.assertEqual([r['slot'] for r in rows], [None, None])
         self.assertEqual(rows[1]['reason'], 'multiple_bodies_for_slot')
 
+    def test_body25_eye_indices_when_nose_missing(self):
+        points = [0, 0, 0] * 25
+        # BODY-25: 15/16 are eyes; 14 is a knee, not an eye.
+        points[15*3:15*3+3] = [19, 20, 1]
+        points[16*3:16*3+3] = [21, 20, 1]
+        points[14*3:14*3+3] = [100, 105, 1]
+        rows = assign_bodies([{'pose_keypoints_2d': points}],
+                             self.faces, [], {}, ['a', 'b'], 128, 128)
+        self.assertEqual(rows[0]['slot'], 'a')
+
     def test_missing_body_and_no_head_or_torso_abstain(self):
         rows = assign_bodies([{'pose_keypoints_2d': []}, person(None)],
                              self.faces, [], {}, ['a', 'b'], 128, 128)
