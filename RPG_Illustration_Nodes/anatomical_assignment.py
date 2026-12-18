@@ -103,7 +103,7 @@ def assign_bodies(people, faces, hands, masks, active, height, width,
         second = scores[ranked[1]] if len(ranked) > 1 else 0.0
         mask_strong = (len(torso) >= 2 and best is not None
                        and scores[best] >= min_body_overlap
-                       and scores[best] - second >= min_margin)
+                       and scores[best] > second and scores[best] - second >= min_margin)
         face_slot = faces[face_index].get('slot') if face_index is not None else None
         slot, reason = None, validity if validity != 'ok' else face_reason
         if face_reason == 'ambiguous_head_faces':
