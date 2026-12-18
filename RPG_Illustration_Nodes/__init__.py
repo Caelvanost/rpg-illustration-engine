@@ -66,3 +66,7 @@ for _cls, _name in ((RPGAdaptiveResolution, 'RPG Adaptive Resolution'), (RPGAlig
 from .geometry import RPGRestoreGeometry
 NODE_CLASS_MAPPINGS['RPGRestoreGeometry'] = RPGRestoreGeometry
 NODE_DISPLAY_NAME_MAPPINGS['RPGRestoreGeometry'] = 'RPG Restore Geometry'
+
+from .anatomical_assignment import RPGAnatomicalAssignment
+NODE_CLASS_MAPPINGS['RPGAnatomicalAssignment'] = RPGAnatomicalAssignment
+NODE_DISPLAY_NAME_MAPPINGS['RPGAnatomicalAssignment'] = 'RPG Anatomical Assignment (AA1)'
