@@ -44,10 +44,10 @@ def _body_points(person, height, width):
     return joints, 'ok' if joints else 'no_valid_body_points'
 
 
-def _head(joints):
+def _head(joints, count):
     if 0 in joints:  # COCO / BODY-25 nose
         return joints[0]
-    eyes = [joints[k] for k in (14, 15, 16, 17) if k in joints]
+    eyes = [joints[k] for k in ((14, 15, 16, 17) if count == 18 else (15, 16, 17, 18)) if k in joints]
     if not eyes:
         return None
     return (sum(p[0] for p in eyes) / len(eyes),
@@ -92,7 +92,7 @@ def assign_bodies(people, faces, hands, masks, active, height, width,
         raw = person.get('pose_keypoints_2d')
         count = len(raw) // 3 if isinstance(raw, list) else 0
         joints, validity = _body_points(person, height, width)
-        face_index, face_reason = _nearby_face(_head(joints), faces)
+        face_index, face_reason = _nearby_face(_head(joints, count), faces)
         torso = _torso(joints, count)
         scores = {
             s: round(sum(float(masks[s][int(y), int(x)]) for x, y in torso) / len(torso), 4)
