@@ -130,6 +130,23 @@ class AA1Tests(unittest.TestCase):
             True, image=image, hand_regions=hand, face_regions=common)
         self.assertEqual(result['status'], 'body_pose_not_enabled')
 
+    def test_hand_detector_retains_pose_only_when_opted_in(self):
+        from unittest.mock import patch
+        from RPG_Illustration_Nodes.hand_regions import RPGRegionalHandDetector
+
+        payload = [{'canvas_width': 128, 'canvas_height': 128,
+                    'people': [person((20, 20))]}]
+        image = torch.zeros(1, 128, 128, 3)
+        detector = RPGRegionalHandDetector()
+        with patch('RPG_Illustration_Nodes.hand_regions.run_dwpose', return_value=payload) as run:
+            _, regions, report = detector.detect(
+                True, '[]', .5, .15, image=image, scene={'active': ['a']},
+                mode='automatic', body_for_assignment=True)
+            self.assertEqual(regions['pose_keypoints'], payload)
+            self.assertNotIn('pose_keypoints', json.loads(report))
+            run.assert_called_once()
+            self.assertTrue(run.call_args.kwargs['body_for_assignment'])
+
 
 if __name__ == '__main__':
     unittest.main()
