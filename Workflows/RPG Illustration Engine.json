@@ -1,8 +1,8 @@
 {
   "id": "285e5120-28f4-40c2-b3ae-2511564252dd",
-  "revision": 8,
+  "revision": 9,
   "last_node_id": 210,
-  "last_link_id": 323,
+  "last_link_id": 333,
   "nodes": [
     {
       "id": 23,
@@ -6358,7 +6358,8 @@
             122,
             203,
             214,
-            215
+            215,
+            324
           ]
         }
       ]
@@ -8601,7 +8602,7 @@
       ],
       "size": [
         420,
-        320
+        650
       ],
       "flags": {},
       "order": 123,
@@ -8725,6 +8726,85 @@
           "link": 245,
           "dir": 3,
           "shape": 7
+        },
+        {
+          "name": "export_zip",
+          "localized_name": "export_zip",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "export_zip"
+          }
+        },
+        {
+          "name": "generation_base",
+          "localized_name": "generation_base",
+          "type": "IMAGE",
+          "link": 324,
+          "shape": 7
+        },
+        {
+          "name": "final_image",
+          "localized_name": "final_image",
+          "type": "IMAGE",
+          "link": 325,
+          "shape": 7
+        },
+        {
+          "name": "face_detection",
+          "localized_name": "face_detection",
+          "type": "IMAGE",
+          "link": 326,
+          "shape": 7
+        },
+        {
+          "name": "face_masks",
+          "localized_name": "face_masks",
+          "type": "IMAGE",
+          "link": 327,
+          "shape": 7
+        },
+        {
+          "name": "face_protection_report",
+          "localized_name": "face_protection_report",
+          "type": "STRING",
+          "link": 328,
+          "shape": 7
+        },
+        {
+          "name": "hand_detection",
+          "localized_name": "hand_detection",
+          "type": "IMAGE",
+          "link": 329,
+          "shape": 7
+        },
+        {
+          "name": "hand_masks",
+          "localized_name": "hand_masks",
+          "type": "IMAGE",
+          "link": 330,
+          "shape": 7
+        },
+        {
+          "name": "hand_report",
+          "localized_name": "hand_report",
+          "type": "STRING",
+          "link": 331,
+          "shape": 7
+        },
+        {
+          "name": "hand_mask_report",
+          "localized_name": "hand_mask_report",
+          "type": "STRING",
+          "link": 332,
+          "shape": 7
+        },
+        {
+          "name": "hand_detail_report",
+          "localized_name": "hand_detail_report",
+          "type": "STRING",
+          "link": 333,
+          "shape": 7
         }
       ],
       "outputs": [
@@ -8738,7 +8818,8 @@
       ],
       "widgets_values": [
         false,
-        false
+        false,
+        true
       ],
       "widgets_values_named": {
         "enable_debug": false,
@@ -10068,7 +10149,8 @@
           "localized_name": "preview",
           "type": "IMAGE",
           "links": [
-            211
+            211,
+            326
           ],
           "dir": 4
         },
@@ -10339,7 +10421,8 @@
           "localized_name": "retouch_preview",
           "type": "IMAGE",
           "links": [
-            238
+            238,
+            327
           ],
           "dir": 4
         },
@@ -11097,7 +11180,9 @@
           "name": "report",
           "localized_name": "report",
           "type": "STRING",
-          "links": null,
+          "links": [
+            328
+          ],
           "dir": 4
         }
       ],
@@ -11296,7 +11381,8 @@
           "localized_name": "preview",
           "type": "IMAGE",
           "links": [
-            317
+            317,
+            329
           ],
           "dir": 4
         },
@@ -11314,7 +11400,8 @@
           "localized_name": "report",
           "type": "STRING",
           "links": [
-            318
+            318,
+            331
           ],
           "dir": 4
         }
@@ -11512,7 +11599,8 @@
           "localized_name": "retouch_preview",
           "type": "IMAGE",
           "links": [
-            319
+            319,
+            330
           ],
           "dir": 4
         },
@@ -11530,7 +11618,8 @@
           "localized_name": "report",
           "type": "STRING",
           "links": [
-            320
+            320,
+            332
           ],
           "dir": 4
         }
@@ -11895,7 +11984,8 @@
           "type": "IMAGE",
           "links": [
             321,
-            323
+            323,
+            325
           ],
           "dir": 4
         },
@@ -11904,7 +11994,8 @@
           "localized_name": "report",
           "type": "STRING",
           "links": [
-            322
+            322,
+            333
           ],
           "dir": 4
         }
@@ -15436,6 +15527,86 @@
       210,
       0,
       "IMAGE"
+    ],
+    [
+      324,
+      46,
+      0,
+      173,
+      15,
+      "IMAGE"
+    ],
+    [
+      325,
+      197,
+      0,
+      173,
+      16,
+      "IMAGE"
+    ],
+    [
+      326,
+      183,
+      0,
+      173,
+      17,
+      "IMAGE"
+    ],
+    [
+      327,
+      186,
+      1,
+      173,
+      18,
+      "IMAGE"
+    ],
+    [
+      328,
+      194,
+      2,
+      173,
+      19,
+      "STRING"
+    ],
+    [
+      329,
+      195,
+      0,
+      173,
+      20,
+      "IMAGE"
+    ],
+    [
+      330,
+      196,
+      0,
+      173,
+      21,
+      "IMAGE"
+    ],
+    [
+      331,
+      195,
+      2,
+      173,
+      22,
+      "STRING"
+    ],
+    [
+      332,
+      196,
+      2,
+      173,
+      23,
+      "STRING"
+    ],
+    [
+      333,
+      197,
+      1,
+      173,
+      24,
+      "STRING"
     ]
   ],
   "groups": [
