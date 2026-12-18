@@ -25,6 +25,7 @@ SECTIONS = (
 
 DETAIL_SECTIONS = (
     ('resolution_report', 'Adaptive Resolution', 'json'),
+    ('anatomical_assignment_report', 'AA1 Body-to-Slot Assignment', 'json'),
     ('face_protection_report', 'Face Protection Report', 'json'),
     ('hand_report', 'Hand Detection Report', 'json'),
     ('hand_mask_report', 'Hand Mask Report', 'json'),
