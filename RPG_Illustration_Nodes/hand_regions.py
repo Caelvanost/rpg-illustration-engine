@@ -149,7 +149,7 @@ def deduplicate_hands(rows):
                            **pairs[tuple(sorted((k,keep)))]})
     return [r for i,r in enumerate(rows) if i not in removed],report
 
-def run_dwpose(image,bbox_detector,pose_estimator):
+def run_dwpose(image,bbox_detector,pose_estimator,body_for_assignment=False):
     import torch.nn.functional as F
     from nodes import NODE_CLASS_MAPPINGS
     cls=NODE_CLASS_MAPPINGS.get('DWPreprocessor')
@@ -160,7 +160,7 @@ def run_dwpose(image,bbox_detector,pose_estimator):
     # Explicit bottom/right padding avoids ambiguity about the internal canvas.
     padded=F.pad(image.permute(0,3,1,2),(0,(-w)%64,0,(-h)%64),mode='replicate').permute(0,2,3,1)
     obj=cls()
-    result=getattr(obj,obj.FUNCTION)(image=padded,detect_hand='enable',detect_body='disable',
+    result=getattr(obj,obj.FUNCTION)(image=padded,detect_hand='enable',detect_body='enable' if body_for_assignment else 'disable',
         detect_face='disable',resolution=1024,bbox_detector=bbox_detector,
         pose_estimator=pose_estimator,scale_stick_for_xinsr_cn='disable')
     if isinstance(result,dict):result=result.get('result')
@@ -185,6 +185,7 @@ class RPGRegionalHandDetector:
             'pose_estimator':(POSE,{'default':'dw-ll_ucoco_384.onnx'}),
             'min_points':('INT',{'default':8,'min':3,'max':21}),
             'box_padding':('FLOAT',{'default':.10,'min':0.,'max':.50,'step':.05}),
+            'body_for_assignment':('BOOLEAN',{'default':False}),
         }}
     RETURN_TYPES=('IMAGE','RPG_HAND_REGIONS','STRING')
     RETURN_NAMES=('preview','regions','report')
@@ -199,7 +200,7 @@ class RPGRegionalHandDetector:
         names=['image']+([f'mask_{s}' for s in active] if len(active)>1 or solo_use_mask else [])
         return [k for k in names if k in kw and kw[k] is None]
     def detect(self,enabled,boxes_json,min_overlap,min_margin,solo_use_mask=False,image=None,scene=None,mode='manual',bbox_detector='yolo_nas_m_fp16.onnx',
-               pose_estimator='dw-ll_ucoco_384.onnx',min_points=8,box_padding=.10,**kw):
+               pose_estimator='dw-ll_ucoco_384.onnx',min_points=8,box_padding=.10,body_for_assignment=False,**kw):
         import torch
         if not enabled or (scene is not None and not scene['active']):
             data={'status':'disabled' if not enabled else 'no_active_slots','regions':[]}
@@ -215,9 +216,10 @@ class RPGRegionalHandDetector:
                 masks[s]=align_mask(m,h,w)
                 if abs((m.shape[-1]/m.shape[-2])/(w/h)-1.)>.01:
                     warnings.append(f'Mask {s.upper()} aspect ratio differs; verify alignment.')
-        skipped=[];duplicates=[];raw_count=0
+        skipped=[];duplicates=[];raw_count=0;pose_payload=None
         if mode=='automatic':
-            candidates,skipped=automatic_boxes(run_dwpose(image,bbox_detector,pose_estimator),h,w,min_points,box_padding)
+            pose_payload=run_dwpose(image,bbox_detector,pose_estimator,body_for_assignment=body_for_assignment)
+            candidates,skipped=automatic_boxes(pose_payload,h,w,min_points,box_padding)
             raw_count=len(candidates)
             candidates,duplicates=deduplicate_hands(candidates)
         elif mode=='manual':
@@ -242,6 +244,10 @@ class RPGRegionalHandDetector:
                         bbox_detector=bbox_detector,pose_estimator=pose_estimator,
                         note='Exported point validity is not calibrated confidence; review all candidates.')
         report=json.dumps(data,indent=2)
+        if mode=='automatic' and body_for_assignment:
+            # Keep keypoints only in the in-memory regions output, never in the text report.
+            # Person indices must correspond to this exact hand-inference invocation.
+            data['pose_keypoints']=pose_payload
         data['image_digest']=digest
         data['solo_use_mask']=solo_use_mask
         data['mask_digests']={s:hashlib.sha256(m.contiguous().numpy().tobytes()).hexdigest() for s,m in masks.items()}
