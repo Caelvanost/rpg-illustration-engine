@@ -91,7 +91,7 @@ class AA1Tests(unittest.TestCase):
         payload = {'canvas_width': 128, 'canvas_height': 128, 'people': []}
         self.assertEqual(_frame([payload], 100, 100), [])
         with self.assertRaisesRegex(ValueError, 'canvas'):
-            _frame([payload], 65, 65)
+            _frame([payload], 129, 129)
         with self.assertRaisesRegex(ValueError, 'one DWPose'):
             _frame([payload, payload], 100, 100)
 
