@@ -81,7 +81,7 @@ class RPGDebugMarkdown:
         sections = SECTIONS + (DETAIL_SECTIONS if include_detailers or export_zip else ())
         return [key for key in [*(k for k, _, _ in sections), *(IMAGE_KEYS if export_zip else ())] if key in fields and fields[key] is None] if enable_debug else []
 
-    def save(self, enable_debug, prompt=None, include_detailers=False, **fields):
+    def save(self, enable_debug, prompt=None, include_detailers=False, export_zip=False, **fields):
         if not enable_debug:
             return ('',)
         created = datetime.now().astimezone()
